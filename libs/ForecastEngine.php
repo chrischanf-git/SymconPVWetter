@@ -625,7 +625,6 @@ private function dwCSS(): string
 .dwx-outdoor-caption{color:#aab6c0;font-size:10px}
 .dwx-outdoor-reading{color:#e4f1f8;font-size:23px;line-height:1;font-weight:760;letter-spacing:-.05em}
 .dwx-outdoor-reading small{color:#a3b2c0;font-weight:500;font-size:11px;letter-spacing:0;margin-left:2px}
-.dwx-outdoor-count{color:#9cabb5;font-size:10px}
 .dwx-outdoor-chevron{color:#ddc18a;font-size:15px;transition:transform .16s}
 .dwx-outdoor-live[open] .dwx-outdoor-chevron{transform:rotate(180deg)}
 .dwx-outdoor-values{position:relative;right:auto;top:auto;margin-top:7px;width:min(410px,90vw);max-width:calc(100vw - 36px);box-sizing:border-box;background:#20252a;border:1px solid #49515a;border-radius:7px;box-shadow:none;padding:10px 12px;max-height:330px;overflow-y:auto;white-space:normal}
@@ -668,7 +667,6 @@ private function dwCSS(): string
 .dwx-hour-kpi strong{display:block;margin-top:3px;font-size:clamp(19px,2.2vw,23px);line-height:1.12;color:#f0f2f5;font-weight:720;letter-spacing:-.04em;white-space:nowrap}
 .dwx-hour-kpi strong small{font-size:10px;font-weight:460;color:#9eacb8;letter-spacing:0}
 .dwx-hour-kpi .dwx-hour-accent-blue{color:#8dbbe3}.dwx-hour-kpi .dwx-hour-accent-gold{color:#f3ce83}
-.dwx-hours-more .dwx-hours-kpis{margin:12px 0 13px}
 
 .dwx-hours-section{margin-top:16px;background:#14181c;border:1px solid #323740;border-radius:7px;padding:12px 12px 10px}
 .dwx-hours-sectionhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:3px}
@@ -702,24 +700,52 @@ private function dwCSS(): string
 .dwx-hours-footer{margin-top:12px;padding-top:12px;border-top:1px solid #30353b;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .dwx-hours-footer .dwx-pill{font-size:11px;border-radius:5px;padding:5px 8px}
 .dwx-hours-source{font-size:10px;color:#8796a3;text-align:right}
-.dwx-hourly details.dwx-hours-more{margin-top:10px;background:#171a1f;border:1px solid #30353c;border-radius:7px;overflow:hidden}
-.dwx-hourly .dwx-hours-more summary{cursor:pointer;display:block;color:#d7bf8f;font-size:12px;font-weight:650;padding:12px 13px;list-style:none}
-.dwx-hourly .dwx-hours-more summary::-webkit-details-marker{display:none}
-.dwx-hourly .dwx-hours-more summary:before{content:'▤';margin-right:9px;color:#deb970}
-.dwx-hourly .dwx-hours-more summary:after{content:'⌄';float:right;color:#adb5c0}
-.dwx-hourly .dwx-hours-more[open] summary:after{content:'⌃'}
-.dwx-hourly .dwx-hours-more summary:focus-visible{outline:2px solid #f3ca76;outline-offset:-3px}
-.dwx-hourly .dwx-hours-morebody{padding:0 12px 13px;border-top:1px solid #2f343b}
-.dwx-hourly .dwx-hours-morebody .dwx-model-note{font-size:11px;line-height:1.6;color:#a8b3c0;margin-top:10px}
-.dwx-hourly .dwx-hours-morebody .dwx-stats{margin-top:12px}
-.dwx-hourly .dwx-hours-morebody .dwx-chart-block{margin-top:19px}
-.dwx-hourly .dwx-hours-morebody .dwx-hourtable{background:#181b20}
 .dwx-hourly .dwx-footer{font-size:10px}
 @media(max-width:1050px){.dwx-hour-extreme .reading{gap:5px}.dwx-hour-extreme .value{font-size:clamp(18px,2.2vw,24px)}.dwx-hour-extreme .clock{font-size:9px}}
 @media(max-width:900px){.dwx-hours-daygroup{grid-template-columns:75px minmax(0,1fr);padding:7px 8px}.dwx-hour-extreme{padding:0 7px}}
 @media(max-width:700px){.dwx.dwx-hourly{padding:14px 12px}.dwx-hours-extremes{grid-template-columns:1fr}.dwx-hours-daygroup{grid-template-columns:80px minmax(0,1fr);padding:7px 11px}.dwx-hours-daygroup+.dwx-hours-daygroup{border-left:0;border-top:1px solid #343941}.dwx-hour-extreme{padding:0 10px}.dwx-hour-extreme .value{font-size:23px}.dwx-hour-extreme .clock{font-size:10px}.dwx-hours-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dwx-hour-kpi:nth-child(3){border-left:0;border-top:1px solid #31363d}.dwx-hour-kpi:nth-child(4){border-top:1px solid #31363d}.dwx-hour-kpi strong{font-size:21px}.dwx-hours-section{padding:10px 7px 6px}.dwx-hours-mobilecue{display:block}.dwx-hourly .dwx-hours-range{display:none}.dwx-hours-footer{align-items:flex-start}.dwx-hours-source{text-align:left}}
 @media(max-width:375px){.dwx-hours-daygroup{grid-template-columns:63px minmax(0,1fr);gap:3px;padding:7px 6px}.dwx-hour-extreme{padding:0 6px}.dwx-hour-extreme .value{font-size:20px}.dwx-hour-extreme .clock{font-size:9px}.dwx-hour-extreme .reading{gap:3px}.dwx-hour-kpi{padding:9px 9px}.dwx-hour-kpi strong{font-size:19px}}
 @media(max-width:680px){.dwx{padding:12px}.dwx h2{font-size:18px}.dwx-days{grid-template-columns:repeat(2,minmax(0,1fr))}.dwx-pvrow{grid-template-columns:repeat(4,minmax(0,1fr))}.dwx-stat strong{font-size:20px}}
+/* 1.1.15: mobile Uebersicht kompakter. Nur die 24h-Oberseite; keine Daten entfallen. */
+@media(min-width:701px){
+ .dwx-hourly .dwx-hour-extreme .value{font-size:clamp(18px,1.9vw,22px)}
+ .dwx-hourly .dwx-hour-kpi strong{font-size:20px}
+}
+@media(min-width:561px) and (max-width:700px){
+ .dwx-hourly .dwx-hour-extreme .value{font-size:19px}
+ .dwx-hourly .dwx-hour-kpi strong{font-size:18px}
+ .dwx-hourly .dwx-hour-kpi{padding:7px 10px}
+}
+@media(max-width:560px){
+ .dwx-hourly .dwx-hours-extremes{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+ .dwx-hourly .dwx-hours-daygroup{display:block;min-width:0;padding:7px 8px 6px}
+ .dwx-hourly .dwx-hours-daygroup+.dwx-hours-daygroup{border-top:0;border-left:1px solid #343941}
+ .dwx-hourly .dwx-hours-dayhead{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline;gap:5px;margin-bottom:3px}
+ .dwx-hourly .dwx-hours-dayhead strong{font-size:11px}
+ .dwx-hourly .dwx-hours-dayhead small{font-size:9px}
+ .dwx-hourly .dwx-hours-dayvalues{display:grid;grid-template-columns:minmax(0,1fr)}
+ .dwx-hourly .dwx-hour-extreme{display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px;align-items:baseline;padding:3px 0 1px}
+ .dwx-hourly .dwx-hour-extreme+.dwx-hour-extreme{border-left:0;border-top:1px solid #343941;padding-top:5px;margin-top:2px}
+ .dwx-hourly .dwx-hour-extreme .kind{font-size:9px}
+ .dwx-hourly .dwx-hour-extreme .reading{gap:3px;margin:0;min-width:0}
+ .dwx-hourly .dwx-hour-extreme .value{font-size:17px;letter-spacing:-.04em}
+ .dwx-hourly .dwx-hour-extreme .value small{font-size:9px}
+ .dwx-hourly .dwx-hour-extreme .clock{font-size:9px}
+ .dwx-hourly .dwx-hours-summarylabel{margin:7px 0 4px;font-size:9px}
+ .dwx-hourly .dwx-hour-kpi{padding:6px 9px}
+ .dwx-hourly .dwx-hour-kpi label{font-size:10px;line-height:1.25}
+ .dwx-hourly .dwx-hour-kpi strong{font-size:18px;margin-top:2px}
+ .dwx-hourly .dwx-hour-kpi strong small{font-size:9px}
+ .dwx-hourly .dwx-outdoor-reading{font-size:21px}
+}
+@media(max-width:360px){
+ .dwx-hourly .dwx-hours-daygroup{padding:7px 6px 6px}
+ .dwx-hourly .dwx-hour-extreme{grid-template-columns:23px minmax(0,1fr)}
+ .dwx-hourly .dwx-hour-extreme .value{font-size:16px}
+ .dwx-hourly .dwx-hour-extreme .value small{font-size:9px}
+ .dwx-hourly .dwx-hour-extreme .clock{font-size:9px}
+ .dwx-hourly .dwx-hour-kpi strong{font-size:17px}
+}
 </style>
 CSS;
 }
@@ -1647,10 +1673,8 @@ private function dwHourlyHtml(array $joined, array $warnings, bool $warnOK, int 
     string $stationName, string $stationId, int $forecastStamp, string $forecastError,
     array $sourceInfo, string $warnHook = '', string $warnToken = '', bool $hookReady = false, int $widgetId = 0): string
 {
-    // Die kompakte Wetterleiste und die vollstaendige 2h-Tabelle nutzen dieselben
-    // MOSMIX-Zeitfenster; das letzte Modell-Detail bleibt unveraendert nutzbar.
+    // Kompakte Stundenleiste aus MOSMIX. Modelldetails separat in der Vergleichskachel.
     $mos=$this->dwMiniSummary(array_slice($joined,1,24),'mos');
-    $icon=$this->dwMiniSummary(array_slice($joined,1,24),'icon');
     $blocks=$this->dwHourlyCompactBlocks($joined);
     $nextTemp=$this->dwIndexValue($joined[1]['mos'] ?? null,'temp');
     $headerIcon=$this->dwWeatherSvg('Leicht bewölkt')['svg'];
@@ -1683,37 +1707,7 @@ private function dwHourlyHtml(array $joined, array $warnings, bool $warnOK, int 
     $html.='<div class="dwx-hours-footer">' .
         $this->dwForecastWarningButton($warnings,$warnOK,$warnStamp,$warnHook,$warnToken,'dwx_warn24_'.$widgetId,$hookReady) .
         '<span class="dwx-hours-source">DWD · Punkt '.$this->dwEsc($stationId).' · '.($forecastStamp?date('H:i',$forecastStamp):'–').' Uhr</span></div>';
-    // Die bisherigen Diagramme, Modellvergleiche und die komplette 2h-Tabelle
-    // bleiben erhalten, nur optisch in einen aufklappbaren Bereich verschoben.
-    $html.='<details class="dwx-hours-more"><summary>Modelle, Diagramme &amp; vollständige 2-h-Tabelle</summary>' .
-        '<div class="dwx-hours-morebody"><div class="dwx-stats">' .
-        '<div class="dwx-stat"><label>🌧️ Niederschlag (DWD MOSMIX)</label><strong>'.$this->dwFmt($mos['rain'],1).' <small>mm / 24 h</small></strong></div>' .
-        '<div class="dwx-stat"><label>☀️ Sonnenscheindauer (DWD MOSMIX)</label><strong>'.$this->dwFmt($mos['sun'],1).' <small>h / 24 h</small></strong></div>' .
-        '<div class="dwx-stat"><label>⚡ Horizontalstrahlung (DWD MOSMIX)</label><strong>'.$this->dwFmt($mos['ghi_kwhm2'],2).' <small>kWh/m²</small></strong></div>' .
-        '<div class="dwx-stat"><label>🌧️ Niederschlag (ICON-D2)</label><strong>'.$this->dwFmt($icon['rain'],1).' <small>mm / 24 h</small></strong></div>' .
-        '</div>'.$this->dwLegend();
-    $html.=$this->dwTwoHourlyPreview($joined);
-    $html.=$this->dwChartBlock($joined,'temp','🌡️ Temperaturvergleich','2-m-Temperatur in °C');
-    $html.=$this->dwChartBlock($joined,'rain','🌧️ Niederschlagsvergleich','stündlicher Niederschlag in mm');
-    $html.=$this->dwChartBlock($joined,'sun','☀️ Sonnenscheindauer','DWD MOSMIX: Minuten je Stunde');
-    $html.=$this->dwChartBlock($joined,'ghi','⚡ Globalstrahlung','horizontale Solarstrahlung in W/m²');
-    $html.='<div class="dwx-hours-morebody dwx-model-note">Balkenwerte und Strahlung gehören jeweils zur vorhergehenden Stunde. ' .
-        'ICON-D2 liefert höchstens rund 48 Stunden; ECMWF ergänzt den längeren Zeitraum. ' .
-        'Unterschiede sind Modellstreuung, keine Fehlerquote. ' .
-        'Die Zeitfensteransicht zeigt Mittelwerte (Temperatur, GHI), Summen (Regen, Sonne), ' .
-        'das maximale stündliche Regenrisiko sowie die maximale Windgeschwindigkeit je Zeitraum. ' .
-        'Der erste angebrochene Stundenabschnitt wird für Regen und Sonne anteilig verwendet; die Stundenübersicht endet nach morgen um 00:00 Uhr. ' .
-        'Die Temperatur-Extremwerte oben beziehen sich bei Heute nur auf die Reststunden und bei Morgen auf den ganzen Folgetag. ' .
-        'Die vier 24h-Kennzahlen stehen weiterhin direkt oben unter den Temperatur-Extrema. Niederschlagsmengen stehen direkt im Diagramm und in der vollständigen Tabelle.</div>';
-    foreach ($sourceInfo as $name=>$s) {
-        if (empty($s['fresh'])) {
-            $html.='<div class="dwx-notice">'.$this->dwEsc($name).' derzeit nicht aktuell: ' .
-                $this->dwEsc($s['error'] ?: 'letzte Daten zu alt oder noch nicht vorhanden').'.</div>';
-        } elseif (!empty($s['cached_after_error'])) {
-            $html.='<div class="dwx-notice">'.$this->dwEsc($name).': Letzter Abruf fehlgeschlagen; gültiger Cache wird verwendet.</div>';
-        }
-    }
-    return $html.$this->dwFooter($stationName,$stationId,$forecastStamp,$warnStamp,$warnOK,true).'</div></details></section>';
+    return $html . $this->dwFooter($stationName,$stationId,$forecastStamp,$warnStamp,$warnOK) . '</section>';
 }
 
 private function dwPvToday(int $time, int $offset=0): int

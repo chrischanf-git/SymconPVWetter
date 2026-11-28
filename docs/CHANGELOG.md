@@ -1,5 +1,21 @@
 # Änderungen
 
+## 1.1.15 – Kompaktere 24-Stunden-Uebersicht auf Smartphones
+
+- Maximal- und Minimaltemperaturen samt Uhrzeiten haben mobil kleinere Schriftgrössen.
+- Heute und Morgen stehen auf schmalen Displays nebeneinander, die beiden Max-/Min-Werte jeweils darunter.
+- Die vier weiteren 24-h-Kennzahlen sind mit kleineren Zahlen und weniger Innenabstand kompakter.
+- Aussentemperatur-Sensordetails, alle acht Wetterwerte, Stundenansicht, Warnungen und PV-Funktionen bleiben unverändert.
+
+
+## 1.1.14 – Außentemperatur und 24h-Ansicht bereinigt
+
+- Anzeige „2/3 gültig“ neben der aktuellen Außentemperatur entfernt; Sensordetails und Gültigkeitsprüfung bleiben anklickbar.
+- Gesamten aufklappbaren Bereich „Modelle, Diagramme & vollständige 2-h-Tabelle“ ausschließlich aus der 24-Stunden-Kachel entfernt.
+- Oberes Max-/Min-Panel, alle vier 24h-Kennzahlen, Zeitfenstergrafik, stündliche Prognosewerte, Warnungen und Quellenhinweise bleiben sichtbar.
+- Die Modelle und Modellvergleichskachel, PV-Funktionen sowie vorhandene Instanz-/Lerndaten bleiben unverändert.
+- Layout-, Navigations- und Sensor-Tests aktualisiert.
+
 ## 1.1.13 – Aktuelle Außentemperatur, mehrere Symcon-Sensoren
 
 - Instanzkonfiguration: optionale Listeneingabe `DW_AUSSENTEMP_SENSOREN` mit `SelectVariable` und ohne Vorbelegung.

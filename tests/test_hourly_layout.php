@@ -92,20 +92,17 @@ check(str_contains($html,'Nächste volle Stunde') && str_contains($html,'Regen n
       str_contains($html,'Sonne nächste 24 h') && str_contains($html,'Globalstrahlung nächste 24 h'),'alle bisherigen Kennzahlen sichtbar');
 $kpiPos = strpos($html,'class="dwx-hours-kpis"');
 $detailPos = strpos($html,'<details class="dwx-hours-more"');
-check($kpiPos !== false && $detailPos !== false && $kpiPos < $detailPos,'24h-Kennzahlen oberhalb des eingeklappten Detailbereichs');
+check($kpiPos !== false && $detailPos === false,'24h-Kennzahlen bleiben sichtbar; Detailbereich entfällt');
 check(substr_count($html,'class="dwx-hours-metric gold"')===count($blocks),'Sonne pro Fenster');
 check(str_contains($html,'class="dwx-rain-baseline"'),'Regen-Basislinie');
 check(substr_count($html,'class="dwx-rain-value"')===count($blocks),'numerischer Regenwert im SVG pro Fenster');
 check(str_contains($html,'class="dwx-rain-bar"'),'Niederschlagsbalken');
 check(str_contains($html,'dwx-hours-chart'),'Temperatur und Regen SVG');
 check(str_contains($html,'Keine Warnungen'),'Warnstatus erhalten');
-check(str_contains($html,'Modelle, Diagramme &amp; vollständige 2-h-Tabelle'),'Details aufklappbar');
-check(str_contains($html,'Wettervorschau im 2-Stunden-Raster'),'Detailtabelle erhalten');
-check(str_contains($html,'Temperaturvergleich'),'Temperaturdiagramm erhalten');
-check(str_contains($html,'Niederschlagsvergleich'),'Regenvergleich erhalten');
-check(str_contains($html,'Sonnenscheindauer'),'Sonnendiagramm erhalten');
-check(str_contains($html,'Globalstrahlung'),'GHI erhalten');
-check(str_contains($html,'ICON-D2') && str_contains($html,'ECMWF'),'Modelle erhalten');
+check(!str_contains($html,'Modelle, Diagramme') && !str_contains($html,'Wettervorschau im 2-Stunden-Raster'),'Detailabschnitt ganz entfernt');
+check(!str_contains($html,'Temperaturvergleich') && !str_contains($html,'Niederschlagsvergleich'),'Zusatzdiagramme in 24h entfallen');
+check(str_contains($html,'Sonnenscheindauer') && str_contains($html,'Globalstrahlung'),'sichtbare Wetterwerte bleiben');
+check(!str_contains($html,'dwx-hours-morebody'),'keine leeren Detailcontainer');
 check(str_contains($html,'DORFCHEMNITZ (O013)'),'Quellenangaben');
 check(str_contains($html,'is-showers') && str_contains($html,'is-night'),'SVGs und Nachtvariante');
 // In Zeitspalten darf nur die Startzeit stehen; Endzeiten sind im title / in Details.
@@ -122,6 +119,6 @@ $document='<!doctype html><html lang="de"><head><meta charset="utf-8">' .
 '<div style="color:#bfa573;font-size:11px;letter-spacing:.12em;font-weight:700;margin:0 0 10px">' .
 'VISUELLE VORSCHAU · SIMULIERTE DATEN · KEINE LIVE-DWD-WERTE</div>' . $html .
 '</div></body></html>';
-$path=getenv('DWD_HOUR_PREVIEW_OUT') ?: '/mnt/data/DWD_24Stunden_V1_1_12_Vorschau.html';
+$path=getenv('DWD_HOUR_PREVIEW_OUT') ?: '/mnt/data/DWD_24Stunden_V1_1_14_Layout_Vorschau.html';
 file_put_contents($path,$document);
 echo "Heute+Morgen-Stundenansicht inkl. Mitternacht / DST: PASS; $path\n";

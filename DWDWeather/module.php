@@ -672,11 +672,9 @@ class DWDWeather extends IPSModuleStrict
         $count = (int)$reading['validCount'];
         $total = (int)$reading['totalCount'];
         $value = $count > 0 ? number_format((float)$reading['mean'], 1, ',', '.') : '–';
-        $status = $total === 0 ? 'Sensoren wählen' : $count . '/' . $total . ' gültig';
         $html = '<details class="dwx-outdoor-live" aria-label="Aktuelle Außentemperatur und Messwerte">' .
             '<summary title="Einzelwerte und letzte Aktualisierung anzeigen"><span class="dwx-outdoor-caption">Außen aktuell</span>' .
             '<strong class="dwx-outdoor-reading">' . $value . '<small>°C</small></strong>' .
-            '<span class="dwx-outdoor-count">' . $this->dwEsc($status) . '</span>' .
             '<span class="dwx-outdoor-chevron" aria-hidden="true">⌄</span></summary>' .
             '<div class="dwx-outdoor-values"><div class="dwx-outdoor-values-head">' .
             '<b>Temperatursensoren</b><span>Max. 60 Min. seit letzter Aktualisierung</span></div>';

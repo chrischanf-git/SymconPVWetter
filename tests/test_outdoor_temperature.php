@@ -44,8 +44,9 @@ chk(str_contains($reading['rows'][2]['reason'],'Älter'),'60-Minuten-Ausschluss 
 chk(!$reading['rows'][3]['valid'] && !$reading['rows'][4]['valid'] && !$reading['rows'][5]['valid'], 'Ungültiger Typ, fehlendes Update und Zukunftszeit ausgeschlossen');
 $widgetMethod=new ReflectionMethod($mod,'dwOutdoorTemperatureHtml');
 $widget=$widgetMethod->invoke($mod,$reading);
-chk(str_contains($widget,'9,2') && str_contains($widget,'2/7 gültig'),'Kopf zeigt Mittelwert und Sensorenzahl');
+chk(str_contains($widget,'9,2') && !str_contains($widget,'2/7 gültig'),'Kopf zeigt nur Mittelwert, ohne Sensoranzahl');
 chk(str_contains($widget,'<summary') && str_contains($widget,'<details'),'Temperatur per HTML-Details ohne JavaScript anklickbar');
+chk(str_contains($widget,'im Mittelwert') && !str_contains($widget,'class="dwx-outdoor-count"'),'Sensor-Gültigkeit nur im aufklappbaren Bereich');
 chk(str_contains($widget,'Nordseite &lt;Test&gt;') && !str_contains($widget,'Nordseite <Test>'),'Variablennamen werden HTML-escaped');
 chk(str_contains($widget,'im Mittelwert') && str_contains($widget,'Älter als 60 Minuten'),'Popup unterscheidet eingeschlossene und ausgeschlossene Sensoren');
 chk(GetValue($mod->GetIDForIdent('DWD_AUSSENTEMP_IST_VALID'))===true,'Gültigkeitsvariable TRUE');
@@ -92,7 +93,7 @@ chk(GetValue($mod->GetIDForIdent('DWD_AUSSENTEMP_IST_VALID'))===false,'Keine alt
 chk(GetValue($mod->GetIDForIdent('DWD_AUSSENTEMP_IST_ANZAHL'))===0,'ValidCount wird 0, niemals eine falsche 0-Grad-Messung');
 chk(GetValue($mod->GetIDForIdent('DWD_AUSSENTEMP_IST_C'))===0.0, 'Ohne gueltige Sensoren kein alter Mittelwert in der Automationsvariable');
 chk(is_array($mod->lastVisualizationPayload) && ($mod->lastVisualizationPayload['type']??'')==='outdoor_temperature','Hauptkachel erhält gezielte Teilaktualisierung');
-chk(str_contains($after,'2-Stunden') && str_contains($after,'DWD MOSMIX_L'),'Forecast-Anzeige bleibt nach Sensorupdate unverändert');
+chk(str_contains($after,'dwx-hours-chart') && str_contains($after,'DWD MOSMIX_L'),'Forecast-Anzeige bleibt nach Sensorupdate unverändert');
 // Vorschau mit gültigen (und einem veralteten) Werten.
 $GLOBALS['mockObjects'][30101]['VariableUpdated']=time()-120;
 $GLOBALS['mockObjects'][30102]['VariableUpdated']=time()-1800;
@@ -102,10 +103,10 @@ $mod->ApplyChanges();
 $preview=$render->invoke($mod,$joined,[],true,$now,'DORFCHEMNITZ','O013',$now,'',$source);
 $doc='<!doctype html><html lang="de"><head><meta charset="utf-8">' .
 '<meta name="viewport" content="width=device-width,initial-scale=1">' .
-'<title>24h Wetter · Außentemperatur · V1.1.13</title></head><body style="margin:0;background:#090b0d;color:#f1f2f3;font-family:system-ui,sans-serif">' .
+'<title>24h Wetter · Außentemperatur · V1.1.15</title></head><body style="margin:0;background:#090b0d;color:#f1f2f3;font-family:system-ui,sans-serif">' .
 '<div style="max-width:1160px;margin:18px auto;padding:0 12px">' .
 '<p style="color:#adbdc9;font-size:11px;letter-spacing:.08em">DESIGNVORSCHAU · BEISPIELWERTE · KEINE LIVE-WETTERDATEN</p>' .
 $preview . '</div></body></html>';
-$out=getenv('DWD_OUTDOOR_PREVIEW_OUT')?:'/mnt/data/DWD_24h_V1_1_13_Aussentemperatur_Vorschau.html';
+$out=getenv('DWD_OUTDOOR_PREVIEW_OUT')?:'/mnt/data/DWD_24h_V1_1_14_Aussentemperatur_Vorschau.html';
 file_put_contents($out,$doc);
 echo "Außentemperatur: alle Tests bestanden. Vorschau: $out\n";

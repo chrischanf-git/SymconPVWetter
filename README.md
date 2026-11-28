@@ -2,11 +2,21 @@
 
 **GitHub-installierbare Modulbibliothek für IP-Symcon ≥ 8.1**. Überführt das bisherige DWD-MOSMIX/PV-Skript V3.5 in eine Instanz mit konfigurierbaren Eigenschaften, eigenem WebHook, Timersteuerung und von anderen Instanzen getrennten Daten.
 
+## Neu ab 1.1.15: Kompakte Wetterwerte auf dem Smartphone
+
+Im oberen Bereich der **24-Stunden-Vorhersage** werden die Zahlen kleiner dargestellt. Auf schmalen Kacheln (bis 560 px) stehen die Tagesgruppen **Heute** und **Morgen** nebeneinander. Max-/Min-Werte und Uhrzeiten bleiben vorhanden. Die vier Wetterkennzahlen sind mit reduzierter Schrift und geringeren Abständen in zwei Spalten angeordnet. Ein Sensor-Klick zeigt weiterhin die Einzelwerte. Die Stundenprognose und die anderen sechs Kacheln bleiben unverändert.
+
+## Neu ab 1.1.14: Aufgeräumte 24-Stunden-Kachel
+
+- Neben **„Außen aktuell“** wird nur die berechnete Temperatur gezeigt. Die bisherige Kennzeichnung `2/3 gültig` entfällt aus der Kopfzeile. Ein Klick auf die Temperatur zeigt weiterhin die einzelnen Sensoren und ihren Status.
+- Der aufklappbare Bereich **„Modelle, Diagramme & vollständige 2-h-Tabelle“** wurde aus der 24-Stunden-Kachel entfernt. Die sichtbare Temperatur- und Niederschlagsgrafik, das 2-Stunden-Raster, die Wetterkennzahlen und Warnungen bleiben unverändert.
+- ICON-D2/ECMWF-Abrufe, PV-Prognosen und der separate Bereich **„Wettermodelle im Vergleich“** bleiben funktionsfähig. Keine Änderungen an Instanzkonfiguration, Sensormittelwert, Aktualisierungsintervallen oder PV-Lerndaten.
+
 ## Neu ab 1.1.13: Aktuelle Außentemperatur aus mehreren Sensoren
 
 In der Instanzkonfiguration gibt es den neuen Bereich **„Außentemperatur (Messwerte aus IP-Symcon)“** mit einer Liste. Über **Hinzufügen** lassen sich beliebig viele vorhandene **Temperaturvariablen (Integer oder Float, in °C)** auswählen. Es sind **keine IDs vorausgefüllt**. Diese Auswahl ist optional und ändert keine vorhandenen Standort-, Wetter- oder PV-Konfigurationen.
 
-Die **24-Stunden-Kachel** zeigt oben rechts unter **„Außen aktuell“** den *arithmetischen Mittelwert* der ausgewählten Sensoren sowie `gültige / konfigurierte Sensoren`. Ein Klick auf die Temperatur öffnet direkt darunter die Einzelwerte mit Name, Objekt-ID, Messzeitpunkt, Alter und Gültigkeitsstatus. **Veraltete, fehlende oder nichtnumerische Werte** werden zwar zur Diagnose gezeigt, fließen aber **nicht** in den Durchschnitt ein.
+Die **24-Stunden-Kachel** zeigt oben rechts unter **„Außen aktuell“** den *arithmetischen Mittelwert* der ausgewählten Sensoren (ohne zusätzliche Sensoranzahl im Kopf). Ein Klick auf die Temperatur öffnet direkt darunter die Einzelwerte mit Name, Objekt-ID, Messzeitpunkt, Alter und Gültigkeitsstatus. **Veraltete, fehlende oder nichtnumerische Werte** werden zwar zur Diagnose gezeigt, fließen aber **nicht** in den Durchschnitt ein.
 
 Für die Aktualität zählt ausschließlich `IPS_GetVariable($id)['VariableUpdated']`, nicht `VariableChanged`: Wenn sich eine Temperatur nicht verändert, aber der Sensor sie erneut übermittelt, gilt sie trotzdem als frisch. Der Messwert darf **maximal 3600 Sekunden (60 Minuten)** alt sein. Doppelte IDs werden nur einmal verwendet. Fehlt jeder gültige Sensor, erscheint **„– °C“** statt einer erfundenen Temperatur.
 
@@ -52,8 +62,7 @@ kleinen Eckradien und SVG-Wettericons wie die fertige 7-Tage-Kachel. Sichtbar si
 vier Hauptkennzahlen und variabel viele Spalten mit 2-Stunden-Wetter, einer gemeinsamen
 Temperaturkurve, Regenbalken, Regenrisiko, Niederschlagsmenge,
 Sonnenscheindauer, Wind und Globalstrahlung. Die 24h-Ansicht ist horizontal scrollbar.
-**Die vollständige 2-Stunden-Tabelle und alle vier Modell-Diagramme sind unverändert
-verfügbar**, jetzt hinter „Modelle, Diagramme & vollständige 2-h-Tabelle“.
+**Hinweis ab V1.1.14:** Die früher dort eingeblendete vollständige 2-Stunden-Tabelle und die zusätzlichen Modell-Diagramme sind aus dieser Kachel entfernt; der Modellvergleich bleibt separat erreichbar.
 Warnungen bleiben unten sichtbar; fehlende Werte erscheinen als Strich statt 0.
 Die Darstellung gilt automatisch für die Einzelkachel und die Hauptkachel.
 

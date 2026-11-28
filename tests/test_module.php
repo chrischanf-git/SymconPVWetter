@@ -78,7 +78,7 @@ must($mod->GetIDForIdent('DWD_PV_LEISTUNG_24H_VALID')>0,'Gueltigkeitsvariable er
 $mod->MeasureTick();
 must(!empty(GetValue($mod->GetIDForIdent('DWD_KACHEL_24H'))),'HTML 24-Stunden-Kachel gerendert');
 must(!empty(GetValue($mod->GetIDForIdent('DWD_KACHEL_WARN'))),'Warnstatus gerendert');
-must(str_contains((string)GetValue($mod->GetIDForIdent('DWD_KACHEL_24H')),'2-Stunden'),'24h-Kachel enthaelt 2h-Vorschau');
+must(str_contains((string)GetValue($mod->GetIDForIdent('DWD_KACHEL_24H')),'dwx-hours-section'),'24h-Kachel enthaelt Stundenuebersicht');
 must(str_contains((string)GetValue($mod->GetIDForIdent('DWD_KACHEL_MODELLE')),'Wetterdaten jetzt abrufen'),'Button im Modellvergleich');
 must(str_contains((string)GetValue($mod->GetIDForIdent('DWD_KACHEL_PV_IST')),'22,5 kWp'),'PV-Daten dynamisch');
 must((int)GetValue($mod->GetIDForIdent('DWD_PV_24H_QUALITAET'))===0,'Fehlende Wetterdaten -> Gueltigkeit 0');
@@ -142,7 +142,7 @@ must(str_contains($warningPage,'warnungsfrei'),'Klick-Link oeffnet separate Warn
 // The hourly view is read-only and protected by a different HMAC than warnings.
 $_SERVER['REQUEST_METHOD']='GET'; $_GET=['dwd_view'=>'hour','dwd_key'=>$hourViewKey];
 ob_start(); $hook->invoke($mod); $hourPage=ob_get_clean();
-must(str_contains($hourPage,'24-Stunden-Wetter') && str_contains($hourPage,'2-Stunden'), 'Today link returns cached complete 24-hour forecast');
+must(str_contains($hourPage,'24-Stunden-Wetter') && str_contains($hourPage,'dwx-hours-chart'), 'Today link returns cached 24-hour forecast');
 $_SERVER['REQUEST_METHOD']='GET'; $_GET=['dwd_view'=>'hour','dwd_key'=>'wrong'];
 ob_start(); $hook->invoke($mod); $forbiddenHour=ob_get_clean();
 must(str_contains($forbiddenHour,'nicht autorisiert'),'Hourly view refuses invalid HMAC');

@@ -18,3 +18,7 @@ Bei geänderten Standort-/PV-Parametern wird der Cache bzw. Lernspeicher zurück
 Bestehende Instanz beibehalten. Bei Bedarf im neuen Formularbereich „Außentemperatur“ ein oder mehrere Integer-/Float-Sensoren auswählen (alle in °C). Die Liste ist bei vorhandenen Instanzen zunächst leer. Kein PV-Lernspeicher-Reset und keine Änderung an der Standortwahl. Die neue Sensoranzeige erscheint nach der nächsten berechneten Wetterkachel; die neuen Statusvariablen werden sofort bei `ApplyChanges()` erstellt.
 
 Bei Automationen **beide** Variablen prüfen: `DWD_AUSSENTEMP_IST_VALID` muss `true` sein, bevor `DWD_AUSSENTEMP_IST_C` interpretiert wird. Beim Ausfall aller Sensoren bleibt die Freigabe `false`, und der Float wird als technischer Wert `0.0` ausgegeben.
+
+## Update von Modul V1.1.13 auf V1.1.14
+
+Dateien im vorhandenen GitHub-Repository aktualisieren, Modul in IP-Symcon updaten. Keine Neuinstallation und keine Konfigurationsänderung nötig. Einzig die Kopfzeilen-Angabe zur Zahl gültiger Sensoren und der bisherige 24h-Detailklappbereich werden entfernt. Der Sensor-Popup bleibt unverändert, Modellvergleich und PV-Automationsvariablen bleiben bestehen.
