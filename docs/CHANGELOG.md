@@ -1,5 +1,38 @@
 # Änderungen
 
+## 1.1.5 – 7-Tage-Kachel: Text unter Wettericons entfernt
+
+- Beschriftung direkt unter den Wettericons in der 7-Tage-Ansicht entfernt.
+- Die Wetterbezeichnung bleibt als Tooltip und barrierefreies `aria-label` am SVG erhalten.
+- Alle übrigen Werte, Spaltenbreiten, Symbole, Farben und Funktionen unverändert.
+
+
+## 1.1.4 – Tages-Spalten und Niederschlags-Icons
+
+- Sieben Tages-Spalten auf 92 px reduziert; horizontales Scrollen bei schmalen Ansichten bleibt erhalten.
+- Zahlen fuer Temperatur, Regenwahrscheinlichkeit, Regenmenge, Sonne, Wind und Globalstrahlung vergroessert, Einheiten verkleinert; alle Daten bleiben sichtbar.
+- DWD-MOSMIX-ww-Codes unterscheiden jetzt Regen und Regenschauer, Schneefall und Schneeschauer sowie leichten, normalen und starken Niederschlag.
+- Regen mit feinen Strichen, Schauer mit einzelnen dickeren Tropfen; Schnee mit der vom Nutzer vorgegebenen Flocke in unterschiedlicher Anzahl. Schneeregen als Mischsymbol.
+- SVGs werden weiterhin fuer Hauptkachel und Einzelkachel gemeinsam aus ForecastEngine.php erzeugt.
+- Keine Aenderung der Abruf-, Speicher-, Lern- und PV-Automationslogik.
+
+## 1.1.3 – Schneeflocke nach Nutzer-Vorlage
+
+- Schnee / Schneeschauer: die sechsarmige Schneeflocke basiert jetzt auf dem hochgeladenen Originalbild und ist als sauberer, transparenter SVG-Pfad eingebunden.
+- Die Wetterkachel zeigt weiterhin zwei Schneeflocken unter der Wolke; der vorhandene dunkelgraue Stil und die helle Eisfarbe bleiben erhalten.
+- SVG-Quelldatei `DWDWeather/assets/snowflake.svg` für spätere Bearbeitung ergänzt. Die gleiche Geometrie ist im Inline-SVG-Renderer hinterlegt.
+- Keine Änderungen an Wetterabruf, PV-Berechnung, Symcon-Konfiguration oder den sechs anderen Kacheln.
+
+## 1.1.2 – Wettersymbole überarbeitet
+
+- Leicht bewölkt: Sonne mit komplettem oberen rechten Strahl, kleine transparente Vordergrundwolke.
+- Bewölkt: eigenständiges Symbol mit größerer Wolke, die mehr von der Sonne abdeckt.
+- Unterer Sonnenkreis und Strahlen sind per SVG-Maske unsichtbar hinter der Wolke, ohne blickdichte Füllfläche.
+- Schnee / Schneeschauer: zwei sechsarmige Schneeflocken mit Verästelungen anstelle von Pluszeichen.
+- Auch das kleine 7-Tage-Titelsymbol verwendet nun die korrigierte SVG-Form.
+- Symbole als Inline-SVG ohne externe Bibliotheken; Wetterdaten, PV-Funktionen und Instanz-Konfiguration unverändert.
+
+
 ## 1.1.1 – 7-Tage-Ansicht als vertikale Tages-Spalten
 
 - 7-Tage-Vorhersage zeigt sieben Spalten mit Temperatur-MIN/MAX als vertikale, auf gemeinsamer Skala angeordnete Balken.

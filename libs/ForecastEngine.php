@@ -355,12 +355,34 @@ private function dwTime($time): int
 
 private function dwWeather(?float $code, ?float $cloud = null): array
 {
+    // MOSMIX ww: getrennte Arten und Staerken statt eines gemeinsamen
+    // Symbols fuer Regen/Schauer bzw. Schnee/Schneeschauer.
     $w = $code === null ? -1 : (int)$code;
-    if (in_array($w, [95, 96, 99], true)) return ['⛈️', 'Gewitter'];
-    if (($w >= 50 && $w <= 67) || ($w >= 80 && $w <= 82)) return ['🌧️', 'Regen'];
-    if (($w >= 68 && $w <= 79) || ($w >= 83 && $w <= 90)) return ['🌨️', 'Schnee / Schauer'];
+    if ($w >= 91 && $w <= 99) return ['⛈️', 'Gewitter'];
+    if ($w >= 80 && $w <= 82) {
+        return ['🌦️', [80 => 'Leichter Regenschauer', 81 => 'Regenschauer', 82 => 'Starker Regenschauer'][$w]];
+    }
+    if ($w >= 83 && $w <= 84) {
+        return ['🌨️', $w === 83 ? 'Leichter Schneeregenschauer' : 'Starker Schneeregenschauer'];
+    }
+    if ($w >= 85 && $w <= 86) {
+        return ['🌨️', $w === 85 ? 'Leichter Schneeschauer' : 'Starker Schneeschauer'];
+    }
+    if ($w === 68 || $w === 69) return ['🌨️', $w === 68 ? 'Leichter Schneeregen' : 'Starker Schneeregen'];
+    if ($w >= 70 && $w <= 79) {
+        if ($w === 71 || $w === 70 || $w === 77 || $w === 78) return ['❄️', 'Leichter Schneefall'];
+        if ($w >= 74 && $w <= 75) return ['❄️', 'Starker Schneefall'];
+        return ['❄️', 'Schnee'];
+    }
+    if ($w >= 50 && $w <= 57) {
+        if ($w === 56 || $w === 57) return ['🌧️', 'Gefrierender Regen'];
+        return ['🌦️', $w <= 51 ? 'Leichter Nieselregen' : ($w >= 55 ? 'Starker Nieselregen' : 'Nieselregen')];
+    }
+    if ($w >= 60 && $w <= 67) {
+        if ($w >= 66) return ['🌧️', 'Gefrierender Regen'];
+        return ['🌧️', $w <= 61 ? 'Leichter Regen' : ($w >= 65 ? 'Starker Regen' : 'Regen')];
+    }
     if ($w >= 40 && $w <= 49) return ['🌫️', 'Nebel'];
-    if ($w >= 90) return ['🌦️', 'Schauer / Gewitter'];
     if ($cloud !== null) {
         if ($cloud < 18) return ['☀️', 'Heiter'];
         if ($cloud < 45) return ['🌤️', 'Leicht bewölkt'];
@@ -524,27 +546,33 @@ private function dwCSS(): string
 .dwx-seven .dwx-week-topinfo{font-size:10px;color:#8593a3;text-align:right;line-height:1.5;white-space:nowrap;padding-top:3px}
 .dwx-seven .dwx-week-topinfo b{display:block;font-weight:650;color:#c4cbd1}
 .dwx-week-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#474d53 #1c2025;margin-top:16px;padding-bottom:10px}
-.dwx-weekgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:700px}
-.dwx-weekday{min-width:0;padding:0 10px 0;text-align:center;position:relative;border-right:1px solid #2c3138;display:flex;align-items:center;flex-direction:column;color:#dfe4e9}
+/* Bewusst schmalere Tages-Spalten: 92 statt bisher rund 105 px. */
+.dwx-weekgrid{display:grid;grid-template-columns:repeat(7,92px);width:max-content;min-width:0;margin-inline:auto}
+.dwx-weekday{min-width:0;padding:0 6px 0;text-align:center;position:relative;border-right:1px solid #2c3138;display:flex;align-items:center;flex-direction:column;color:#dfe4e9}
 .dwx-weekday:first-child{padding-left:2px}.dwx-weekday:last-child{padding-right:2px;border-right:0}
 .dwx-week-temp-area{width:100%;height:136px;position:relative;flex:0 0 136px}
 .dwx-week-track{position:absolute;height:86px;top:25px;left:calc(50% - 4px);width:8px;border-radius:10px;background:linear-gradient(180deg,rgba(86,93,101,.24),rgba(73,78,85,.08));}
 .dwx-week-bar{position:absolute;top:var(--bar-top,30%);height:var(--bar-height,35%);min-height:6px;left:0;right:0;border-radius:6px;background:linear-gradient(180deg,#ff8c73 0%,#edb16f 54%,#d7c57e 100%);box-shadow:0 0 10px rgba(253,147,110,.12)}
-.dwx-week-high,.dwx-week-low{position:absolute;left:50%;transform:translateX(-50%);color:#f5f5f6;font-size:13px;font-weight:730;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.15}
+.dwx-week-high,.dwx-week-low{position:absolute;left:50%;transform:translateX(-50%);color:#f5f5f6;font-size:16px;font-weight:730;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.15}
 .dwx-week-high{bottom:calc(100% + 4px)}.dwx-week-low{top:calc(100% + 4px);color:#b5bdc6;font-weight:570}
 .dwx-week-missing{position:absolute;top:45%;left:50%;transform:translateX(-50%);color:#747f8a}
-.dwx-week-rainrisk{font-size:14px;font-weight:730;line-height:1.15;color:#91c2e5;margin:3px 0 3px;font-variant-numeric:tabular-nums}
-.dwx-week-rainamount{font-size:10px;color:#a7b2be;white-space:nowrap;min-height:16px}
+.dwx-week-rainrisk{line-height:1.15;color:#91c2e5;margin:3px 0 3px;font-variant-numeric:tabular-nums}
+.dwx-week-num{font-size:14px;font-weight:730;font-variant-numeric:tabular-nums;letter-spacing:-.25px}
+.dwx-week-unit{font-size:9px;font-weight:480;color:#9aa7b4;letter-spacing:0}
+.dwx-week-rainrisk .dwx-week-num{font-size:17px;color:#9ccdec}
+.dwx-week-rainrisk .dwx-week-unit{color:#91b7d2}
+.dwx-week-high .dwx-week-unit,.dwx-week-low .dwx-week-unit{font-size:10px;color:inherit}
+.dwx-week-rainamount{color:#a7b2be;white-space:nowrap;min-height:20px;line-height:1.3;display:flex;align-items:baseline;justify-content:center;gap:3px}
+.dwx-week-rainamount .dwx-week-num{font-size:13px}
 .dwx-week-icon{height:34px;margin:9px 0 2px;display:flex;align-items:center;justify-content:center}
 .dwx-week-icon svg{width:29px;height:29px;stroke:#e4ba66;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.dwx-week-icon.is-rain svg,.dwx-week-icon.is-snow svg{stroke:#99b8d0}.dwx-week-icon.is-fog svg,.dwx-week-icon.is-cloud svg{stroke:#b9c5d0}
-.dwx-week-description{font-size:10px;color:#a5b0bc;min-height:28px;line-height:1.28;max-width:98px}
-.dwx-week-value{font-size:11px;color:#b9c3ce;margin-top:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.dwx-week-value .dwx-week-miniicon{color:#efbf70;display:inline-block;margin-right:3px;font-size:12px}
+.dwx-week-icon.is-rain svg,.dwx-week-icon.is-showers svg,.dwx-week-icon.is-snow svg,.dwx-week-icon.is-snow-showers svg,.dwx-week-icon.is-sleet svg{stroke:#b9c5d0}.dwx-week-icon.is-fog svg,.dwx-week-icon.is-cloud svg{stroke:#b9c5d0}
+.dwx-week-value{font-size:11px;color:#b9c3ce;margin-top:4px;min-height:23px;white-space:nowrap;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;justify-content:center;gap:2px}
+.dwx-week-value .dwx-week-miniicon{color:#efbf70;display:inline-block;margin-right:2px;font-size:12px}
 .dwx-week-windarrow{display:inline-block;font-size:14px;color:#b4c0cd;line-height:1;margin-right:3px;vertical-align:-1px;transform:rotate(var(--bearing,0deg))}
 .dwx-week-direction{font-size:10px;color:#9ba6b0;margin-left:2px}
-.dwx-week-ghi{color:#a0abb6;font-size:10px;margin-top:5px;white-space:nowrap;min-height:15px}
-.dwx-week-ghi b{font-weight:560;color:#d5c49a}
+.dwx-week-ghi{color:#a0abb6;font-size:10px;margin-top:3px;white-space:nowrap;min-height:35px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px}
+.dwx-week-ghi .dwx-week-num{color:#d5c49a;font-weight:720;font-size:14px}.dwx-week-ghi .dwx-week-unit{font-size:9px}
 .dwx-week-date{border-top:1px solid #34383e;width:100%;margin-top:13px;padding-top:10px;line-height:1.3;min-height:41px}
 .dwx-week-date strong{display:block;color:#e9ecf0;font-size:11px;font-weight:730}
 .dwx-week-date small{display:block;color:#8e9ba8;font-size:10px;margin-top:2px}
@@ -562,8 +590,8 @@ private function dwCSS(): string
 .dwx-seven .dwx-week-explain .dwx-mark{color:#9fc7e2}
 .dwx-seven .dwx-footer{border-top:0;padding-top:0;margin-top:9px;font-size:10px}
 .dwx-week-mobilecue{display:none;font-size:10px;color:#8d98a5;margin-top:5px}
-@media(max-width:900px){.dwx-weekgrid{min-width:735px}.dwx-weekday{padding:0 8px}}
-@media(max-width:680px){.dwx.dwx-seven{padding:14px 12px}.dwx-seven h2{font-size:15px}.dwx-seven .dwx-week-topinfo{display:none}.dwx-weekgrid{min-width:720px}.dwx-week-mobilecue{display:block}.dwx-week-footer{align-items:flex-start;flex-wrap:wrap}.dwx-week-source{text-align:left!important}}
+@media(max-width:900px){.dwx-weekday{padding:0 6px}}
+@media(max-width:680px){.dwx.dwx-seven{padding:14px 12px}.dwx-seven h2{font-size:15px}.dwx-seven .dwx-week-topinfo{display:none}.dwx-week-mobilecue{display:block}.dwx-week-footer{align-items:flex-start;flex-wrap:wrap}.dwx-week-source{text-align:left!important}}
 @media(max-width:680px){.dwx{padding:12px}.dwx h2{font-size:18px}.dwx-days{grid-template-columns:repeat(2,minmax(0,1fr))}.dwx-pvrow{grid-template-columns:repeat(4,minmax(0,1fr))}.dwx-stat strong{font-size:20px}}
 </style>
 CSS;
@@ -604,21 +632,118 @@ private function dwDatedNotice(string $error, int $stamp, string $source): strin
 }
 
 
-/** SVG-Symbole ohne Abhaengigkeiten von Emoji-Fonts oder externen Icon-Servern. */
+/**
+ * Wetter-SVGs fuer die 7-Tage-Kachel und den Kacheltitel.
+ * Bei teilweise verdeckter Sonne nimmt eine SVG-Maske die Kontur der Wolke
+ * aus Sonnenkreis und Strahlen heraus. Dadurch bleiben die Icons auf jeder
+ * Hintergrundfarbe sauber und es scheinen keine Linien durch die Wolke.
+ */
+private function dwWeatherSvg(string $description): array
+{
+    $cloud='<path d="M6 19h12a4 4 0 0 0 0-8 6 6 0 0 0-11.6 1.3A3.5 3.5 0 0 0 6 19Z"/>';
+    $precipCloud='<path d="M6.1 17.2h12a3.55 3.55 0 0 0 0-7.1 ' .
+        '5.3 5.3 0 0 0-10.2 1.15A3.1 3.1 0 0 0 6.1 17.2Z"/>';
+    $sun='<circle cx="8.9" cy="9.2" r="3.75"/>' .
+        '<path d="M8.9 1.2v2.2M3.3 3.65l1.5 1.5M1.1 9.2h2.2' .
+        'M13 5l1.55-1.55M14.55 9.2h2.1M3.1 14.7l1.5-1.5' .
+        'M8.9 15v2.2M13.5 13.7l1.5 1.5"/>';
+    // Exakt die sechsarmige Form der vom Nutzer bereitgestellten Schneeflocke.
+        $flake='<path data-snowflake="user-reference" d="M 76 0 L 72 2 L 69 7 L 69 28 L 68 29 L 59 22 L 52 26 L 52 33 L 69 50 L 68 72 L 49 61 L 43 38 L 39 35 L 35 35 L 30 39 L 30 50 L 12 40 L 7 40 L 1 44 L 1 55 L 21 68 L 11 72 L 10 80 L 13 83 L 19 84 L 40 78 L 58 90 L 40 101 L 19 95 L 13 96 L 10 99 L 11 107 L 21 111 L 1 124 L 0 133 L 6 139 L 13 139 L 30 129 L 30 140 L 35 144 L 39 144 L 43 141 L 49 118 L 68 107 L 69 129 L 52 146 L 52 153 L 59 157 L 68 150 L 69 172 L 73 178 L 82 179 L 88 173 L 88 151 L 89 150 L 95 156 L 99 157 L 102 156 L 106 150 L 105 146 L 88 129 L 89 107 L 108 118 L 113 138 L 119 144 L 126 142 L 128 138 L 126 131 L 127 129 L 145 139 L 151 139 L 156 135 L 156 124 L 137 112 L 138 110 L 144 109 L 147 106 L 148 101 L 146 97 L 143 95 L 138 95 L 118 101 L 100 91 L 99 89 L 118 78 L 138 84 L 143 84 L 146 82 L 148 78 L 147 73 L 144 70 L 138 69 L 137 67 L 156 55 L 157 46 L 153 41 L 145 40 L 127 50 L 126 48 L 128 41 L 126 37 L 119 35 L 113 41 L 108 61 L 89 72 L 88 50 L 105 33 L 106 29 L 105 26 L 99 22 L 95 23 L 89 29 L 88 6 L 84 1 Z"/>';
+    $isLight=str_contains($description, 'Leichter') || str_contains($description, 'Leichte');
+    $isStrong=str_contains($description, 'Starker') || str_contains($description, 'Starke');
+    $shape=$cloud;
+    $type='cloud';
+
+    // Jede Schnee-Variante verwendet dieselbe vektorisierte Flockenform.
+    // Mehr Flocken und asymmetrische Positionen = kraeftigerer Schauer.
+    $snowflakes=static function(array $placements) use($flake): string {
+        $out='<g fill="#cee3f2" stroke="none">';
+        foreach ($placements as [$x,$y,$scale]) {
+            $out.='<g transform="translate('.$x.' '.$y.') scale('.$scale.')">'.$flake.'</g>';
+        }
+        return $out.'</g>';
+    };
+    if (str_contains($description, 'Gewitter')) {
+        $type='storm';
+        $shape='<g stroke="#b9c5d0">'.$precipCloud.'</g>' .
+            '<path d="m13 18-3 5 4-1-2 4" stroke="#f2c46e" stroke-width="1.8"/>';
+    } elseif (str_contains($description, 'Schneeregen')) {
+        $type='sleet';
+        $shape='<g stroke="#b9c5d0">'.$precipCloud.'</g>' .
+            $snowflakes([[4.8,19.0,0.039]]) .
+            '<g stroke="#79c7eb" stroke-width="1.7"><path d="M15 20l-1.2 4M20 20l-1.2 4"/></g>';
+    } elseif (str_contains($description, 'Schneeschauer')) {
+        $type='snow-showers';
+        // Leichter Schneeschauer: zwei Flocken; starker: drei Flocken.
+        // Die Wolke hat ein zusaetzliches Schauersignal links.
+        $placements=$isLight
+            ? [[5.1,18.8,0.04],[15.8,19.5,0.039]]
+            : [[2.6,18.5,0.036],[10.0,20.0,0.037],[17.4,18.7,0.036]];
+        $shape='<g stroke="#b9c5d0">'.$precipCloud.'</g>' .
+            '<path d="M2 18.5l2.4-.8" stroke="#8dbfdc" stroke-width="1.4"/>' .
+            $snowflakes($placements);
+    } elseif (str_contains($description, 'Schnee') || str_contains($description, 'Schneefall')) {
+        $type='snow';
+        $placements=$isLight ? [[9,19.2,0.044]] :
+            ($isStrong ? [[2.8,18.2,0.036],[10,20,0.037],[17.4,18.6,0.036]] :
+                         [[5.9,18.2,0.046],[15,18.8,0.042]]);
+        $shape='<g stroke="#b9c5d0">'.$precipCloud.'</g>'.$snowflakes($placements);
+    } elseif (str_contains($description, 'Regenschauer')) {
+        $type='showers';
+        // Einzelne dickere, unregelmaessige Tropfen statt gleichmaessiger
+        // Strichregen: eigener Look fuer Schauer. Die Zahl steigt mit der Staerke.
+        $xs=$isLight ? [11.0,17.5] : ($isStrong ? [5.5,10.2,15.2,20.0] : [7.4,13.3,19.0]);
+        $drops='<g fill="#82c9f2" stroke="none">';
+        foreach ($xs as $i=>$x) {
+            $y=19.4+(($i%2)*1.3);
+            $drops.='<path d="M'.$x.' '.$y.'l-1.4 3.2a1.55 1.55 0 1 0 2.8 0Z"/>';
+        }
+        $shape='<g stroke="#b9c5d0">'.$precipCloud.'</g>'.$drops.'</g>';
+    } elseif (str_contains($description, 'Regen') || str_contains($description, 'Nieselregen')) {
+        $type='rain';
+        // Gleichmaessiger Regen aus zwei, drei oder vier schmalen Streifen.
+        $xs=$isLight ? [9.0,17.0] : ($isStrong ? [5.8,10.4,15.0,19.6] : [7.1,13.0,18.9]);
+        $drops='<g stroke="#86c4ea" stroke-width="1.65">';
+        foreach ($xs as $x) {
+            $drops.='<path d="M'.$x.' 20l-1.1 4.2"/>';
+        }
+        $shape='<g stroke="#b9c5d0">'.$precipCloud.'</g>'.$drops.'</g>';
+    } elseif (str_contains($description, 'Nebel')) {
+        $type='fog';
+        $shape='<path d="M3 8h18M1 12h16M6 16h17M4 20h14"/>';
+    } elseif (str_contains($description, 'Heiter')) {
+        $type='sun';
+        $shape='<circle cx="12" cy="12" r="4"/>' .
+            '<path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2.2 2.2' .
+            'M16.8 16.8 19 19M5 19l2.2-2.2M16.8 7.2 19 5"/>';
+    } elseif (str_contains($description, 'Leicht') || str_contains($description, 'Wechselhaft') || str_contains($description, 'Bewölkt')) {
+        $light=str_contains($description, 'Leicht') || str_contains($description, 'Wechselhaft');
+        $type=$light ? 'partial' : 'cloudy';
+        $front=$light
+            ? '<g transform="translate(3.5 2) scale(.82)">'.$cloud.'</g>'
+            : '<g transform="translate(-1 0) scale(1.02)">'.$cloud.'</g>';
+        static $maskNumber=0;
+        $maskNumber++;
+        $maskId='dwx-weather-mask-'.$this->InstanceID.'-'.$maskNumber;
+        $shape='<defs><mask id="'.$maskId.'" maskUnits="userSpaceOnUse">' .
+            '<rect x="0" y="0" width="26" height="28" fill="#fff"/>' .
+            '<g fill="#000" stroke="#000" stroke-width="1.8">'.$front.'</g>' .
+            '</mask></defs>' .
+            '<g stroke="#e4ba66" stroke-width="1.55" mask="url(#'.$maskId.')">'.$sun.'</g>' .
+            '<g stroke="#becad4" stroke-width="1.55">'.$front.'</g>';
+    }
+    return ['type'=>$type,
+        'svg'=>'<svg viewBox="0 0 26 28" fill="none" stroke="currentColor" ' .
+            'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ' .
+            'aria-hidden="true" focusable="false">'.$shape.'</svg>'];
+}
+
+/** Dieselben SVG-Formen werden in Einzelkachel und Hauptkachel benutzt. */
 private function dwWeekIcon(string $description): string
 {
-    $sun='<circle cx="9" cy="8" r="3"/><path d="M9 1v2M9 13v2M2 8h2M14 8h2M4 3l1.5 1.5M13 11.5l1.5 1.5M4 13l1.5-1.5"/>';
-    $cloud='<path d="M6 19h12a4 4 0 0 0 0-8 6 6 0 0 0-11.6 1.3A3.5 3.5 0 0 0 6 19Z"/>';
-    $type='cloud';
-    if (str_contains($description,'Gewitter')) { $type='storm'; $shape=$cloud.'<path d="m13 20-3 4 4-1-2 3"/>'; }
-    elseif (str_contains($description,'Schnee')) { $type='snow'; $shape=$cloud.'<path d="M8 21v3m-1.5-1.5h3M15 21v3m-1.5-1.5h3"/>'; }
-    elseif (str_contains($description,'Regen') || str_contains($description,'Schauer')) { $type='rain'; $shape=$cloud.'<path d="m8 21-1 2m6-2-1 2m6-2-1 2"/>'; }
-    elseif (str_contains($description,'Nebel')) { $type='fog'; $shape='<path d="M3 8h18M1 12h16M6 16h17M4 20h14"/>'; }
-    elseif (str_contains($description,'Heiter')) { $type='sun'; $shape='<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2.2 2.2M16.8 16.8 19 19M5 19l2.2-2.2M16.8 7.2 19 5"/>'; }
-    elseif (str_contains($description,'Leicht') || str_contains($description,'Wechselhaft') || str_contains($description,'Bewölkt')) { $type='partial'; $shape=$sun.$cloud; }
-    else { $shape=$cloud; }
-    return '<span class="dwx-week-icon is-'.$type.'" role="img" aria-label="'.$this->dwEsc($description).'">' .
-        '<svg viewBox="0 0 26 28" aria-hidden="true" focusable="false">'.$shape.'</svg></span>';
+    $icon=$this->dwWeatherSvg($description);
+    return '<span class="dwx-week-icon is-'.$icon['type'].'" role="img" aria-label="'.$this->dwEsc($description).'" title="'.$this->dwEsc($description).'">' .
+        $icon['svg'].'</span>';
 }
 
 private function dwWeekWindDirection(?float $bearing): string
@@ -633,8 +758,7 @@ private function dwDailyHtml(array $days, array $warnings, bool $warnOK, int $wa
     string $warnHook = '', string $warnToken = '', bool $hookReady = false, int $widgetId = 0): string
 {
     $title = $this->dwEsc($this->setting('DW_ORT'));
-    $headerIcon = '<svg viewBox="0 0 26 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' .
-        '<circle cx="9" cy="9" r="3"/><path d="M9 1v3M2 9h3M14 9h3M3 3l2.2 2.2"/><path d="M7 21h13a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.6A3.3 3.3 0 0 0 7 21Z"/></svg>';
+    $headerIcon = $this->dwWeatherSvg('Leicht bewölkt')['svg'];
     $html=$this->dwCSS() . '<section class="dwx dwx-seven" aria-label="7-Tage-Wettervorhersage '.$title.'">' .
         '<header class="dwx-week-header"><div class="dwx-week-titlebox"><span class="dwx-week-emblem">'.$headerIcon.'</span><div>' .
         '<h2>7-Tage-Vorhersage</h2><div class="dwx-week-sub">'.$title.' · DWD MOSMIX_L · Tagesübersicht</div></div></div>' .
@@ -653,9 +777,8 @@ private function dwDailyHtml(array $days, array $warnings, bool $warnOK, int $wa
         $today=date('Y-m-d'); $tomorrow=date('Y-m-d',strtotime('+1 day'));
         $weekday=['So','Mo','Di','Mi','Do','Fr','Sa'];
         $columnCount=count($days);
-        $minWidth=max(250,$columnCount*105);
         $html.='<div class="dwx-week-scroll" role="region" aria-label="Wettertage mit senkrechten Temperaturbereichen, seitlich scrollbar" tabindex="0">' .
-            '<div class="dwx-weekgrid" style="grid-template-columns:repeat('.$columnCount.',minmax(92px,1fr));min-width:'.$minWidth.'px">';
+            '<div class="dwx-weekgrid" style="grid-template-columns:repeat('.$columnCount.',92px)">';
         foreach($days as $day){
             $ts=strtotime($day['day'].' 12:00:00');
             $label=$day['day']===$today?'Heute':($day['day']===$tomorrow?'Morgen':$weekday[(int)date('w',$ts)]);
@@ -669,27 +792,26 @@ private function dwDailyHtml(array $days, array $warnings, bool $warnOK, int $wa
                 if($top+$height>100)$height=100-$top;
                 $style='--bar-top:'.number_format($top,2,'.','').'%;--bar-height:'.number_format($height,2,'.','').'%';
                 $temps='<div class="dwx-week-track"><div class="dwx-week-bar" style="'.$style.'">' .
-                    '<span class="dwx-week-high">'.$this->dwFmt($max,0).'°</span>' .
-                    '<span class="dwx-week-low">'.$this->dwFmt($min,0).'°</span></div></div>';
+                    '<span class="dwx-week-high">'.$this->dwFmt($max,0).'<small class="dwx-week-unit">°</small></span>' .
+                    '<span class="dwx-week-low">'.$this->dwFmt($min,0).'<small class="dwx-week-unit">°</small></span></div></div>';
             }
             $dir=is_numeric($day['wind_dir']??null)?(float)$day['wind_dir']:null;
             $dirLabel=$this->dwWeekWindDirection($dir);
-            $wind=$this->dwFmt($day['wind']??null,0).' km/h';
+            $wind=$this->dwFmt($day['wind']??null,0);
             $windHtml=$dirLabel!=='' ? '<span class="dwx-week-windarrow" style="--bearing:'.number_format($dir,0,'.','').'deg" title="Wind aus '.$this->dwEsc($dirLabel).'">↑</span>' : '';
-            $windHtml.=$this->dwEsc($wind).($dirLabel!==''?'<span class="dwx-week-direction">'.$this->dwEsc($dirLabel).'</span>':'');
+            $windHtml.='<strong class="dwx-week-num">'.$this->dwEsc($wind).'</strong><small class="dwx-week-unit">km/h</small>'.($dirLabel!==''?'<span class="dwx-week-direction">'.$this->dwEsc($dirLabel).'</span>':'');
             $rainProb=$this->dwFmt($day['prob']??null,0);
-            $rainQty=($day['rainN']??0)>0 ? $this->dwFmt($day['rain'],1).' mm':'– mm';
-            $sunHours=($day['sunN']??0)>0 ? $this->dwFmt($day['sun']/3600,1).' h':'– h';
+            $rainQty=($day['rainN']??0)>0 ? $this->dwFmt($day['rain'],1):'–';
+            $sunHours=($day['sunN']??0)>0 ? $this->dwFmt($day['sun']/3600,1):'–';
             $ghi=(($day['ghiN']??0)>0) ? $this->dwFmt($day['ghi'],2) : '–';
             $html.='<article class="dwx-weekday" aria-label="'.$this->dwEsc($label.' '.date('d.m.',$ts)).'">' .
                 '<div class="dwx-week-temp-area">'.$temps.'</div>' .
-                '<div class="dwx-week-rainrisk" title="Maximale stündliche Regenwahrscheinlichkeit">'.$rainProb.' %</div>' .
-                '<div class="dwx-week-rainamount" title="Prognostizierte Niederschlagsmenge">'.$rainQty.'</div>' .
+                '<div class="dwx-week-rainrisk" title="Maximale stündliche Regenwahrscheinlichkeit"><strong class="dwx-week-num">'.$rainProb.'</strong><small class="dwx-week-unit">%</small></div>' .
+                '<div class="dwx-week-rainamount" title="Prognostizierte Niederschlagsmenge"><strong class="dwx-week-num">'.$rainQty.'</strong><small class="dwx-week-unit">mm</small></div>' .
                 $this->dwWeekIcon($description) .
-                '<div class="dwx-week-description">'.$this->dwEsc($description).'</div>' .
-                '<div class="dwx-week-value" title="Sonnenscheindauer"><span class="dwx-week-miniicon">☀</span>'.$sunHours.'</div>' .
+                '<div class="dwx-week-value" title="Sonnenscheindauer"><span class="dwx-week-miniicon">☀</span><strong class="dwx-week-num">'.$sunHours.'</strong><small class="dwx-week-unit">h</small></div>' .
                 '<div class="dwx-week-value" title="Maximale Windgeschwindigkeit und Richtung">'.$windHtml.'</div>' .
-                '<div class="dwx-week-ghi" title="Globalstrahlung horizontal (GHI)">GHI <b>'.$ghi.'</b><br>kWh/m²</div>' .
+                '<div class="dwx-week-ghi" title="Globalstrahlung horizontal (GHI)"><span class="dwx-week-unit">GHI</span><b class="dwx-week-num">'.$ghi.'</b><small class="dwx-week-unit">kWh/m²</small></div>' .
                 '<div class="dwx-week-date"><strong>'.$this->dwEsc($label).'</strong><small>'.date('d.m.',$ts).'</small></div></article>';
         }
         $html.='</div></div><div class="dwx-week-mobilecue">← Für weitere Tage seitlich wischen →</div>';

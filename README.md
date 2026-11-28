@@ -2,7 +2,19 @@
 
 **GitHub-installierbare Modulbibliothek für IP-Symcon ≥ 8.1**. Überführt das bisherige DWD-MOSMIX/PV-Skript V3.5 in eine Instanz mit konfigurierbaren Eigenschaften, eigenem WebHook, Timersteuerung und von anderen Instanzen getrennten Daten.
 
-## Neu ab 1.1.1: 7-Tage-Kachel im vertikalen Spaltenlayout
+## Neu ab 1.1.5: Wettericons ohne sichtbare Textbeschriftung
+
+In der 7-Tage-Vorhersage wird die Wetterbezeichnung unter den Symbolen nicht mehr angezeigt. Der Status bleibt als Tooltip (Mauszeiger über dem Icon) und für Screenreader im Symbol erhalten. Layout und übrige Daten bleiben unverändert.
+
+## Neu ab 1.1.4: schmalere Spalten, lesbare Kennzahlen, Niederschlags-Icons
+
+Die sieben Tages-Spalten sind von etwa 105 auf **92 Pixel** Breite verkleinert. Groessere Zahlen und bewusst kleinere Einheiten (° / % / mm / h / km/h / kWh/m²) verbessern die Lesbarkeit. Die Tagesleiste bleibt waagerecht scrollbar, und alle Werte und DWD-Quellenhinweise bleiben erhalten.
+
+Die Vorhersage unterscheidet anhand der DWD-MOSMIX-ww-Codes jetzt **Regen** (gleichmaessige Regenstriche), **Regenschauer** (dickere einzelne Tropfen), **Schneefall** (1 bis 3 Schneeflocken) und **Schneeschauer** (mehrere versetzte Schneeflocken), jeweils mit Abstufungen fuer leichten und starken Niederschlag. Auch Schneeregen hat ein eigenes gemischtes Symbol. Alle Schneeflocken verwenden weiterhin die Kontur aus `DWDWeather/assets/snowflake.svg`. Dieselben SVGs erscheinen in Einzelkachel und Hauptkachel.
+
+Die vereinfachte Modellansicht und die PV-Berechnung wurden nicht veraendert. Die Angabe der Niederschlagsstaerke ist eine **Wettercode-Kategorie**, nicht eine direkte Klassifikation allein anhand der Tagesniederschlagssumme.
+
+## Neu ab 1.1.3: 7-Tage-Kachel im vertikalen Spaltenlayout
 
 Die 7-Tage-Vorhersage erscheint in der **Einzelkachel und in der Hauptkachel-Übersicht** wie gewünscht in sieben nebeneinanderliegenden Spalten. Senkrechte Temperaturbereiche mit Höchstwert oben und Tiefstwert unten orientieren sich am Today-Weather-Prinzip, bleiben aber in der dunklen DWD-Gestaltung. Darunter stehen je Tag: maximale stündliche Regenwahrscheinlichkeit, Niederschlagssumme (mm), Wetterzustand mit eigenem SVG-Symbol, Sonnenscheindauer, maximale Windgeschwindigkeit und – sofern DWD MOSMIX `DD` liefert – Windrichtung, Globalstrahlung (GHI), Wochentag und Datum. Warnstatus und die kompakte Stationskennung bleiben eingeblendet; ausführliche Quellen- und Interpretationshinweise sind über „Hinweise & Datenquellen“ aufklappbar. Auf Smartphones kann man durch alle sieben Spalten seitlich wischen. Es gehen **keine bisherigen Werte verloren**.
 
@@ -118,3 +130,10 @@ Die GitHub-Actions-Konfiguration prüft PHP-Syntax, JSON-Struktur und einen simu
 - Der GitHub-Paketcode wurde mit PHP 8.4 syntaxgeprüft und mit simulierten Symcon-Funktionen getestet. **Ein Live-Test auf deinem IP-Symcon-Server und echte DWD-/Open-Meteo-Abrufe sind noch nicht durchgeführt.**
 
 Dieser Quellcode steht unter der MIT-Lizenz. Rechte und Lizenzbedingungen der externen Wetterdaten/Datenanbieter bleiben davon unberührt.
+
+## Wettericons ab V1.1.4
+
+„Leicht bewölkt“ und „Bewölkt“ besitzen getrennte SVG-Symbole. Sonnenlinien werden hinter der transparenten Wolke per Maske verborgen; der rechte obere Sonnenstrahl ist vollständig. Schnee und Schneeschauer verwenden sechsarmige Schneeflocken. Die Darstellung bleibt auch bei 29 px ohne externe Bibliotheken nutzbar.
+
+### Schneeflocke (Version 1.1.3)
+Die für Schnee und Schneeschauer verwendete Schneeflockenform entspricht der vom Nutzer vorgegebenen sechsarmigen Vorlage. Als editierbare SVG-Kontur liegt sie unter `DWDWeather/assets/snowflake.svg`; in den Kacheln wird sie direkt als Inline-SVG gerendert.
