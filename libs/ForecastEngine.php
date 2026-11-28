@@ -543,6 +543,67 @@ private function dwCSS(): string
 .dwx-twohour-grid table{min-width:880px}.dwx-twohour-grid th:nth-child(2),.dwx-twohour-grid td:nth-child(2){text-align:left}.dwx-twohour-grid td:nth-child(2){color:#d3d7df}.dwx-twohour-grid td:nth-child(3){font-weight:700}
 .dwx-warn-state{margin-top:15px;border:1px solid #454a54;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:7px;background:#22262c}.dwx-warn-state strong{font-size:19px}.dwx-warn-state span{font-size:12px;line-height:1.6}.dwx-warn-state-clear{background:#142c22;border-color:#387353;color:#b4edc9}.dwx-warn-state-error{background:#552e2c;border-color:#bc5c52;color:#ffd2ce}.dwx-warn-state-active{background:#513b29;border-color:#b88a4b;color:#ffe4b9}.dwx-warn-state-active.dwx-l2{background:#39465a;border-color:#6fa6da}.dwx-warn-state-active.dwx-l3{background:#644425;border-color:#d99a4e}.dwx-warn-state-active.dwx-l4{background:#612d2c;border-color:#e2655f}.dwx-warn-state-active.dwx-l5{background:#5b263e;border-color:#ed6196}
 .dwx-warning h3{font-size:15px;margin:0 0 8px;line-height:1.35}.dwx-warning p{font-size:12px;line-height:1.6;color:#f1f3f6;margin:8px 0 0}.dwx-warning .dwx-time{font-size:11px;color:#d3e0ed}
+/* Warnungskachel: moderne, reduzierte Darstellung; Warnstufen bleiben farblich codiert. */
+.dwx.dwx-warnings-v2{background:linear-gradient(150deg,#191c20,#14171a);border:1px solid #343a41;border-radius:10px;padding:18px 20px 14px;max-width:100%;color:#eceef2}
+.dwx-warnings-header{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:17px}
+.dwx-warnings-brand{display:flex;gap:10px;align-items:center;min-width:0}
+.dwx-warnings-emblem{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid #47413a;background:#29261e;border-radius:7px;color:#edc16e}
+.dwx-warnings-heading{min-width:0}.dwx-warnings-heading h2{font-size:16px;line-height:1.25;letter-spacing:-.03em;font-weight:720;margin:0}
+.dwx-warnings-location{font-size:11px;color:#9ba5b1;margin-top:4px;line-height:1.45}
+.dwx-warnings-checked{font-size:10px;line-height:1.6;text-align:right;color:#bdc4d0;flex:0 0 auto}.dwx-warnings-checked span{color:#8894a2}
+.dwx-warnings-state{--dwx-warn-accent:#88a0b7;--dwx-warn-tint:#222832;background:#202429;border:1px solid #414851;border-left:3px solid var(--dwx-warn-accent);border-radius:7px;padding:14px 15px;display:flex;gap:13px;align-items:center;min-width:0}
+.dwx-warnings-state-icon{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;font-size:21px;font-weight:800;background:var(--dwx-warn-tint);border:1px solid color-mix(in srgb,var(--dwx-warn-accent),transparent 62%);border-radius:7px;color:var(--dwx-warn-accent)}
+.dwx-warnings-state-body{flex:1;min-width:0}.dwx-warnings-eyebrow{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#9da8b5;margin-bottom:3px}
+.dwx-warnings-state-body strong{display:block;font-size:20px;font-weight:720;letter-spacing:-.035em;line-height:1.2}
+.dwx-warnings-state-body p{font-size:11px;line-height:1.5;color:#aeb7c1;margin:6px 0 0}
+.dwx-warnings-status-chip{font-size:10px;font-weight:730;color:var(--dwx-warn-accent);background:var(--dwx-warn-tint);border:1px solid color-mix(in srgb,var(--dwx-warn-accent),transparent 70%);border-radius:5px;padding:6px 9px;white-space:nowrap;flex:0 0 auto}
+.dwx-warnings-state-clear{--dwx-warn-accent:#80cba5;--dwx-warn-tint:#173b2e}
+.dwx-warnings-state-error{--dwx-warn-accent:#ef9f86;--dwx-warn-tint:#45291f}
+.dwx-warn-level-1{--dwx-warn-accent:#8aaed0;--dwx-warn-tint:#293b4d}
+.dwx-warn-level-2{--dwx-warn-accent:#6daee8;--dwx-warn-tint:#203c56}
+.dwx-warn-level-3{--dwx-warn-accent:#eac071;--dwx-warn-tint:#463821}
+.dwx-warn-level-4{--dwx-warn-accent:#f0837a;--dwx-warn-tint:#4b2928}
+.dwx-warn-level-5{--dwx-warn-accent:#ed89b6;--dwx-warn-tint:#48283c}
+.dwx-warnings-list-title{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:21px 0 9px;font-size:12px;color:#e6eaf0;font-weight:700}
+.dwx-warnings-list-count{font-size:10px;color:#99a4b0;font-weight:500}
+.dwx-warnings-list{display:grid;gap:9px}
+.dwx-warnings-entry{background:#1c2025;border:1px solid #363d44;border-left:3px solid var(--dwx-warn-accent);border-radius:7px;padding:12px 14px;min-width:0}
+.dwx-warnings-entry-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.dwx-warnings-level{font-size:10px;font-weight:750;color:var(--dwx-warn-accent);letter-spacing:.015em}
+.dwx-warnings-phase{font-size:10px;color:#adb6c2}
+.dwx-warnings-entry h3{font-size:15px;line-height:1.35;font-weight:700;margin:0 0 12px;color:#f1f3f5;letter-spacing:-.015em}
+.dwx-warnings-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:440px;margin-top:7px}
+.dwx-warnings-dates div{display:flex;flex-direction:column;gap:4px}.dwx-warnings-dates small{font-size:10px;color:#8c98a5}.dwx-warnings-dates strong{font-size:12px;color:#e0e5e9;font-weight:650;font-variant-numeric:tabular-nums}
+.dwx-warnings-entry-context{font-size:11px;color:#98a5b2;margin:11px 0 0;line-height:1.45}
+.dwx-warnings-more{margin-top:12px;border-top:1px solid #343b42;padding-top:0}
+.dwx-warnings-more summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;color:#d1d7df;font-size:11px;font-weight:650;padding:12px 0 2px;min-height:36px;outline-offset:3px}
+.dwx-warnings-more summary::-webkit-details-marker{display:none}
+.dwx-warnings-more summary span{transition:transform .15s;color:#a5adb8;font-size:14px}
+.dwx-warnings-more[open] summary span{transform:rotate(180deg)}
+.dwx-warnings-copy{margin-top:12px}.dwx-warnings-copylabel{font-size:10px;letter-spacing:.04em;font-weight:700;color:#aeb9c6;text-transform:uppercase}
+.dwx-warnings-copy p{font-size:12px;line-height:1.65;color:#d9dfe6;margin:6px 0 0}
+.dwx-warnings-advice{border:1px solid #434244;background:#28272a;border-radius:6px;padding:11px 12px;margin-top:12px}
+.dwx-warnings-advice .dwx-warnings-copylabel{color:var(--dwx-warn-accent)}
+.dwx-warnings-footer{display:flex;flex-direction:column;gap:6px;font-size:10px;color:#919ba7;line-height:1.5;margin-top:16px;padding-top:12px;border-top:1px solid #32373e}
+.dwx-warnings-footer div:nth-child(2){display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+.dwx-warnings-footer a{color:#bfcbd8;text-decoration:underline;text-decoration-color:#687381;text-underline-offset:3px}
+@media(max-width:560px){
+ .dwx.dwx-warnings-v2{padding:13px 12px 12px}
+ .dwx-warnings-header{margin-bottom:12px;gap:8px;flex-wrap:wrap}
+ .dwx-warnings-heading h2{font-size:14px}
+ .dwx-warnings-location{font-size:10px}
+ .dwx-warnings-checked{text-align:left;margin-left:44px;font-size:9px}
+ .dwx-warnings-state{padding:11px 10px;gap:9px;align-items:start;flex-wrap:wrap}
+ .dwx-warnings-state-icon{width:30px;height:30px;flex-basis:30px;font-size:17px}
+ .dwx-warnings-state-body strong{font-size:16px}
+ .dwx-warnings-state-body p{font-size:10px}
+ .dwx-warnings-status-chip{margin-left:39px;padding:4px 8px;font-size:9px}
+ .dwx-warnings-entry{padding:11px 10px}
+ .dwx-warnings-entry h3{font-size:14px}
+ .dwx-warnings-dates strong{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.dwx-warnings-more summary span{transition:none}}
+
 /* 7-Tage-Kachel: horizontale Today-Weather-artige Spalten, ohne Datenverlust. */
 .dwx.dwx-seven{background:linear-gradient(160deg,#191c20,#14171a);border:1px solid #363a42;border-radius:10px;padding:18px 20px 14px}
 .dwx-seven .dwx-week-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -1807,44 +1868,96 @@ private function dwCompareHtml(array $joined, array $pvRows, array $warnings, bo
 
 private function dwWarningHtml(array $warnings, bool $warnOK, int $warnStamp): string
 {
-    $html=$this->dwCSS().'<div class="dwx"><div class="dwx-head"><div><h2>⚠️ DWD-Wetterwarnungen</h2>' .
-        '<div class="dwx-sub">Standort '.$this->dwEsc($this->setting('DW_ORT')).' · Warngebiet '.$this->dwEsc($this->setting('DW_WARNGEBIET_NAME')).' · Prüfung alle 15 Minuten</div></div>' .
-        '<span class="dwx-muted">DWD WarnWetter</span></div>';
-    $warnFresh = $warnOK && $warnStamp > 0 && $warnStamp >= time()-3600;
-    $stampText = $warnStamp > 0 ? date('d.m.Y H:i', $warnStamp) . ' Uhr' : 'noch kein erfolgreicher Abruf';
-    if (!$warnFresh) {
-        $html .= '<div class="dwx-warn-state dwx-warn-state-error"><strong>⚠️ Warnstatus nicht aktuell / ungeprüft</strong>' .
-            '<span>Letzter erfolgreicher Abruf: '.$this->dwEsc($stampText).'. Die folgenden Daten können veraltet sein. ' .
-            'Keine automatische Entwarnung.</span></div>';
-    } elseif (count($warnings) === 0) {
-        $html .= '<div class="dwx-warn-state dwx-warn-state-clear"><strong>✓ Aktuell warnungsfrei</strong>' .
-            '<span>Fuer '.$this->dwEsc($this->setting('DW_WARNGEBIET_NAME')).' liegen zurzeit keine aktiven amtlichen DWD-Wetterwarnungen vor.' .
-            ' Letzter Abruf: '.$this->dwEsc($stampText).'.</span></div>';
-    } else {
-        $highest = max(array_map(static function (array $warning): int {
-            return max(1, min(5, (int)($warning['level'] ?? 2)));
-        }, $warnings));
-        $html .= '<div class="dwx-warn-state dwx-warn-state-active dwx-l'.$highest.'">' .
-            '<strong>⚠️ '.count($warnings).' DWD-Warnmeldung'.(count($warnings)===1?'':'en').' vorhanden</strong>' .
-            '<span>Höchste Warnstufe: '.(int)$highest.' · '.$this->dwEsc($this->setting('DW_WARNGEBIET_NAME')).' · ' .
-            'Stand: '.$this->dwEsc($stampText).'</span></div>';
-    }
+    // Eine einheitliche Ausgabe fuer die eigenstaendige Warnkachel, das
+    // Hauptdashboard und die geschuetzte, nur lesende Warnungsansicht.
+    // Ungepruefte oder abgelaufene Daten duerfen niemals Entwarnung ausloesen.
+    $place = $this->dwEsc(trim((string)$this->setting('DW_ORT')));
+    $region = $this->dwEsc(trim((string)$this->setting('DW_WARNGEBIET_NAME')));
+    $fresh = $warnOK && $warnStamp > 0 && $warnStamp >= time() - 3600;
+    $stamp = $warnStamp > 0 ? date('d.m.Y · H:i', $warnStamp) . ' Uhr' : 'noch kein erfolgreicher Abruf';
+    $count = count($warnings);
+    $levelNames = [1=>'Vorabinformation', 2=>'Wetterwarnung', 3=>'Markantes Wetter',
+                   4=>'Unwetter', 5=>'Extremes Unwetter'];
+    $highest = 0;
     foreach ($warnings as $warning) {
-        $level=max(1,min(5,(int)($warning['level'] ?? 2)));
-        $levelText=[1=>'Vorabinformation',2=>'Wetterwarnung',3=>'Markantes Wetter',4=>'Unwetter',5=>'Extremes Unwetter'][$level];
-        $from=$warning['start'] ? date('d.m. H:i',$warning['start']) : 'offen';
-        $until=$warning['end'] ? date('d.m. H:i',$warning['end']) : 'offen';
-        $html.='<article class="dwx-warning dwx-l'.$level.'"><h3>⚠️ '.$this->dwEsc($warning['headline']).'</h3>' .
-            '<div class="dwx-time">'.$this->dwEsc($levelText).' · '.$this->dwEsc($from).' – '.$this->dwEsc($until).' Uhr</div>';
-        if ($warning['description']!=='') $html.='<p>'.nl2br($this->dwEsc($warning['description'])).'</p>';
-        if ($warning['instruction']!=='') $html.='<p><strong>Verhalten:</strong> '.nl2br($this->dwEsc($warning['instruction'])).'</p>';
-        $html.='</article>';
+        $highest = max($highest, max(1, min(5, (int)($warning['level'] ?? 2))));
     }
-    return $html.'<div class="dwx-footer">Warnungen gelten für ein Kreisgebiet und müssen nicht genau auf '.$this->dwEsc($this->setting('DW_ORT')).' zutreffen.' .
-        ' Bitte bei sicherheitskritischen Entscheidungen die <a href="https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html" target="_blank" rel="noopener">amtliche DWD-Warnkarte</a> nutzen.' .
-        '<br>Letzter erfolgreicher Abruf: '.($warnStamp ? date('d.m.Y H:i',$warnStamp).' Uhr':'keiner').
-        ' · © <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst</a></div></div>';
+    $icon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.7a2 2 0 0 1 2 0l8.3 14.1a1.8 1.8 0 0 1-1.55 2.7H4.25a1.8 1.8 0 0 1-1.55-2.7L11 4.7Z"/><path d="M12 9.2v5.8"/><path d="M12 18h.01"/></svg>';
+    $html = $this->dwCSS() . '<section class="dwx dwx-warnings-v2" aria-label="DWD-Wetterwarnungen">' .
+        '<header class="dwx-warnings-header"><div class="dwx-warnings-brand">' .
+        '<span class="dwx-warnings-emblem">'.$icon.'</span><div class="dwx-warnings-heading">' .
+        '<h2>DWD-Wetterwarnungen</h2><div class="dwx-warnings-location">'.$place.' <span aria-hidden="true">·</span> '.$region.'</div>' .
+        '</div></div><div class="dwx-warnings-checked">DWD WarnWetter<br><span>Stand: '.$this->dwEsc($stamp).'</span></div></header>';
+
+    if (!$fresh) {
+        $html .= '<div class="dwx-warnings-state dwx-warnings-state-error" role="status">' .
+            '<div class="dwx-warnings-state-icon" aria-hidden="true">!</div>' .
+            '<div class="dwx-warnings-state-body"><div class="dwx-warnings-eyebrow">Datenstatus</div>' .
+            '<strong>Warnstatus derzeit ungeprüft</strong><p>Der letzte erfolgreiche Abruf liegt außerhalb des gültigen Zeitfensters oder ist nicht vorhanden. ' .
+            'Eine Entwarnung ist deshalb nicht möglich.</p></div><span class="dwx-warnings-status-chip">Nicht aktuell</span></div>';
+    } elseif ($count === 0) {
+        $html .= '<div class="dwx-warnings-state dwx-warnings-state-clear" role="status">' .
+            '<div class="dwx-warnings-state-icon" aria-hidden="true">✓</div>' .
+            '<div class="dwx-warnings-state-body"><div class="dwx-warnings-eyebrow">Aktuelle Warnlage</div>' .
+            '<strong>Aktuell warnungsfrei</strong><p>Für '.$region.' liegen derzeit keine aktiven amtlichen DWD-Wetterwarnungen vor.</p></div>' .
+            '<span class="dwx-warnings-status-chip">Geprüft</span></div>';
+    } else {
+        $label = $levelNames[$highest] ?? 'Wetterwarnung';
+        $html .= '<div class="dwx-warnings-state dwx-warnings-state-active dwx-warn-level-'.$highest.'" role="status">' .
+            '<div class="dwx-warnings-state-icon" aria-hidden="true">!</div>' .
+            '<div class="dwx-warnings-state-body"><div class="dwx-warnings-eyebrow">Amtliche Warnlage</div>' .
+            '<strong>'.$count.' Warnmeldung'.($count===1?'':'en').' für das Gebiet</strong>' .
+            '<p>Höchste Warnstufe: '.$this->dwEsc($label).' · Alle Meldungen und Zeiträume unten</p></div>' .
+            '<span class="dwx-warnings-status-chip">Stufe '.$highest.'</span></div>';
+    }
+    if ($count > 0) {
+        $html .= '<div class="dwx-warnings-list-title"><span>'.($fresh ? 'Aktuelle Warnmeldungen' : 'Zuletzt gespeicherte Warnmeldungen (ungeprüft)').'</span>' .
+            '<span class="dwx-warnings-list-count">'.$count.' Meldung'.($count===1?'':'en').'</span></div>' .
+            '<div class="dwx-warnings-list">';
+        foreach ($warnings as $i=>$warning) {
+            $level = max(1, min(5, (int)($warning['level'] ?? 2)));
+            $start = (int)($warning['start'] ?? 0);
+            $end = (int)($warning['end'] ?? 0);
+            $future = $start > time();
+            $from = $start > 0 ? date('d.m. · H:i', $start).' Uhr' : 'offen';
+            $until = $end > 0 ? date('d.m. · H:i', $end).' Uhr' : 'offen';
+            $headline = trim((string)($warning['headline'] ?? ''));
+            if ($headline === '') $headline = (string)($warning['event'] ?? 'Wetterwarnung');
+            $event = trim((string)($warning['event'] ?? ''));
+            $warningRegion = trim((string)($warning['regionName'] ?? ''));
+            $description = trim((string)($warning['description'] ?? ''));
+            $instruction = trim((string)($warning['instruction'] ?? ''));
+            $hasDetails = $description !== '' || $instruction !== '';
+            $html .= '<article class="dwx-warnings-entry dwx-warn-level-'.$level.'">' .
+                '<div class="dwx-warnings-entry-top"><span class="dwx-warnings-level">' .
+                $this->dwEsc($levelNames[$level]).' · Stufe '.$level.'</span>' .
+                '<span class="dwx-warnings-phase">'.($future?'Beginnt später':($fresh?'Gültige Warnmeldung':'Nicht verifiziert')).'</span></div>' .
+                '<h3>'.$this->dwEsc($headline).'</h3>' .
+                '<div class="dwx-warnings-dates"><div><small>Beginn</small><strong>'.$this->dwEsc($from).'</strong></div>' .
+                '<div><small>Ende</small><strong>'.$this->dwEsc($until).'</strong></div></div>';
+            if ($event !== '' || $warningRegion !== '') {
+                $html .= '<p class="dwx-warnings-entry-context">'.$this->dwEsc($event) .
+                    ($event !== '' && $warningRegion !== '' ? ' · ' : '') . $this->dwEsc($warningRegion).'</p>';
+            }
+            if ($hasDetails) {
+                // Bei hohen Warnstufen wichtige Verhaltenshinweise sofort zeigen.
+                $open = $fresh && $level >= 4 && $i === 0 ? ' open' : '';
+                $html .= '<details class="dwx-warnings-more"'.$open.'><summary>Beschreibung &amp; Verhalten <span aria-hidden="true">▾</span></summary>';
+                if ($description !== '') $html .= '<div class="dwx-warnings-copy"><div class="dwx-warnings-copylabel">Beschreibung</div><p>'.nl2br($this->dwEsc($description)).'</p></div>';
+                if ($instruction !== '') $html .= '<div class="dwx-warnings-copy dwx-warnings-advice"><div class="dwx-warnings-copylabel">Verhaltensempfehlungen</div><p>'.nl2br($this->dwEsc($instruction)).'</p></div>';
+                $html .= '</details>';
+            }
+            $html .= '</article>';
+        }
+        $html .= '</div>';
+    }
+    $html .= '<footer class="dwx-warnings-footer"><div>Warnungen beziehen sich auf das Warngebiet '.$region.' und müssen nicht jeden Ortsteil von '.$place.' gleichermaßen betreffen.</div>' .
+        '<div><span>Automatische Prüfung alle 15 Min. · Letzter erfolgreicher Abruf: '.$this->dwEsc($stamp).'</span>' .
+        '<a href="https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html" target="_blank" rel="noopener noreferrer">Amtliche Warnkarte ↗</a></div>' .
+        '<div>Quelle: <a href="https://www.dwd.de/" target="_blank" rel="noopener noreferrer">Deutscher Wetterdienst (DWD)</a></div></footer>';
+    return $html.'</section>';
 }
+
 // =================== PV-ISTWERTE UND SELBSTLERNEN =====================
 /** Tageszaehler und Gesamtzaehler kWh, Momentanleistung kW. Keine Werte erfinden. */
 

@@ -1,5 +1,15 @@
 # Änderungen
 
+## 1.1.16 – DWD-Warnungskachel modernisiert
+
+- Dunkles, kompaktes Warnungsdesign mit klaren Statusgruppen und echten DWD-Warnfarben.
+- Aktuelle, leere und veraltete Statuslagen eindeutig unterschieden; keine automatische Entwarnung bei fehlenden Daten.
+- Region, Warnstufe, Beginn/Ende, Ereignis, volle Beschreibung und Verhaltensempfehlung je Warnmeldung erhalten.
+- Details per native HTML-Details aufklappbar; hohe Warnstufen initial geöffnet.
+- Einzelkachel, Hauptkachel und lesender Warnungslink erhalten identische Warnungsansicht.
+- Kein Eingriff in Wetter- und PV-Datenverarbeitung.
+
+
 ## 1.1.15 – Kompaktere 24-Stunden-Uebersicht auf Smartphones
 
 - Maximal- und Minimaltemperaturen samt Uhrzeiten haben mobil kleinere Schriftgrössen.

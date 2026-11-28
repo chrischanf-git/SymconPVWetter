@@ -2,6 +2,14 @@
 
 **GitHub-installierbare Modulbibliothek für IP-Symcon ≥ 8.1**. Überführt das bisherige DWD-MOSMIX/PV-Skript V3.5 in eine Instanz mit konfigurierbaren Eigenschaften, eigenem WebHook, Timersteuerung und von anderen Instanzen getrennten Daten.
 
+## Neu ab 1.1.16: DWD-Wetterwarnungen im reduzierten Design
+
+- Die dritte Kachel „Wetterwarnungen“ übernimmt das dunkle Today-Weather-Layout. Warnstufen behalten ihre bisherigen Farbgruppen (Vorabinformation/Blau/Gelb-Rot/Violett).
+- Die Warnungsübersicht unterscheidet **gültig warnungsfrei**, **aktive bzw. bevorstehende Warnmeldungen** und **ungeprüfte/veraltete Warnungsdaten**. Eine fehlerhafte Aktualisierung führt **nie zu einer automatischen Entwarnung**.
+- Je Meldung sind Warnstufe, Titel, Ereignis, Warnregion, Beginn und Ende direkt sichtbar. Vollständige DWD-Beschreibung und Verhaltenshinweise werden per aufklappbaren Bereich angezeigt. Schwere Meldungen (Stufe 4/5) sind zunächst geöffnet.
+- Dieselbe Ausgabe läuft in der eigenständigen Einzelkachel, in der Hauptkachel und in der bestehenden geschützten Nur-Lese-Warnungsansicht. Sonstige Kacheln, Abfrageintervalle, Wetter-/PV-Berechnungen und Konfiguration bleiben unverändert.
+- Die beigefügten HTML-Vorschauen verwenden ausdrücklich simulierte Warnungen, **keine amtliche aktuelle Wetterlage**.
+
 ## Neu ab 1.1.15: Kompakte Wetterwerte auf dem Smartphone
 
 Im oberen Bereich der **24-Stunden-Vorhersage** werden die Zahlen kleiner dargestellt. Auf schmalen Kacheln (bis 560 px) stehen die Tagesgruppen **Heute** und **Morgen** nebeneinander. Max-/Min-Werte und Uhrzeiten bleiben vorhanden. Die vier Wetterkennzahlen sind mit reduzierter Schrift und geringeren Abständen in zwei Spalten angeordnet. Ein Sensor-Klick zeigt weiterhin die Einzelwerte. Die Stundenprognose und die anderen sechs Kacheln bleiben unverändert.

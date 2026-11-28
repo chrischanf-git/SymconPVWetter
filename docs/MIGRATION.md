@@ -1,3 +1,7 @@
+## Update auf 1.1.16 – Warnungsdesign
+
+Das Update von V1.1.15 auf V1.1.16 ändert ausschließlich das Erscheinungsbild der DWD-Warnungskachel. Instanzkonfiguration, IDs der vorhandenen sieben Kacheln, PV-Lerndaten und WebHook-Adressen bleiben erhalten. Keine neue Instanz nötig. Nach dem GitHub-Update die Ansicht gegebenenfalls einmal neu laden.
+
 # Migration vom Skript V3.5 zum Symcon-Modul
 
 - Vorher ein Backup von Symcon erstellen.
