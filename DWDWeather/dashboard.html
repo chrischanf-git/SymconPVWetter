@@ -25,7 +25,7 @@ button:focus-visible{outline:2px solid #f3c976;outline-offset:3px}
 .dwm-overview{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
 .dwm-card{position:relative;min-width:0;text-align:left;display:flex;flex-direction:column;gap:11px;padding:18px 18px 15px;min-height:188px;border:1px solid #30343b;border-radius:9px;background:linear-gradient(150deg,#1a1d22,#13161a);cursor:pointer;transition:background .12s,border-color .12s,transform .12s}
 .dwm-card:hover{border-color:#6d6250;background:linear-gradient(150deg,#24252a,#191b20);transform:translateY(-1px)}
-.dwm-card[data-key="week"]{grid-column:span 7}
+.dwm-card[data-key="week"]{grid-column:span 12}
 .dwm-card[data-key="hour"]{grid-column:span 5}
 .dwm-card[data-key="warnings"]{grid-column:span 3}
 .dwm-card[data-key="pv"]{grid-column:span 5}
@@ -44,6 +44,13 @@ button:focus-visible{outline:2px solid #f3c976;outline-offset:3px}
 .dwm-bottom{border-top:1px solid #2d3238;margin-top:auto;padding-top:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:#939ca5}
 .dwm-arrow{color:#e2c487;font-size:14px}
 .dwm-spark{height:55px;max-width:100%;width:100%;margin:2px 0 -2px}
+/* Vollbreite 7-Tage-Ansicht: dieselben Daten/Renderer wie die Einzelkachel. */
+.dwm-week-feature{grid-column:span 12;border:1px solid #30343b;border-radius:10px;background:#15181b;position:relative;min-width:0;overflow:hidden}
+.dwm-week-feature .dwm-week-embed>.dwx{border:0!important;border-radius:0!important;background:transparent!important}
+.dwm-week-feature .dwm-week-open{position:absolute;right:15px;top:16px;z-index:2;color:#f3d08a;border:1px solid #514833;border-radius:6px;background:#29251d;padding:7px 11px;font-size:11px;cursor:pointer}
+.dwm-week-feature .dwm-week-open:hover{background:#3a3222}
+.dwm-week-feature .dwx-week-topinfo{display:none}
+.dwm-week-feature .dwx-week-header{padding-right:90px}
 .dwm-card.dwm-warning-card.dwm-level2{border-color:#597fa2}
 .dwm-card.dwm-warning-card.dwm-level3{border-color:#b47f42}
 .dwm-card.dwm-warning-card.dwm-level4{border-color:#cf6059}
@@ -110,6 +117,12 @@ function renderOverview(){
  const root=$('dwm-overview');root.replaceChildren();
  if(!dashboardState.configured){root.appendChild(element('div','dwm-empty','Bitte zuerst Standort, Warngebiet und PV-Anlage in der Instanzkonfiguration einrichten. Die Haupt- und Einzelkacheln verwenden danach dieselben Live-Daten.'));return;}
  dashboardState.items.forEach(item=>{
+   if(item.key==='week' && item.html && item.html.includes('dwx-weekgrid')){
+     const feature=element('section','dwm-week-feature');
+     const embed=element('div','dwm-week-embed');embed.innerHTML=item.html;
+     const open=element('button','dwm-week-open','Details ↗');open.type='button';open.addEventListener('click',()=>choose(item.key));
+     feature.append(embed,open);root.appendChild(feature);return;
+   }
    const card=element('button','dwm-card'+(item.key==='warnings'?' dwm-warning-card dwm-level'+String(item.warnLevel||0):''));card.type='button';card.dataset.key=item.key;
    const head=element('div','dwm-cardhead'), title=element('div','dwm-cardtitle'),icon=element('span','dwm-symbol',item.icon||'◦');icon.setAttribute('aria-hidden','true');
    title.append(icon,element('span','dwm-title',item.title));head.append(title,element('span','dwm-open','Details ↗'));card.appendChild(head);

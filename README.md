@@ -2,6 +2,12 @@
 
 **GitHub-installierbare Modulbibliothek für IP-Symcon ≥ 8.1**. Überführt das bisherige DWD-MOSMIX/PV-Skript V3.5 in eine Instanz mit konfigurierbaren Eigenschaften, eigenem WebHook, Timersteuerung und von anderen Instanzen getrennten Daten.
 
+## Neu ab 1.1.1: 7-Tage-Kachel im vertikalen Spaltenlayout
+
+Die 7-Tage-Vorhersage erscheint in der **Einzelkachel und in der Hauptkachel-Übersicht** wie gewünscht in sieben nebeneinanderliegenden Spalten. Senkrechte Temperaturbereiche mit Höchstwert oben und Tiefstwert unten orientieren sich am Today-Weather-Prinzip, bleiben aber in der dunklen DWD-Gestaltung. Darunter stehen je Tag: maximale stündliche Regenwahrscheinlichkeit, Niederschlagssumme (mm), Wetterzustand mit eigenem SVG-Symbol, Sonnenscheindauer, maximale Windgeschwindigkeit und – sofern DWD MOSMIX `DD` liefert – Windrichtung, Globalstrahlung (GHI), Wochentag und Datum. Warnstatus und die kompakte Stationskennung bleiben eingeblendet; ausführliche Quellen- und Interpretationshinweise sind über „Hinweise & Datenquellen“ aufklappbar. Auf Smartphones kann man durch alle sieben Spalten seitlich wischen. Es gehen **keine bisherigen Werte verloren**.
+
+Die anderen sechs Kacheln und alle PV-Berechnungen sind unverändert. Die neue Windrichtung wird beim nächsten DWD-MOSMIX-Abruf eingelesen; ältere Cache-Daten zeigen bis dahin keine Richtung. Die GitHub-Aktualisierung muss die Dateien `libs/ForecastEngine.php` **und** `DWDWeather/dashboard.html` umfassen.
+
 ## Neu ab Version 1.1.0: Zwei unabhängige Anzeigeformen
 
 **Hauptkachel:** Die **DWD-Wetter-und-PV-Modulinstanz selbst** ist jetzt eine interaktive Kachel in der IP-Symcon-Kachelvisualisierung (HTML-SDK). In der Übersicht stehen sieben kompakte Karten mit echten, aktuellen Werten. Ein Klick auf eine Karte öffnet innerhalb derselben Hauptkachel ihre vollständige Einzelansicht. Über die Register am oberen Rand kann zwischen den sieben Ansichten gewechselt werden; mit „Übersicht“ geht es zurück. Die gewählte Ansicht bleibt auch beim zyklischen Update geöffnet. Eine manuelle Aktualisierung läuft über die sichere HTML-SDK-Aktion, nicht über ein neues ungeschütztes WebHook.

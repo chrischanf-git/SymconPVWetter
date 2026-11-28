@@ -1,5 +1,15 @@
 # Änderungen
 
+## 1.1.1 – 7-Tage-Ansicht als vertikale Tages-Spalten
+
+- 7-Tage-Vorhersage zeigt sieben Spalten mit Temperatur-MIN/MAX als vertikale, auf gemeinsamer Skala angeordnete Balken.
+- Reihenfolge entsprechend Referenzbild: Temperatur, Regenrisiko/Menge, Wettersymbol/Zustand, Sonnenstunden, Wind inklusive Richtung, Globalstrahlung, Tag/Datum.
+- Auch auf der Hauptübersicht wird die volle 7-Tage-Spaltenansicht dargestellt; Details-Button öffnet denselben Inhalt.
+- DWD-MOSMIX-Parameter `DD` für Windrichtung ergänzt (optional; alte Caches funktionieren weiter).
+- Auf schmalen Kacheln horizontal scrollbar, alle bisherigen Tagesinformationen, Warnhinweise und Quellangaben bleiben sichtbar.
+- Datenquellen und Erklärung des Regenrisikos werden in „Hinweise & Datenquellen“ aufklappbar angeboten.
+- Keine Änderungen an PV-Lernen, Modellabruf, Timerlogik, Konfiguration oder anderen Einzelkacheln.
+
 ## 1.1.0 – Interaktive Hauptkachel und sieben einzeln verwendbare Kacheln
 
 - Symcon-Modulinstanz bietet eine eigene HTML-SDK-Hauptkachel mit Übersicht aller sieben Bereiche.

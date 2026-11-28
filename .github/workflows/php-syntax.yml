@@ -18,6 +18,7 @@ jobs:
         run: |
           php tests/test_module.php
           php tests/test_location.php
+          php tests/test_week_layout.php
       - name: Test dashboard navigation (without a browser or Internet)
         run: |
           node --check tests/test_dashboard_ui.js
