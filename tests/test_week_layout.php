@@ -14,7 +14,7 @@ for($i=0;$i<7;$i++){
 $ref=new ReflectionMethod($mod,'dwDailyHtml');
 $html=$ref->invoke($mod,$days,[],true,time(),'DORFCHEMNITZ','O013',time());
 function test(bool $ok,string $message):void{if(!$ok)throw new RuntimeException($message);}
-test(substr_count($html,'<article class="dwx-weekday"')===7,'seven daily columns');
+test(substr_count($html,'<article class="dwx-weekday')===7,'seven daily columns');
 test(str_contains($html,'grid-template-columns:repeat(7,92px)'), 'narrower columns have fixed 92px width');
 test(substr_count($html,'class="dwx-week-bar"')===7,'seven temperature bars');
 test(substr_count($html,'class="dwx-week-rainrisk"')===7,'rain probability retained');
@@ -31,6 +31,19 @@ test(str_contains($html,'DORFCHEMNITZ (O013)'),'source retained');
 test(str_contains($html,'Keine Warnungen'),'warnings retained');
 test(str_contains($html,'höchstes stündliches Regenrisiko'),'risk nuance retained');
 test(str_contains($html,'seitlich wischen'),'mobile scroll hint');
+// Today's column is the only navigable one, even without a hook (in the master tile).
+test(substr_count($html, 'data-dwm-nav="hour"')===1,'today marked for dashboard navigation');
+test(substr_count($html, '<article class="dwx-weekday dwx-weekday-today"')===1,'today CSS and interactive column');
+test(str_contains($html, 'role="button" tabindex="0"'),'keyboard accessible fallback without hook');
+// With an active instance hook, Today's column is a real hyperlink in the standalone tile.
+$token=str_repeat('c',64);
+$withHook=$ref->invoke($mod,$days,[],true,time(),'DORFCHEMNITZ','O013',time(), '', '/hook/dwd-weather-9903', $token, true, 34567);
+$hourKey=hash_hmac('sha256','dwd-hour-only-v1',$token);
+test(str_contains($withHook, 'dwd_view=hour&amp;dwd_key='.$hourKey),'today has read-only hourly HMAC link');
+test(substr_count($withHook, '<a class="dwx-weekday dwx-weekday-today"')===1,'exactly one clickable today column');
+test(substr_count($withHook, '<article class="dwx-weekday"')===6,'six remaining days are not links');
+test(str_contains($withHook, 'title="24-Stunden-Vorhersage öffnen"'),'click affordance describes target');
+test(str_contains($withHook, 'target="_blank" rel="noopener noreferrer"'),'standalone link opens securely in new tab');
 test(str_contains($html,'is-showers') && str_contains($html,'is-snow-showers'),'forecast uses new icon variants');
 // Days with missing values must never fabricate temperatures or wind directions.
 $days[0]['tmin']=null; $days[0]['tmax']=null; $days[0]['wind_dir']=null;

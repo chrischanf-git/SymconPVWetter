@@ -33,10 +33,22 @@ dom.get('dwm-overview').children[3].click();
 assert(dom.get('dwm-detail').classes.has('active'),'detail visible');
 assert.strictEqual(dom.get('dwm-tabs').children.length,7,'seven switch tabs');
 assert(dom.get('dwm-content').innerHTML.includes('Original pv'),'selected tile content');
+// Simulate click on Today in the embedded 7-day tile, from any active view.
+let prevented=0;
+dom.get('dwm-root').events.click({
+  target:{closest:selector=>selector==='[data-dwm-nav="hour"]'?{tagName:'A'}:null},
+  preventDefault:()=>{prevented++}
+});
+assert.strictEqual(prevented,1,'click prevents default new-tab navigation in master tile');
+assert.strictEqual(dom.get('dwm-detailtitle').textContent,'Kachel 2','today immediately switches to 24 hours');
+assert(dom.get('dwm-content').innerHTML.includes('Original hour'),'24 hour details are shown');
+// Any future re-render uses delegated listener, not one bound to stale day nodes.
+dom.get('dwm-root').events.click({target:{closest:()=>null},preventDefault:()=>{throw new Error('other day unexpectedly clickable')}});
+assert.strictEqual(dom.get('dwm-detailtitle').textContent,'Kachel 2','other day does not navigate');
 const updated={...payload,location:'Andere Stadt',items:items.map(x=>({...x,html:x.html.replace('Original','Aktualisiert')}))};
 context.handleMessage(updated);
 assert.strictEqual(dom.get('dwm-location').textContent,'Andere Stadt');
-assert(dom.get('dwm-content').innerHTML.includes('Aktualisiert pv'),'selected view updated without closing');
+assert(dom.get('dwm-content').innerHTML.includes('Aktualisiert hour'),'selected 24h view updated without closing');
 dom.get('dwm-back').click();assert(!dom.get('dwm-detail').classes.has('active'),'back to overview');
 dom.get('dwm-refresh').click();assert.deepStrictEqual(invoked,[['DashboardRefresh',true]],'secure SDK refresh action');
 context.handleMessage({configured:false,location:'',items:[]});

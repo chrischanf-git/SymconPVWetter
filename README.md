@@ -115,6 +115,14 @@ Jede Instanz hat einen eigenen WebHook `/hook/dwd-weather-<InstanzID>`. Ein POST
 
 Bei nicht nutzbaren Prognosen werden der Gültigkeitsstatus auf **false** und die Watt-Automationswerte auf **0** gesetzt. **Eine 0 ohne Gültigkeitsprüfung ist kein prognostizierter Nullertrag.** Niemals Verbraucher ausschließlich nach dieser Prognose schalten, sondern Liveleistung/Hausverbrauch und ggf. Ladezustand mit berücksichtigen.
 
+## Navigation zwischen 7 Tagen und 24 Stunden
+
+Die Spalte **„Heute“** in der 7-Tage-Vorhersage ist anklickbar:
+- **In der Hauptkachel:** Die Ansicht wechselt sofort auf **24 Stunden** (auch bei Tastaturbedienung). Mit „← Übersicht“ gelangst du zurück.
+- **In der einzelnen 7-Tage-Kachel:** Die 24-Stunden-Vorhersage öffnet sich in einem separaten Tab. Der read-only-Link auf den Instanz-WebHook ist per HMAC autorisiert. JavaScript und `VISU_OpenObject` sind dafür nicht erforderlich.
+
+Die übrigen Tages-Spalten dienen weiterhin nur zur Anzeige. Der Link kann nur funktionieren, wenn die Instanz eingerichtet und ihr WebHook aktiv ist. Bei einem abgelaufenen oder neu erzeugten Link muss die Kachel erneut aktualisiert werden.
+
 ## Aktualisierungen per GitHub
 
 Änderungen an `DWDWeather/module.php`, `DWDWeather/dashboard.html`, `libs/ForecastEngine.php` oder dem Formular im Repository committen/pushen. In IP-Symcon unter **Kern-Instanzen → Modules** **„Auf Aktualisierung prüfen“** und anschließend **Aktualisieren**. Einstellungen werden in der Modulinstanz gespeichert; bei reinen Code-Updates bleiben diese erhalten. Im GitHub-Repository kann ein `dev`-Branch für Tests und `main` für die stabile Symcon-Version verwendet werden. Für veröffentlichte Releases `version`/`build` in `library.json` erhöhen.

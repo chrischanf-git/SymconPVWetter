@@ -1,5 +1,14 @@
 # Änderungen
 
+## 1.1.6 – Heute öffnet die 24-Stunden-Ansicht
+
+- Die Spalte **Heute** in der 7-Tage-Vorhersage ist anklickbar und per Tastatur erreichbar; die anderen Tages-Spalten bleiben unverändert.
+- Innerhalb der interaktiven Hauptkachel führt der Klick direkt zur bestehenden **24-Stunden-Wetteransicht**, ohne Seitenneuladen und ohne neues Fenster.
+- Die allein eingebundene 7-Tage-HTML-Kachel öffnet die 24-Stunden-Prognose über einen **HMAC-geschützten, nur lesenden** WebHook-Link im neuen Tab. Keine Anbindung an `VISU_OpenObject` nötig.
+- Wetter- und PV-Daten, Warnfarben, Icons und sonstiges Layout bleiben unverändert.
+- Neue Navigations- und WebHook-Funktionstests ergänzt.
+
+
 ## 1.1.5 – 7-Tage-Kachel: Text unter Wettericons entfernt
 
 - Beschriftung direkt unter den Wettericons in der 7-Tage-Ansicht entfernt.

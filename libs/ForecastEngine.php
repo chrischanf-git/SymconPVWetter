@@ -490,6 +490,14 @@ private function dwWarningViewUrl(string $hook, string $token): string
     return $hook . '?dwd_view=warnings&dwd_key=' .
         rawurlencode(hash_hmac('sha256', 'dwd-warnings-only-v1', $token));
 }
+/** Read-only view of the independent 24-hour tile (same HMAC isolation as warnings). */
+private function dwHourlyViewUrl(string $hook, string $token): string
+{
+    if ($hook === '' || !preg_match('/^[0-9a-f]{64}$/', $token)) return '';
+    return $hook . '?dwd_view=hour&dwd_key=' .
+        rawurlencode(hash_hmac('sha256', 'dwd-hour-only-v1', $token));
+}
+
 /** Ein normaler Link funktioniert ohne Script, iFrame oder VISU_OpenObject. */
 
 
@@ -550,6 +558,11 @@ private function dwCSS(): string
 .dwx-weekgrid{display:grid;grid-template-columns:repeat(7,92px);width:max-content;min-width:0;margin-inline:auto}
 .dwx-weekday{min-width:0;padding:0 6px 0;text-align:center;position:relative;border-right:1px solid #2c3138;display:flex;align-items:center;flex-direction:column;color:#dfe4e9}
 .dwx-weekday:first-child{padding-left:2px}.dwx-weekday:last-child{padding-right:2px;border-right:0}
+/* Today is the only interactive column; all other columns keep their appearance. */
+.dwx-weekday-today{cursor:pointer;text-decoration:none;transition:background-color .15s ease}
+.dwx-weekday-today:hover{background:rgba(218,183,116,.07)}
+.dwx-weekday-today:focus-visible{outline:2px solid #f2c97e;outline-offset:-2px;border-radius:5px}
+@media(prefers-reduced-motion:reduce){.dwx-weekday-today{transition:none}}
 .dwx-week-temp-area{width:100%;height:136px;position:relative;flex:0 0 136px}
 .dwx-week-track{position:absolute;height:86px;top:25px;left:calc(50% - 4px);width:8px;border-radius:10px;background:linear-gradient(180deg,rgba(86,93,101,.24),rgba(73,78,85,.08));}
 .dwx-week-bar{position:absolute;top:var(--bar-top,30%);height:var(--bar-height,35%);min-height:6px;left:0;right:0;border-radius:6px;background:linear-gradient(180deg,#ff8c73 0%,#edb16f 54%,#d7c57e 100%);box-shadow:0 0 10px rgba(253,147,110,.12)}
@@ -777,6 +790,7 @@ private function dwDailyHtml(array $days, array $warnings, bool $warnOK, int $wa
         $today=date('Y-m-d'); $tomorrow=date('Y-m-d',strtotime('+1 day'));
         $weekday=['So','Mo','Di','Mi','Do','Fr','Sa'];
         $columnCount=count($days);
+        $hourlyUrl = $hookReady ? $this->dwHourlyViewUrl($warnHook, $warnToken) : '';
         $html.='<div class="dwx-week-scroll" role="region" aria-label="Wettertage mit senkrechten Temperaturbereichen, seitlich scrollbar" tabindex="0">' .
             '<div class="dwx-weekgrid" style="grid-template-columns:repeat('.$columnCount.',92px)">';
         foreach($days as $day){
@@ -804,7 +818,21 @@ private function dwDailyHtml(array $days, array $warnings, bool $warnOK, int $wa
             $rainQty=($day['rainN']??0)>0 ? $this->dwFmt($day['rain'],1):'–';
             $sunHours=($day['sunN']??0)>0 ? $this->dwFmt($day['sun']/3600,1):'–';
             $ghi=(($day['ghiN']??0)>0) ? $this->dwFmt($day['ghi'],2) : '–';
-            $html.='<article class="dwx-weekday" aria-label="'.$this->dwEsc($label.' '.date('d.m.',$ts)).'">' .
+            $isToday = ($day['day'] === $today);
+            // The master HTML-SDK tile intercepts data-dwm-nav="hour" and switches
+            // views in place. As an individual WebContent tile, the same anchor
+            // opens a read-only 24-hour view (no VISU_OpenObject / JS required).
+            $dayTag = $isToday && $hourlyUrl !== '' ? 'a' : 'article';
+            $todayAttr = $isToday
+                ? ' data-dwm-nav="hour" title="24-Stunden-Vorhersage öffnen"' .
+                  ($hourlyUrl !== ''
+                      ? ' href="'.$this->dwEsc($hourlyUrl).'" target="_blank" rel="noopener noreferrer"'
+                      : ' role="button" tabindex="0"')
+                : '';
+            $labelDescription = $label.' '.date('d.m.',$ts).
+                ($isToday ? ' – 24-Stunden-Vorhersage öffnen' : '');
+            $html.='<'.$dayTag.' class="dwx-weekday'.($isToday ? ' dwx-weekday-today' : '').'"'.
+                ' aria-label="'.$this->dwEsc($labelDescription).'"'.$todayAttr.'>' .
                 '<div class="dwx-week-temp-area">'.$temps.'</div>' .
                 '<div class="dwx-week-rainrisk" title="Maximale stündliche Regenwahrscheinlichkeit"><strong class="dwx-week-num">'.$rainProb.'</strong><small class="dwx-week-unit">%</small></div>' .
                 '<div class="dwx-week-rainamount" title="Prognostizierte Niederschlagsmenge"><strong class="dwx-week-num">'.$rainQty.'</strong><small class="dwx-week-unit">mm</small></div>' .
@@ -812,7 +840,7 @@ private function dwDailyHtml(array $days, array $warnings, bool $warnOK, int $wa
                 '<div class="dwx-week-value" title="Sonnenscheindauer"><span class="dwx-week-miniicon">☀</span><strong class="dwx-week-num">'.$sunHours.'</strong><small class="dwx-week-unit">h</small></div>' .
                 '<div class="dwx-week-value" title="Maximale Windgeschwindigkeit und Richtung">'.$windHtml.'</div>' .
                 '<div class="dwx-week-ghi" title="Globalstrahlung horizontal (GHI)"><span class="dwx-week-unit">GHI</span><b class="dwx-week-num">'.$ghi.'</b><small class="dwx-week-unit">kWh/m²</small></div>' .
-                '<div class="dwx-week-date"><strong>'.$this->dwEsc($label).'</strong><small>'.date('d.m.',$ts).'</small></div></article>';
+                '<div class="dwx-week-date"><strong>'.$this->dwEsc($label).'</strong><small>'.date('d.m.',$ts).'</small></div></'.$dayTag.'>';
         }
         $html.='</div></div><div class="dwx-week-mobilecue">← Für weitere Tage seitlich wischen →</div>';
     }

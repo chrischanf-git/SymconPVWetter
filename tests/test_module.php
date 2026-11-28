@@ -110,6 +110,10 @@ must((int)GetValue($mod->GetIDForIdent('DWD_PV_24H_QUALITAET'))===1,'Simulierte 
 $hourly=json_decode(GetValue($mod->GetIDForIdent('DWD_PV_LEISTUNG_24H_JSON')),true);
 must(count($hourly['hours'])===24,'24 gueltige Stundenwerte erzeugt');
 must(str_contains((string)GetValue($mod->GetIDForIdent('DWD_KACHEL_7T')),'Keine Warnungen'),'Nur Vorhersage zeigt Warnfreigabe');
+$weekHtml=(string)GetValue($mod->GetIDForIdent('DWD_KACHEL_7T'));
+$hourViewKey=hash_hmac('sha256','dwd-hour-only-v1',$mod->ReadAttributeString('ControlToken'));
+must(str_contains($weekHtml,'dwd_view=hour&amp;dwd_key='.$hourViewKey),'Heute-Spalte verlinkt 24h-Ansicht via sicheren GET-Hook');
+must(substr_count($weekHtml,'data-dwm-nav="hour"')===1,'Nur heute verlinkt');
 $payload=$mod->lastVisualizationPayload;
 must(is_array($payload),'Dashboard erhielt Symcon-Nachricht nach Messung');
 must(count($payload['items'])===7,'Hauptkachel hat exakt sieben auswählbare Ansichten');
@@ -134,6 +138,13 @@ $hook=new ReflectionMethod($mod,'ProcessHookData');
 $hook->invoke($mod);
 $warningPage=ob_get_clean();
 must(str_contains($warningPage,'warnungsfrei'),'Klick-Link oeffnet separate Warnansicht');
+// The hourly view is read-only and protected by a different HMAC than warnings.
+$_SERVER['REQUEST_METHOD']='GET'; $_GET=['dwd_view'=>'hour','dwd_key'=>$hourViewKey];
+ob_start(); $hook->invoke($mod); $hourPage=ob_get_clean();
+must(str_contains($hourPage,'24-Stunden-Wetter') && str_contains($hourPage,'2-Stunden'), 'Today link returns cached complete 24-hour forecast');
+$_SERVER['REQUEST_METHOD']='GET'; $_GET=['dwd_view'=>'hour','dwd_key'=>'wrong'];
+ob_start(); $hook->invoke($mod); $forbiddenHour=ob_get_clean();
+must(str_contains($forbiddenHour,'nicht autorisiert'),'Hourly view refuses invalid HMAC');
 $_SERVER['REQUEST_METHOD']='POST'; $_POST=['dwd_action'=>'refresh','dwd_token'=>'falsch'];
 ob_start(); $hook->invoke($mod); $unauthorized=ob_get_clean();
 must(str_contains($unauthorized,'nicht autorisiert'),'Unberechtigter POST abgewiesen');

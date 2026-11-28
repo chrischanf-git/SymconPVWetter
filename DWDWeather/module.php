@@ -1268,6 +1268,28 @@ class DWDWeather extends IPSModuleStrict
                 '</head><body>' . $this->dwWarningHtml($warnings, $valid, $stamp) . '</body></html>';
             return;
         }
+        // Hourly forecast read-only endpoint: only the holder of the instance-
+        // specific HMAC link can view this tile. No action is triggered by GET.
+        if ($method === 'GET' && (string)($_GET['dwd_view'] ?? '') === 'hour') {
+            $expected = hash_hmac('sha256', 'dwd-hour-only-v1', $token);
+            if ($token === '' || !hash_equals($expected, (string)($_GET['dwd_key'] ?? ''))) {
+                $this->hookResponse(403, '24-Stunden-Ansicht nicht autorisiert.', false);
+                return;
+            }
+            $hourHtml = (string)$this->GetValue('DWD_KACHEL_24H');
+            if ($hourHtml === '') {
+                $this->hookResponse(503, 'Noch keine 24-Stunden-Vorhersage vorhanden.', false);
+                return;
+            }
+            header('Content-Type: text/html; charset=UTF-8');
+            header('X-Frame-Options: SAMEORIGIN');
+            echo '<!doctype html><html lang="de"><head><meta charset="utf-8">' .
+                '<meta name="viewport" content="width=device-width,initial-scale=1">' .
+                '<title>24-Stunden-Wetter ' . $this->dwEsc($this->setting('DW_ORT')) . '</title>' .
+                '<style>html,body{margin:0;background:#0b0d10}body{padding:12px;max-width:1100px;margin:auto}</style>' .
+                '</head><body>' . $hourHtml . '</body></html>';
+            return;
+        }
         if ($method !== 'POST' || $token === '' ||
             !hash_equals($token, (string)($_POST['dwd_token'] ?? ''))) {
             $this->hookResponse(403, 'Aktion nicht autorisiert.', false);

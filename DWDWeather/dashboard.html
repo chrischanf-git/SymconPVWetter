@@ -146,6 +146,21 @@ function choose(key){
  $('dwm-overview').classList.add('hidden');$('dwm-detail').classList.add('active');$('dwm-detailtitle').textContent=item.title;renderTabs();
  const pane=$('dwm-content');if(item.html){pane.innerHTML=item.html;}else{pane.replaceChildren(element('div','dwm-empty','Für diese Kachel sind noch keine Daten verfügbar.'));}
 }
+// Click/tap on Today switches to the 24-hour view without opening a new tab.
+// Event delegation also covers HTML tiles re-rendered after weather updates.
+function openTodayHourly(event){
+ const target=event.target && event.target.closest ? event.target.closest('[data-dwm-nav="hour"]') : null;
+ if(!target||!dashboardState.items.some(item=>item.key==='hour'))return;
+ if(event.type==='keydown'){
+   // Real links have native Enter keyboard activation; handle only the no-URL fallback.
+   if(target.tagName&&target.tagName.toLowerCase()==='a')return;
+   if(event.key!=='Enter'&&event.key!==' ')return;
+ }
+ event.preventDefault();
+ choose('hour');
+}
+$('dwm-root').addEventListener('click',openTodayHourly);
+$('dwm-root').addEventListener('keydown',openTodayHourly);
 let noticeTimer=null;
 function showNotice(text){
  const box=$('dwm-alert');box.textContent=text;box.classList.add('show');
