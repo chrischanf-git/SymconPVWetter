@@ -62,6 +62,8 @@ abstract class IPSModuleStrict
     public array $hooks=[];
     public int $status=0;
     public string $summary='';
+    public int $visualizationType=0;
+    public mixed $lastVisualizationPayload=null;
     public function __construct(int $id) {
         $this->InstanceID=$id;
         $GLOBALS['mockInstances'][$id]=$this;
@@ -93,6 +95,8 @@ abstract class IPSModuleStrict
     public function SetTimerInterval(string $key,int $interval): void {$this->timers[$key]['interval']=$interval;}
     public function RegisterHook(string $name): bool {$this->hooks[$name]=true;return true;}
     public function SetSummary(string $summary): void {$this->summary=$summary;}
+    public function SetVisualizationType(int $type): bool {$this->visualizationType=$type;return true;}
+    public function UpdateVisualizationValue(mixed $data): bool {$this->lastVisualizationPayload=$data;return true;}
     public function SetStatus(int $status): void {$this->status=$status;}
     public function SendDebug(string $key,mixed $value,int $format): void {}
     public function GetIDForIdent(string $ident): int {return IPS_GetObjectIDByIdent($ident,$this->InstanceID);}

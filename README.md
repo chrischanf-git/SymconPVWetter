@@ -2,6 +2,30 @@
 
 **GitHub-installierbare Modulbibliothek für IP-Symcon ≥ 8.1**. Überführt das bisherige DWD-MOSMIX/PV-Skript V3.5 in eine Instanz mit konfigurierbaren Eigenschaften, eigenem WebHook, Timersteuerung und von anderen Instanzen getrennten Daten.
 
+## Neu ab Version 1.1.0: Zwei unabhängige Anzeigeformen
+
+**Hauptkachel:** Die **DWD-Wetter-und-PV-Modulinstanz selbst** ist jetzt eine interaktive Kachel in der IP-Symcon-Kachelvisualisierung (HTML-SDK). In der Übersicht stehen sieben kompakte Karten mit echten, aktuellen Werten. Ein Klick auf eine Karte öffnet innerhalb derselben Hauptkachel ihre vollständige Einzelansicht. Über die Register am oberen Rand kann zwischen den sieben Ansichten gewechselt werden; mit „Übersicht“ geht es zurück. Die gewählte Ansicht bleibt auch beim zyklischen Update geöffnet. Eine manuelle Aktualisierung läuft über die sichere HTML-SDK-Aktion, nicht über ein neues ungeschütztes WebHook.
+
+**Einzelkacheln:** Alle sieben bereits existierenden `DWD_KACHEL_*`-HTML-Variablen bleiben erhalten und können **auch allein** in die Symcon-Visualisierung gelegt werden. Dazu im Objektbaum die betreffende Statusvariable anzeigen oder eine Verknüpfung in einer Visualisierungskategorie anlegen. Es ist kein zweites Wettermodul nötig. Die Modulinstanz/Links und die sieben Variablen können auch gleichzeitig in unterschiedlichen Kategorien/Visualisierungen verwendet werden.
+
+Die vollständigen Einzelansichten werden **nur einmal im Modul gerendert** und von der Hauptkachel übernommen. Deshalb sind in der Hauptkachel keine Tabellen, Werte, Quellenhinweise oder Warninformationen verloren, sondern lediglich auf einer eigenen Ebene erreichbar. Die Übersicht fasst die wichtigsten Werte zusammen und zeigt bei fehlenden oder ungültigen Prognosen einen Strich statt eines erfundenen Werts. Die Hauptkachel erhält dieselben Aktualisierungen wie die Einzelkacheln; keine separaten Wetterdatenabrufe.
+
+**Bisherige Instanzen müssen nicht neu angelegt werden.** Standort, PV-Parameter, Messvariablen, Cache und Lernhistorie bleiben bestehen. Neue Instanzen starten wie bisher mit leeren Standort-/Anlagen-Einstellungen. Voraussetzung: IP-Symcon ≥ 8.1 mit HTML-SDK (seit Symcon 7.1 unterstützt). Ein **echter Gerätetest in der Symcon-Kachelvisualisierung** ist noch erforderlich; PHP-, Modul-Mock- und JavaScript-Navigationstests sind enthalten.
+
+### Kachel für Kachel weiterentwickeln
+
+| Ansicht | Einzelvariable | Renderer in `libs/ForecastEngine.php` |
+| --- | --- | --- |
+| 7 Tage | `DWD_KACHEL_7T` | `dwDailyHtml` |
+| 24 Stunden | `DWD_KACHEL_24H` | `dwHourlyHtml` |
+| Warnungen | `DWD_KACHEL_WARN` | `dwWarningHtml` |
+| PV-Ertrag | `DWD_KACHEL_PV` | `dwPvHtml` |
+| Modelle | `DWD_KACHEL_MODELLE` | `dwCompareHtml` |
+| PV-Istvergleich | `DWD_KACHEL_PV_IST` | `dwPVRealityHtml` |
+| PV-Leistung | `DWD_KACHEL_PV_LEISTUNG_24H` | `dwPVPowerHtml` |
+
+Das Grundlayout und die Navigation der Hauptkachel befinden sich separat in `DWDWeather/dashboard.html`. Wir können so Schritt für Schritt **Design und Inhalte einer Einzelkachel anpassen** und die Hauptkachel übernimmt dieselbe Ansicht automatisch.
+
 ## Funktionen
 
 | Kachel | Inhalt |
@@ -23,8 +47,8 @@ Alle Kacheln verwenden Schwarz/Dunkelgrau und kleinere Eckradien; Wetterwarnunge
 3. Änderungen auf dem Branch `main` committen. Eine ZIP-Datei **als einzelnes Repository-Asset** einzustellen genügt *nicht*; IP-Symcon braucht die Verzeichnisstruktur im Repository.
 4. In IP-Symcon die **Konsole → Kern-Instanzen → Modules (Module Control)** öffnen. Mit **+** die URL des Repositories hinzufügen, etwa `https://github.com/DEIN-NAME/symcon-dwd-weather-pv`.
 5. Über **Instanz hinzufügen** eine neue Geräteinstanz **`DWDWeather`** (Hersteller `DWD Wetter PV`) erstellen.
-6. Neue Instanz öffnen. Sie enthält **keine Standort-, PV- oder Messvariablen-Vorgaben**. Unter **Standort und Warnungen** auf **Standort auf Karte auswählen** klicken, den Ort markieren, dann **Standort aus Karte übernehmen und Daten ermitteln** anklicken. Die Suche läuft **nur nach dem Button-Klick**, nicht zyklisch. Anschließend das Formular neu öffnen, Ort, Koordinaten, Warngebiet und ungefähre Höhe kontrollieren. Wenn die Warnregion nicht eindeutig bestimmt werden konnte, die DWD-WarnCell-ID **manuell** ergänzen. Dann PV-Leistung, Neigung, Ausrichtung, PR, Messvariablen und Einheiten ausfüllen und **Übernehmen**. Erst dann werden sieben Statusvariablen für Kacheln, Mess-/Prognosewerte und eine Unterkategorie mit 24 Stundenwerten angelegt.
-7. Die neuen HTML-Variablen `DWD_KACHEL_*` in der Kachelvisualisierung einbinden. Im Formular oder in Kachel 05 auf „Wetterdaten jetzt abrufen“ klicken. Der erste Abruf kann wegen der DWD-KMZ-Downloads etwas dauern.
+6. Neue Instanz öffnen. Sie enthält **keine Standort-, PV- oder Messvariablen-Vorgaben**. Unter **Standort und Warnungen** auf **Standort auf Karte auswählen** klicken, den Ort markieren, dann **Standort aus Karte übernehmen und Daten ermitteln** anklicken. Die Suche läuft **nur nach dem Button-Klick**, nicht zyklisch. Anschließend das Formular neu öffnen, Ort, Koordinaten, Warngebiet und ungefähre Höhe kontrollieren. Wenn die Warnregion nicht eindeutig bestimmt werden konnte, die DWD-WarnCell-ID **manuell** ergänzen. Dann PV-Leistung, Neigung, Ausrichtung, PR, Messvariablen und Einheiten ausfüllen und **Übernehmen**. Erst dann werden sieben Statusvariablen für die einzelnen Kacheln, Mess-/Prognosewerte und eine Unterkategorie mit 24 Stundenwerten angelegt. Die Instanz selbst bietet zusätzlich die Hauptkachel an.
+7. **Hauptkachel:** die Modulinstanz als Kachel anzeigen. **Einzelkacheln:** die HTML-Variablen `DWD_KACHEL_*` einzeln einbinden oder verknüpfen. Im Formular, der Hauptkachel oder in Kachel 05 auf „Wetterdaten jetzt abrufen“ klicken. Der erste Abruf kann wegen der DWD-KMZ-Downloads etwas dauern.
 
 ### Ersteinrichtung ohne voreingetragene Werte (ab V1.0.3)
 
@@ -75,7 +99,7 @@ Bei nicht nutzbaren Prognosen werden der Gültigkeitsstatus auf **false** und di
 
 ## Aktualisierungen per GitHub
 
-Änderungen an `DWDWeather/module.php`, `libs/ForecastEngine.php` oder dem Formular im Repository committen/pushen. In IP-Symcon unter **Kern-Instanzen → Modules** **„Auf Aktualisierung prüfen“** und anschließend **Aktualisieren**. Einstellungen werden in der Modulinstanz gespeichert; bei reinen Code-Updates bleiben diese erhalten. Im GitHub-Repository kann ein `dev`-Branch für Tests und `main` für die stabile Symcon-Version verwendet werden. Für veröffentlichte Releases `version`/`build` in `library.json` erhöhen.
+Änderungen an `DWDWeather/module.php`, `DWDWeather/dashboard.html`, `libs/ForecastEngine.php` oder dem Formular im Repository committen/pushen. In IP-Symcon unter **Kern-Instanzen → Modules** **„Auf Aktualisierung prüfen“** und anschließend **Aktualisieren**. Einstellungen werden in der Modulinstanz gespeichert; bei reinen Code-Updates bleiben diese erhalten. Im GitHub-Repository kann ein `dev`-Branch für Tests und `main` für die stabile Symcon-Version verwendet werden. Für veröffentlichte Releases `version`/`build` in `library.json` erhöhen.
 
 Die GitHub-Actions-Konfiguration prüft PHP-Syntax, JSON-Struktur und einen simulierten Symcon-Testlauf ohne externe HTTP-Requests.
 

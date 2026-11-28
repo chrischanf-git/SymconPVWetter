@@ -32,6 +32,9 @@ class DWDWeather extends IPSModuleStrict
     public function Create(): void
     {
         parent::Create();
+        // Native Symcon-Hauptkachel ueber HTML-SDK; sieben HTML-Variablen bleiben erhalten.
+        // Wert 1 ist ab Symcon 7.1 als INSTANCE_VISUALIZATION_TYPE_HTML definiert.
+        $this->SetVisualizationType(1);
         $this->RegisterPropertyString('DW_MAP_LOCATION', '{"latitude":0,"longitude":0}');
         $this->RegisterPropertyString('DW_ORT', '');
         $this->RegisterPropertyFloat('DW_LAT', 0.0);
@@ -120,6 +123,7 @@ class DWDWeather extends IPSModuleStrict
         $this->SetTimerInterval('MeasureTimer', max(1, (int)$this->setting('DW_PV_MESSINTERVALL_MIN')) * 60 * 1000);
         $this->SetTimerInterval('BootstrapTimer', 5 * 1000);
         $this->SetStatus(102);
+        $this->UpdateVisualizationValue($this->dashboardPayload());
     }
 
     /**
@@ -1095,6 +1099,7 @@ class DWDWeather extends IPSModuleStrict
             $status=implode(' | ',$statusParts);
             $this->dwSetIfDifferent($vStatus,$status);
             $this->SendDebug('Wetterstatus', $status, 0);
+            $this->UpdateVisualizationValue($this->dashboardPayload());
         } catch (Throwable $e) {
             $this->dwLog('Modul-Laufzeitfehler: ' . $this->dwSafeFetchError($e->getMessage()));
             $this->SendDebug('Fehler', $this->dwSafeFetchError($e->getMessage()), 0);
@@ -1102,6 +1107,140 @@ class DWDWeather extends IPSModuleStrict
             date_default_timezone_set($previousTimezone);
             IPS_SemaphoreLeave($lock);
         }
+    }
+
+    /**
+     * Acht Originalkacheln: sieben Webinhalt-Variablen einzeln nutzbar und
+     * eine native, interaktive Hauptkachel direkt auf dieser Modulinstanz.
+     * Die Hauptkachel verwendet die bereits gerenderten Einzelansichten.
+     * Keine doppelte Wetter- oder PV-Berechnung und keine Kopie der Fachlogik.
+     */
+    public function GetVisualizationTile(): string
+    {
+        $html = file_get_contents(__DIR__ . '/dashboard.html');
+        if ($html === false) {
+            return '<div>DWD-Dashboard-Vorlage fehlt.</div>';
+        }
+        $json = json_encode($this->dashboardPayload(),
+            JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT |
+            JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+        if ($json === false) $json = '{}';
+        return str_replace('__DWD_DASHBOARD_DATA__', $json, $html);
+    }
+
+    /** HTML-SDK-Aktion ist an die Rechte der Symcon-Visualisierung gebunden. */
+    public function RequestAction(string $Ident, mixed $Value): void
+    {
+        if ($Ident !== 'DashboardRefresh') {
+            throw new InvalidArgumentException('Unbekannte Dashboard-Aktion');
+        }
+        $accepted = $this->RequestRefresh();
+        $payload = $this->dashboardPayload();
+        $payload['notice'] = $accepted
+            ? 'Datenabruf angefordert. Die Kacheln werden nach Abschluss aktualisiert.'
+            : 'Aktualisierung derzeit nicht moeglich: Sperrfrist oder unvollstaendige Konfiguration.';
+        $this->UpdateVisualizationValue($payload);
+    }
+
+    private function dashboardValue(string $ident, mixed $fallback = null): mixed
+    {
+        $id = @IPS_GetObjectIDByIdent($ident, $this->InstanceID);
+        return $id !== false ? GetValue((int)$id) : $fallback;
+    }
+
+    /** Daten fuer die kompakte Uebersicht; Details bleiben 1:1 aus Einzelkacheln. */
+    private function dashboardPayload(): array
+    {
+        $configured = $this->configurationValid();
+        $location = trim((string)$this->setting('DW_ORT'));
+        if (!$configured) {
+            return ['configured'=>false,'location'=>$location,'updated'=>'',
+                'quality'=>'Einrichtung ausstehend','items'=>[]];
+        }
+        $stamp = (int)$this->dashboardValue('DWD_FORECAST_TIME', 0);
+        $mosValid = (bool)$this->dashboardValue('DWD_MOS_VALID', false);
+        $pvValid = (bool)$this->dashboardValue('DWD_PV_VALID', false);
+        $pvPowerValid = (bool)$this->dashboardValue('DWD_PV_LEISTUNG_24H_VALID', false);
+        $measured = (bool)$this->dashboardValue('DWD_PV_IST_GUELTIG', false);
+        $warnValid = (bool)$this->dashboardValue('DWD_WARN_VALID', false);
+        $warnCount = max(0, (int)$this->dashboardValue('DWD_WARN_COUNT', 0));
+        $warnLevel = $warnValid && $warnCount ? min(5, max(1, (int)$this->dashboardValue('DWD_WARN_MAXLEVEL', 0))) : 0;
+        $sourceCount = 0;
+        foreach (($this->setting('DW_OM_ENABLE') ? ['DWD_MOS_VALID', 'DWD_ICON_VALID', 'DWD_ECMWF_VALID'] : ['DWD_MOS_VALID']) as $ident) {
+            if ((bool)$this->dashboardValue($ident, false)) $sourceCount++;
+        }
+        $configuredSources = $this->setting('DW_OM_ENABLE') ? 3 : 1;
+        $reading = static function(mixed $value, int $digits=1): string {
+            return is_numeric($value) ? number_format((float)$value, $digits, ',', '.') : '–';
+        };
+        $forecastRows = json_decode((string)$this->dashboardValue('DWD_CACHE_FORECAST', ''), true);
+        $tempSpark = [];
+        if (is_array($forecastRows)) {
+            $now = time();
+            foreach ($forecastRows as $row) {
+                if (!is_array($row) || !isset($row['ts'], $row['temp'])) continue;
+                if ((int)$row['ts'] >= $now && is_numeric($row['temp'])) {
+                    $tempSpark[] = round((float)$row['temp'], 1);
+                    if (count($tempSpark) >= 24) break;
+                }
+            }
+        }
+        $pvRows = json_decode((string)$this->dashboardValue('DWD_PV_LEISTUNG_24H_JSON', ''), true);
+        $powerSpark = [];
+        foreach (($pvRows['hours'] ?? []) as $row) {
+            if (is_array($row) && is_numeric($row['forecast_power_w'] ?? null)) {
+                $powerSpark[] = round((float)$row['forecast_power_w']);
+            }
+            if (count($powerSpark) >= 24) break;
+        }
+        $items = [
+            ['key'=>'week','title'=>'7-Tage-Wetter','shortTitle'=>'7 Tage','icon'=>'☀',
+                'metric'=>$mosValid ? $reading($this->dashboardValue('DWD_TEMP_1H'),1) : '–',
+                'unit'=>'°C nächste Stunde','description'=>'Wetterlage, Temperaturen und Tageswerte',
+                'footer'=>'7 Tage · DWD MOSMIX','spark'=>$mosValid ? $tempSpark : [],
+                'ident'=>'DWD_KACHEL_7T'],
+            ['key'=>'hour','title'=>'24-Stunden-Wetter','shortTitle'=>'24 Stunden','icon'=>'◷',
+                'metric'=>$mosValid ? $reading($this->dashboardValue('DWD_REGEN_24H'),1) : '–',
+                'unit'=>'mm Regen / 24 h','description'=>$mosValid ? 'Sonne: '.$reading($this->dashboardValue('DWD_SONNE_24H'),1).' h · 2-Stunden-Raster' : 'Noch keine gültige Prognose',
+                'footer'=>'Temperatur · Regen · Sonnenschein', 'spark'=>$mosValid ? $tempSpark : [],
+                'ident'=>'DWD_KACHEL_24H'],
+            ['key'=>'warnings','title'=>'Wetterwarnungen','shortTitle'=>'Warnungen','icon'=>'!',
+                'metric'=>!$warnValid ? 'Ungeprüft' : ($warnCount===0 ? 'Warnungsfrei' : $warnCount.' aktiv'),
+                'unit'=>$warnCount>0 && $warnValid ? 'Höchste Warnstufe: '.$warnLevel : '',
+                'description'=>!$warnValid ? 'Warnstatus derzeit nicht verifiziert' : ($warnCount ? 'Amtliche Warnungen für das gewählte Gebiet' : 'Keine aktiven amtlichen Warnungen'),
+                'footer'=>'DWD WarnWetter', 'warnLevel'=>$warnLevel,
+                'ident'=>'DWD_KACHEL_WARN'],
+            ['key'=>'pv','title'=>'PV-Ertragsprognose','shortTitle'=>'PV-Ertrag','icon'=>'☼',
+                'metric'=>$pvValid ? $reading($this->dashboardValue('DWD_PV_24_KWH'),1) : '–',
+                'unit'=>'kWh nächste 24 h','description'=>$reading($this->setting('DW_PV_KWP'),1).' kWp · '.$this->setting('DW_PV_TILT').'° · Azimut '.$this->setting('DW_PV_AZIMUTH').'°',
+                'footer'=>'Ertrag heute · morgen · 7 Tage','ident'=>'DWD_KACHEL_PV'],
+            ['key'=>'models','title'=>'Wettermodelle im Vergleich','shortTitle'=>'Modelle','icon'=>'≋',
+                'metric'=>$sourceCount.' / '.$configuredSources,
+                'unit'=>'Modelle verfügbar','description'=>'MOSMIX'.($this->setting('DW_OM_ENABLE') ? ' · ICON-D2 · ECMWF' : ''),
+                'footer'=>'Modellqualität · manueller Abruf','ident'=>'DWD_KACHEL_MODELLE'],
+            ['key'=>'reality','title'=>'PV-Prognose & Ist','shortTitle'=>'PV-Ist','icon'=>'↗',
+                'metric'=>$measured ? $reading($this->dashboardValue('DWD_PV_IST_HEUTE_KWH'),1) : '–',
+                'unit'=>'kWh heute erzeugt',
+                'description'=>$measured ? 'Aktuell: '.$reading($this->dashboardValue('DWD_PV_IST_LEISTUNG_KW'),2).' kW' : 'PV-Messwerte fehlen oder sind veraltet',
+                'footer'=>'Messwerte · Lernfaktor · Historie','ident'=>'DWD_KACHEL_PV_IST'],
+            ['key'=>'power','title'=>'PV-Leistung · 24 Stunden','shortTitle'=>'PV-Leistung','icon'=>'ϟ',
+                'metric'=>$pvPowerValid ? $reading($this->dashboardValue('DWD_PV_LEISTUNG_NAECHSTE_STUNDE_W'),0) : '–',
+                'unit'=>'W nächste Stunde',
+                'description'=>$pvPowerValid ? 'Maximum: '.$reading($this->dashboardValue('DWD_PV_LEISTUNG_MAX_24H_W'),0).' W · Qualität '.(int)$this->dashboardValue('DWD_PV_24H_QUALITAET',0) : 'Keine für Automationen gültige Leistungsprognose',
+                'footer'=>'24 Stundenwerte · Automationsstatus','spark'=>$pvPowerValid ? $powerSpark : [],
+                'ident'=>'DWD_KACHEL_PV_LEISTUNG_24H'],
+        ];
+        foreach ($items as &$item) {
+            $item['html'] = (string)$this->dashboardValue($item['ident'], '');
+            unset($item['ident']);
+        }
+        unset($item);
+        return [
+            'configured'=>true,'location'=>$location,
+            'updated'=>$stamp>0 ? (new DateTimeImmutable('@'.$stamp))->setTimezone(new DateTimeZone('Europe/Berlin'))->format('d.m.Y H:i').' Uhr' : '',
+            'quality'=>$mosValid ? ($pvPowerValid ? 'Wetter und PV bereit' : 'Wetter bereit · PV eingeschränkt') : 'Wetterdaten fehlen / veraltet',
+            'items'=>$items
+        ];
     }
 
     /** GET nur Leseseite, POST nur mit geheimem Instanz-Token. */

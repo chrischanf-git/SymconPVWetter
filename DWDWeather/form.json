@@ -6,6 +6,24 @@
     },
     {
       "type": "ExpansionPanel",
+      "caption": "Visualisierung: Hauptkachel und Einzelkacheln",
+      "items": [
+        {
+          "type": "Label",
+          "caption": "Hauptkachel: Die Modulinstanz selbst als Kachel in der Symcon-Kachelvisualisierung anzeigen. Sie enthält sieben kompakte Karten, aus denen jede vollständige Einzelansicht geöffnet werden kann."
+        },
+        {
+          "type": "Label",
+          "caption": "Einzelkacheln: Die sieben HTML-Webinhalt-Variablen unter der Instanz können unabhängig voneinander als eigene Kacheln angezeigt oder über Verknüpfungen in eine andere Kategorie eingebunden werden."
+        },
+        {
+          "type": "Label",
+          "caption": "Eine Änderung am Inhalt einer Einzelkachel wird automatisch auch in der Hauptkachel sichtbar. Es werden keine getrennten Wetter- oder PV-Werte berechnet. Aktuelle Konfigurationen und gespeicherte Lerndaten bleiben beim Update erhalten."
+        }
+      ]
+    },
+    {
+      "type": "ExpansionPanel",
       "caption": "Standort und Warnungen",
       "items": [
         {
@@ -322,7 +340,7 @@
     },
     {
       "type": "Label",
-      "caption": "Alle sieben Kachelvariablen sowie die KNX-Stundenwerte werden unter dieser Instanz angelegt. Sie können wie gewohnt in der Kachelvisualisierung verknüpft werden."
+      "caption": "Die Instanz stellt die interaktive Hauptkachel bereit. Die bisherigen sieben HTML-Variablen unter der Instanz bleiben einzeln verwendbar."
     }
   ],
   "status": [

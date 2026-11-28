@@ -31,6 +31,10 @@ foreach ($emptyFields as $key=>$default) {
     must((new ReflectionProperty(IPSModuleStrict::class, 'properties'))->getValue($mod)[$key] === $default, 'Neue Instanz ohne Vorgabe: '.$key);
 }
 must($mod->status===201,'Frische Instanz ohne Pflichtdaten inaktiv');
+must($mod->visualizationType===1,'Hauptkachel via natives Symcon HTML-SDK registriert');
+$emptyMaster=$mod->GetVisualizationTile();
+must(str_contains($emptyMaster,'Bitte zuerst Standort'), 'Hauptkachel bietet Konfigurationshinweis');
+must(!str_contains($emptyMaster,'__DWD_DASHBOARD_DATA__'),'Keine unreplaceten Vorlagen-Platzhalter');
 foreach ($mod->timers as $name=>$timer) {
     must($timer['interval']===0,'Unvollstaendig: Timer deaktiviert: '.$name);
 }
@@ -61,6 +65,14 @@ must(count($mod->timers)===5,'Fuenf Module-Timer');
 must($mod->GetIDForIdent('DWD_KACHEL_7T')>0,'7-Tage-HTML-Variable erstellt');
 must($mod->GetIDForIdent('DWD_KACHEL_WARN')>0,'Warnungskachel erstellt');
 must($mod->GetIDForIdent('DWD_KACHEL_PV_LEISTUNG_24H')>0,'PV-Stundenkachel erstellt');
+$dashboard=$mod->GetVisualizationTile();
+must(str_contains($dashboard,'dwm-overview'),'Interaktive Hauptkachel vorhanden');
+must(str_contains($dashboard,'function handleMessage(message)'),'Live-Nachrichten via HTML-SDK');
+must(str_contains($dashboard,'DashboardRefresh'),'Manuelle Dashboard-Aktion nur via HTML-SDK');
+must(str_contains($dashboard,'7-Tage-Wetter'),'7 Tage als Waehleintrag');
+foreach (['DWD_KACHEL_7T','DWD_KACHEL_24H','DWD_KACHEL_WARN','DWD_KACHEL_PV','DWD_KACHEL_MODELLE','DWD_KACHEL_PV_IST','DWD_KACHEL_PV_LEISTUNG_24H'] as $ident) {
+    must($mod->GetIDForIdent($ident)>0,'Einzelkachel bleibt erhalten: '.$ident);
+}
 must($mod->GetIDForIdent('DWD_PV_LEISTUNG_24H_VALID')>0,'Gueltigkeitsvariable erstellt');
 $mod->MeasureTick();
 must(!empty(GetValue($mod->GetIDForIdent('DWD_KACHEL_24H'))),'HTML 24-Stunden-Kachel gerendert');
@@ -98,6 +110,22 @@ must((int)GetValue($mod->GetIDForIdent('DWD_PV_24H_QUALITAET'))===1,'Simulierte 
 $hourly=json_decode(GetValue($mod->GetIDForIdent('DWD_PV_LEISTUNG_24H_JSON')),true);
 must(count($hourly['hours'])===24,'24 gueltige Stundenwerte erzeugt');
 must(str_contains((string)GetValue($mod->GetIDForIdent('DWD_KACHEL_7T')),'Keine Warnungen'),'Nur Vorhersage zeigt Warnfreigabe');
+$payload=$mod->lastVisualizationPayload;
+must(is_array($payload),'Dashboard erhielt Symcon-Nachricht nach Messung');
+must(count($payload['items'])===7,'Hauptkachel hat exakt sieben auswählbare Ansichten');
+foreach ($payload['items'] as $item) {
+    must(str_contains($item['html'], 'dwx'), 'Hauptkachel uebernimmt dieselbe vollstaendige Einzelansicht: '.$item['key']);
+    $ids=['week'=>'DWD_KACHEL_7T','hour'=>'DWD_KACHEL_24H','warnings'=>'DWD_KACHEL_WARN','pv'=>'DWD_KACHEL_PV','models'=>'DWD_KACHEL_MODELLE','reality'=>'DWD_KACHEL_PV_IST','power'=>'DWD_KACHEL_PV_LEISTUNG_24H'];
+    must($item['html']===(string)GetValue($mod->GetIDForIdent($ids[$item['key']])), 'Detailinhalt ist bitgenau gleich Einzelkachel: '.$item['key']);
+}
+must($payload['location']==='Niederdorf / Erzgebirge (09366)','Hauptkachel verwendet Ortsnamen der Instanz');
+$powerCards=array_values(array_filter($payload['items'], static fn($x)=>$x['key']==='power'));
+must(count($powerCards)===1 && count($powerCards[0]['spark'])===24, 'Hauptkachel zeigt Leistungsprognose als 24-Punkte-Kurve');
+$keys=array_column($payload['items'],'key');
+must($keys===['week','hour','warnings','pv','models','reality','power'],'Reihenfolge der sieben Kacheln stabil');
+must(str_contains($mod->GetVisualizationTile(),'Niederdorf / Erzgebirge'),'Hauptkachel initialisiert mit Live-Ort');
+try {$mod->RequestAction('foo', true); throw new RuntimeException('Ungültige Aktion wurde angenommen');}
+catch (InvalidArgumentException $e) {must(str_contains($e->getMessage(),'Unbekannte'),'Unbekannte Dashboard-Aktion abgewiesen');}
 must(!str_contains((string)GetValue($mod->GetIDForIdent('DWD_KACHEL_MODELLE')),'Keine Warnungen'),'Im Modellvergleich keine redundante Entwarnung');
 // Manuelle POST-Aktion muss mit Token geschuetzt sein.
 $_SERVER['REQUEST_METHOD']='GET'; $_GET=['dwd_view'=>'warnings','dwd_key'=>hash_hmac('sha256','dwd-warnings-only-v1',$mod->ReadAttributeString('ControlToken'))];

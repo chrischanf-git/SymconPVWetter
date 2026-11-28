@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<style>
+:root {color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#0c0e11;color:#e9ecf0}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:2px solid #f3c976;outline-offset:3px}
+.dwm{padding:18px 18px 25px;min-height:300px;background:#0c0e11}
+.dwm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+.dwm-brand{color:#d9b778;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.dwm-heading{font-size:clamp(22px,3vw,33px);font-weight:650;letter-spacing:-.04em;margin:4px 0 5px;overflow-wrap:anywhere}
+.dwm-description{font-size:12px;color:#9ba5ae}
+.dwm-topright{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.dwm-badge{background:#22252b;border:1px solid #373b42;border-radius:5px;color:#bcc3cb;font-size:11px;padding:6px 9px}
+.dwm-action{border:1px solid #594a30;background:#292319;color:#f3d28b;border-radius:6px;padding:7px 11px;cursor:pointer;font-size:11px;font-weight:700}
+.dwm-action:hover{background:#3d3020}
+.dwm-action:disabled{opacity:.5;cursor:not-allowed}
+.dwm-alert{font-size:12px;margin:0 0 16px;border-radius:6px;padding:10px 12px;background:#433124;border:1px solid #875e31;color:#f6d4a0;display:none}
+.dwm-alert.show{display:block}
+.dwm-overview{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.dwm-card{position:relative;min-width:0;text-align:left;display:flex;flex-direction:column;gap:11px;padding:18px 18px 15px;min-height:188px;border:1px solid #30343b;border-radius:9px;background:linear-gradient(150deg,#1a1d22,#13161a);cursor:pointer;transition:background .12s,border-color .12s,transform .12s}
+.dwm-card:hover{border-color:#6d6250;background:linear-gradient(150deg,#24252a,#191b20);transform:translateY(-1px)}
+.dwm-card[data-key="week"]{grid-column:span 7}
+.dwm-card[data-key="hour"]{grid-column:span 5}
+.dwm-card[data-key="warnings"]{grid-column:span 3}
+.dwm-card[data-key="pv"]{grid-column:span 5}
+.dwm-card[data-key="models"]{grid-column:span 4}
+.dwm-card[data-key="reality"]{grid-column:span 5}
+.dwm-card[data-key="power"]{grid-column:span 7}
+.dwm-cardhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dwm-title{font-size:13px;font-weight:650;letter-spacing:-.01em;color:#e9ebed}
+.dwm-symbol{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;height:30px;width:30px;background:#24282d;border-radius:6px;border:1px solid #333b40;color:#f3cb80;font-size:16px}
+.dwm-cardtitle{display:flex;gap:9px;align-items:center;min-width:0}
+.dwm-open{color:#959fa8;font-size:11px;white-space:nowrap}
+.dwm-mainline{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
+.dwm-metric{font-size:clamp(20px,2.9vw,31px);font-weight:620;letter-spacing:-.045em;line-height:1.05;color:#f2f2f4}
+.dwm-unit{font-size:11px;color:#a8b3bb}
+.dwm-meta{color:#aeb8c0;font-size:12px;line-height:1.4}
+.dwm-bottom{border-top:1px solid #2d3238;margin-top:auto;padding-top:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:#939ca5}
+.dwm-arrow{color:#e2c487;font-size:14px}
+.dwm-spark{height:55px;max-width:100%;width:100%;margin:2px 0 -2px}
+.dwm-card.dwm-warning-card.dwm-level2{border-color:#597fa2}
+.dwm-card.dwm-warning-card.dwm-level3{border-color:#b47f42}
+.dwm-card.dwm-warning-card.dwm-level4{border-color:#cf6059}
+.dwm-card.dwm-warning-card.dwm-level5{border-color:#cc5b88}
+.dwm-warning-card.dwm-level2 .dwm-metric{color:#a1c4ea}
+.dwm-warning-card.dwm-level3 .dwm-metric{color:#f3c881}
+.dwm-warning-card.dwm-level4 .dwm-metric{color:#ff9792}
+.dwm-warning-card.dwm-level5 .dwm-metric{color:#ffa4c9}
+.dwm-card.dwm-warning-card.dwm-level0 .dwm-metric{color:#9cdbb5}
+.dwm-detail{display:none}
+.dwm-detail.active{display:block}
+.dwm-overview.hidden{display:none}
+.dwm-detailnav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.dwm-back{border:1px solid #393d45;border-radius:6px;background:#1e2227;padding:8px 12px;font-size:12px;cursor:pointer}
+.dwm-back:hover{background:#30333a}
+.dwm-detailtitle{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.dwm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 16px}
+.dwm-tab{background:#1d2025;border:1px solid #343941;padding:7px 10px;border-radius:5px;font-size:11px;cursor:pointer}
+.dwm-tab:hover{background:#2a3036}
+.dwm-tab.active{border-color:#917447;color:#f9d18b;background:#312a20}
+.dwm-content{min-height:125px;overflow-x:auto}
+/* Der bisherige Originalinhalt ist nur hier sichtbar; dieselben Renderer bedienen auch die Einzelkacheln. */
+.dwm-content>.dwx{border:0;background:transparent;border-radius:0;padding:6px 0 10px}
+.dwm-empty{padding:18px;border:1px dashed #41464f;border-radius:7px;color:#a8b0bb;background:#1b1d22;font-size:13px}
+.dwm-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#7e8992;font-size:10px;margin-top:18px}
+.dwm-foot a{color:#b3c5cc}
+@media(max-width:950px){.dwm-card[data-key]{grid-column:span 6}.dwm-card{min-height:175px}.dwm{padding:14px}}
+@media(max-width:560px){.dwm{padding:10px}.dwm-head{align-items:flex-start;flex-direction:column}.dwm-heading{font-size:24px}.dwm-topright{justify-content:flex-start}.dwm-overview{grid-template-columns:1fr;gap:9px}.dwm-card[data-key]{grid-column:span 1}.dwm-card{min-height:145px;padding:13px;gap:8px}.dwm-metric{font-size:25px}.dwm-description{font-size:11px}.dwm-content>.dwx{padding:2px 0}}
+@media(prefers-reduced-motion:reduce){.dwm-card{transition:none}.dwm-card:hover{transform:none}}
+</style>
+</head>
+<body>
+<main class="dwm" id="dwm-root">
+  <div class="dwm-head">
+    <div><div class="dwm-brand">DWD &nbsp;•&nbsp; Wetter und PV</div><div class="dwm-heading" id="dwm-location">Wetterstandort</div><div class="dwm-description" id="dwm-stamp">Noch keine Wetterdaten geladen</div></div>
+    <div class="dwm-topright"><span class="dwm-badge" id="dwm-quality">Datenstatus: offen</span><button type="button" class="dwm-action" id="dwm-refresh">↻ Aktualisieren</button></div>
+  </div>
+  <div class="dwm-alert" id="dwm-alert" role="status"></div>
+  <section id="dwm-overview" class="dwm-overview" aria-label="Übersicht der Wetterkacheln"></section>
+  <section id="dwm-detail" class="dwm-detail" aria-label="Ausgewählte Wetterkachel">
+    <div class="dwm-detailnav"><button class="dwm-back" id="dwm-back" type="button">← Übersicht</button><span class="dwm-detailtitle" id="dwm-detailtitle"></span></div>
+    <nav class="dwm-tabs" id="dwm-tabs" aria-label="Kachel wechseln"></nav>
+    <div class="dwm-content" id="dwm-content"></div>
+  </section>
+  <div class="dwm-foot"><span>Sieben Einzelkacheln bleiben separat in IP-Symcon verfügbar.</span><span>Daten: DWD MOSMIX · optional ICON-D2 / ECMWF</span></div>
+</main>
+<script type="application/json" id="dwm-initial">__DWD_DASHBOARD_DATA__</script>
+<script>
+/* IP-Symcon HTML-SDK. Keine externen Bibliotheken oder externe Seiteneinbettung. */
+let dashboardState={configured:false,items:[],location:'',updated:'',quality:''};
+let selectedKey=null;
+const $=id=>document.getElementById(id);
+const element=(tag,className,text)=>{const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el};
+function graph(values){
+  if(!Array.isArray(values)||values.length<2)return null;
+  const nums=values.map(Number).filter(Number.isFinite);
+  if(nums.length<2)return null;
+  const min=Math.min(...nums),max=Math.max(...nums),span=Math.max(max-min,.1);
+  const coords=nums.map((v,i)=>[i*360/(nums.length-1),46-(v-min)*40/span]);
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 360 55');svg.setAttribute('aria-hidden','true');svg.classList.add('dwm-spark');
+  const pl=document.createElementNS('http://www.w3.org/2000/svg','polyline');pl.setAttribute('points',coords.map(p=>p.join(',')).join(' '));pl.setAttribute('fill','none');pl.setAttribute('stroke','#e3bb75');pl.setAttribute('stroke-width','2.5');pl.setAttribute('stroke-linecap','round');pl.setAttribute('stroke-linejoin','round');svg.appendChild(pl);return svg;
+}
+function renderOverview(){
+ const root=$('dwm-overview');root.replaceChildren();
+ if(!dashboardState.configured){root.appendChild(element('div','dwm-empty','Bitte zuerst Standort, Warngebiet und PV-Anlage in der Instanzkonfiguration einrichten. Die Haupt- und Einzelkacheln verwenden danach dieselben Live-Daten.'));return;}
+ dashboardState.items.forEach(item=>{
+   const card=element('button','dwm-card'+(item.key==='warnings'?' dwm-warning-card dwm-level'+String(item.warnLevel||0):''));card.type='button';card.dataset.key=item.key;
+   const head=element('div','dwm-cardhead'), title=element('div','dwm-cardtitle'),icon=element('span','dwm-symbol',item.icon||'◦');icon.setAttribute('aria-hidden','true');
+   title.append(icon,element('span','dwm-title',item.title));head.append(title,element('span','dwm-open','Details ↗'));card.appendChild(head);
+   const line=element('div','dwm-mainline');line.append(element('span','dwm-metric',item.metric||'–'),element('span','dwm-unit',item.unit||''));card.appendChild(line);
+   card.appendChild(element('div','dwm-meta',item.description||''));
+   const spark=graph(item.spark);if(spark)card.appendChild(spark);
+   const foot=element('div','dwm-bottom');foot.append(element('span','',item.footer||'Alle Werte anzeigen'),element('span','dwm-arrow','↗'));card.appendChild(foot);
+   card.addEventListener('click',()=>choose(item.key));root.appendChild(card);
+ });
+}
+function renderTabs(){
+ const root=$('dwm-tabs');root.replaceChildren();dashboardState.items.forEach(item=>{
+  const tab=element('button','dwm-tab'+(item.key===selectedKey?' active':''),item.shortTitle||item.title);tab.type='button';tab.setAttribute('aria-pressed',String(item.key===selectedKey));tab.addEventListener('click',()=>choose(item.key));root.appendChild(tab);
+ });
+}
+function choose(key){
+ if(key===null||!dashboardState.items.some(i=>i.key===key)){
+   selectedKey=null;$('dwm-overview').classList.remove('hidden');$('dwm-detail').classList.remove('active');return;
+ }
+ selectedKey=key;const item=dashboardState.items.find(i=>i.key===key);
+ $('dwm-overview').classList.add('hidden');$('dwm-detail').classList.add('active');$('dwm-detailtitle').textContent=item.title;renderTabs();
+ const pane=$('dwm-content');if(item.html){pane.innerHTML=item.html;}else{pane.replaceChildren(element('div','dwm-empty','Für diese Kachel sind noch keine Daten verfügbar.'));}
+}
+let noticeTimer=null;
+function showNotice(text){
+ const box=$('dwm-alert');box.textContent=text;box.classList.add('show');
+ if(noticeTimer!==null)clearTimeout(noticeTimer);
+ noticeTimer=setTimeout(()=>box.classList.remove('show'),6500);
+}
+function applyDashboardData(data){
+ if(typeof data==='string'){try{data=JSON.parse(data)}catch{return}}
+ if(!data||typeof data!=='object')return;
+ dashboardState=data;$('dwm-location').textContent=data.location||'Standort noch nicht gewählt';
+ $('dwm-stamp').textContent=data.updated?'Letzte Berechnung: '+data.updated:'Noch keine Berechnung vorhanden';
+ $('dwm-quality').textContent=data.quality||'Datenstatus: offen';$('dwm-refresh').disabled=!data.configured;
+ if(data.notice)showNotice(String(data.notice));
+ renderOverview();if(selectedKey!==null)choose(selectedKey);
+}
+function handleMessage(message){applyDashboardData(message)}
+$('dwm-back').addEventListener('click',()=>choose(null));
+$('dwm-refresh').addEventListener('click',()=>{
+ if(typeof requestAction!=='function'){showNotice('Eine Aktualisierung ist nur innerhalb der Symcon-Kachelvisualisierung möglich.');return;}
+ requestAction('DashboardRefresh',true);
+ showNotice('Aktualisierung wird angefragt …');
+});
+try{applyDashboardData(JSON.parse($('dwm-initial').textContent||'{}'));}catch{applyDashboardData({configured:false,items:[]})}
+</script>
+</body></html>

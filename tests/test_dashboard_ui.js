@@ -1,0 +1,39 @@
+'use strict';
+const fs=require('fs');const path=require('path');const vm=require('vm');const assert=require('assert');
+const html=fs.readFileSync(path.join(__dirname,'../DWDWeather/dashboard.html'),'utf8');
+const match=html.match(/<script>\s*([\s\S]*?)<\/script>/);
+assert(match,'dashboard JS missing');
+class Element {
+ constructor(tag='div'){this.tagName=tag;this.children=[];this.textContent='';this.innerHTML='';this.dataset={};this.events={};this.attrs={};this.classes=new Set();this.classList={add:x=>this.classes.add(x),remove:x=>this.classes.delete(x),contains:x=>this.classes.has(x)};}
+ append(...nodes){this.children.push(...nodes)}
+ appendChild(n){this.children.push(n)}
+ replaceChildren(...nodes){this.children=[...nodes];this.innerHTML=''}
+ setAttribute(k,v){this.attrs[k]=v}
+ addEventListener(k,fn){this.events[k]=fn}
+ click(){assert(this.events.click,'event handler missing');this.events.click()}
+}
+const dom=new Map();for(const id of ['dwm-root','dwm-location','dwm-stamp','dwm-quality','dwm-refresh','dwm-alert','dwm-overview','dwm-detail','dwm-back','dwm-detailtitle','dwm-tabs','dwm-content','dwm-initial'])dom.set(id,new Element(id));
+const items=['week','hour','warnings','pv','models','reality','power'].map((key,i)=>({key,title:'Kachel '+(i+1),shortTitle:'K'+i,icon:'•',metric:'10',unit:'kWh',description:key,footer:'Test',html:'<div class="dwx">Original '+key+'</div>',spark:i===0?[1,4,2]:[]}));
+const payload={configured:true,location:'Beispielstadt',updated:'28.11.2026 14:22 Uhr',quality:'Wetter bereit',items};
+dom.get('dwm-initial').textContent=JSON.stringify(payload);
+const invoked=[];
+const context=vm.createContext({
+ document:{getElementById:id=>dom.get(id),createElement:tag=>new Element(tag),createElementNS:(_,tag)=>new Element(tag)},
+ requestAction:(ident,value)=>invoked.push([ident,value]),console,JSON,Math,Number,Array,String,setTimeout:()=>1,clearTimeout:()=>{},
+});
+vm.runInContext(match[1],context);
+assert.strictEqual(dom.get('dwm-overview').children.length,7,'seven cards');
+assert.strictEqual(dom.get('dwm-location').textContent,'Beispielstadt','location variable');
+dom.get('dwm-overview').children[3].click();
+assert(dom.get('dwm-detail').classes.has('active'),'detail visible');
+assert.strictEqual(dom.get('dwm-tabs').children.length,7,'seven switch tabs');
+assert(dom.get('dwm-content').innerHTML.includes('Original pv'),'selected tile content');
+const updated={...payload,location:'Andere Stadt',items:items.map(x=>({...x,html:x.html.replace('Original','Aktualisiert')}))};
+context.handleMessage(updated);
+assert.strictEqual(dom.get('dwm-location').textContent,'Andere Stadt');
+assert(dom.get('dwm-content').innerHTML.includes('Aktualisiert pv'),'selected view updated without closing');
+dom.get('dwm-back').click();assert(!dom.get('dwm-detail').classes.has('active'),'back to overview');
+dom.get('dwm-refresh').click();assert.deepStrictEqual(invoked,[['DashboardRefresh',true]],'secure SDK refresh action');
+context.handleMessage({configured:false,location:'',items:[]});
+assert.strictEqual(dom.get('dwm-overview').children.length,1,'unconfigured state');
+console.log('Dashboard navigation, live updates and actions: PASS');

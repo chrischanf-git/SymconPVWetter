@@ -1,5 +1,17 @@
 # Änderungen
 
+## 1.1.0 – Interaktive Hauptkachel und sieben einzeln verwendbare Kacheln
+
+- Symcon-Modulinstanz bietet eine eigene HTML-SDK-Hauptkachel mit Übersicht aller sieben Bereiche.
+- Kompakte Live-Karten in Schwarz/Dunkelgrau, inklusive Wetter-, Warn- und PV-Kennzahlen, Temperatur-/Leistungs-Miniverläufen.
+- Anklicken einer Karte öffnet die vollständige Kachel; Register ermöglichen direktes Wechseln. Beim Aktualisieren bleibt die gewählte Ansicht offen.
+- Die sieben vorhandenen Webinhalt-Variablen/IDs bleiben unabhängig verwendbar. Originalrenderer sind die einzige Quelle für alle Details.
+- Aktualisierungsaktion über passwortgeschützten Symcon-HTML-SDK-Kanal; bisheriger eigener WebHook und Warn-Links bleiben bestehen.
+- Keine neuen persönlichen Standardwerte; bestehende Konfiguration und PV-Lernhistorie bleiben erhalten.
+- Ergänzt: PHP-Mocktests für Hauptkachel-Nachrichten und JavaScript-Navigationstest ohne Netzwerk.
+- Erstversion des neuen Hauptlayouts als Grundlage für die nachfolgende Kachel-für-Kachel-Überarbeitung; keine inhaltliche Entfernung aus den Einzelkacheln.
+
+
 ## 1.0.3 – Kartenbasierte Standortwahl
 
 - Symcon-Element `SelectLocation` in der Instanzkonfiguration eingebaut.
