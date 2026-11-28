@@ -605,6 +605,120 @@ private function dwCSS(): string
 .dwx-week-mobilecue{display:none;font-size:10px;color:#8d98a5;margin-top:5px}
 @media(max-width:900px){.dwx-weekday{padding:0 6px}}
 @media(max-width:680px){.dwx.dwx-seven{padding:14px 12px}.dwx-seven h2{font-size:15px}.dwx-seven .dwx-week-topinfo{display:none}.dwx-week-mobilecue{display:block}.dwx-week-footer{align-items:flex-start;flex-wrap:wrap}.dwx-week-source{text-align:left!important}}
+/* 24-Stunden-Kachel V1.1.7: kompakte Today-Weather-Zeitleiste. */
+.dwx.dwx-hourly{background:linear-gradient(160deg,#191c20,#14171a);border:1px solid #363a42;border-radius:10px;padding:18px 20px 14px}
+.dwx-hourly .dwx-hours-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.dwx-hourly .dwx-hours-titlebox{display:flex;align-items:center;gap:10px;min-width:0}
+.dwx-hourly .dwx-hours-emblem{display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex:0 0 32px;background:#262a2f;border:1px solid #41454c;border-radius:6px;color:#efc56e}
+.dwx-hourly .dwx-hours-emblem svg{width:21px;height:21px}
+.dwx-hourly h2{font-size:16px;font-weight:720;letter-spacing:-.035em;margin:0;line-height:1.25}
+.dwx-hourly .dwx-hours-sub{font-size:11px;color:#9aa6b5;line-height:1.45;margin-top:4px}
+.dwx-hourly .dwx-hours-range{color:#8999a7;font-size:10px;white-space:nowrap}
+/* Gemessene Außentemperatur V1.1.13: klickbare, eingeklappte Sensorliste. */
+.dwx-hours-headright{display:flex;gap:8px;align-items:flex-start;justify-content:flex-end;min-width:0;flex-wrap:wrap}
+.dwx-outdoor-live{font-variant-numeric:tabular-nums;position:relative;min-width:0}
+.dwx-outdoor-live>summary{display:flex;align-items:baseline;gap:8px;cursor:pointer;list-style:none;background:#22262b;border:1px solid #48515b;border-radius:6px;padding:8px 10px;color:#e9f0f4;white-space:nowrap;min-height:38px;box-sizing:border-box}
+.dwx-outdoor-live>summary::-webkit-details-marker{display:none}
+.dwx-outdoor-live>summary:hover{background:#2c3137;border-color:#6c7882}
+.dwx-outdoor-live>summary:focus-visible{outline:2px solid #edc87c;outline-offset:2px}
+.dwx-outdoor-live[open]>summary{border-color:#9d8660;background:#292a2a}
+.dwx-outdoor-caption{color:#aab6c0;font-size:10px}
+.dwx-outdoor-reading{color:#e4f1f8;font-size:23px;line-height:1;font-weight:760;letter-spacing:-.05em}
+.dwx-outdoor-reading small{color:#a3b2c0;font-weight:500;font-size:11px;letter-spacing:0;margin-left:2px}
+.dwx-outdoor-count{color:#9cabb5;font-size:10px}
+.dwx-outdoor-chevron{color:#ddc18a;font-size:15px;transition:transform .16s}
+.dwx-outdoor-live[open] .dwx-outdoor-chevron{transform:rotate(180deg)}
+.dwx-outdoor-values{position:relative;right:auto;top:auto;margin-top:7px;width:min(410px,90vw);max-width:calc(100vw - 36px);box-sizing:border-box;background:#20252a;border:1px solid #49515a;border-radius:7px;box-shadow:none;padding:10px 12px;max-height:330px;overflow-y:auto;white-space:normal}
+.dwx-outdoor-values-head{display:flex;justify-content:space-between;align-items:baseline;gap:9px;border-bottom:1px solid #363d44;padding-bottom:8px;font-size:11px;color:#e3ebf2}
+.dwx-outdoor-values-head span{font-size:10px;color:#9ba8b4}
+.dwx-outdoor-sensor{display:grid;grid-template-columns:7px minmax(0,1fr)auto;column-gap:8px;row-gap:3px;align-items:center;padding:9px 0;border-bottom:1px solid #333a40;font-size:11px}
+.dwx-outdoor-dot{width:7px;height:7px;background:#70bf99;border-radius:50%}
+.dwx-outdoor-sensor.is-ignored .dwx-outdoor-dot{background:#d2a165}
+.dwx-outdoor-sensorname{min-width:0;display:flex;flex-direction:column;gap:3px}
+.dwx-outdoor-sensorname b{font-size:11px;font-weight:680;color:#e0e9ed;overflow-wrap:anywhere}
+.dwx-outdoor-sensorname small{font-size:10px;color:#99a8b4}
+.dwx-outdoor-sensor>strong{font-size:14px;color:#f2f4f6;white-space:nowrap}
+.dwx-outdoor-state{grid-column:2 / 4;font-size:10px;color:#90c7a8}
+.dwx-outdoor-sensor.is-ignored .dwx-outdoor-state{color:#e4b47b}
+.dwx-outdoor-total{color:#a9b4be;font-size:10px;margin-top:9px}
+.dwx-outdoor-empty{font-size:11px;color:#b7c2c8;line-height:1.5;margin:9px 0 0}
+@media(max-width:560px){.dwx-hours-headright{width:100%;justify-content:flex-start}.dwx-outdoor-live{max-width:100%}.dwx-outdoor-values{position:relative;top:auto;right:auto;margin-top:6px;max-width:min(410px,calc(100vw - 60px))}.dwx-outdoor-live>summary{flex-wrap:wrap;white-space:normal}}
+.dwx-hours-extremes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:11px;background:#1c2024;border:1px solid #343941;border-radius:7px;overflow:hidden}
+.dwx-hours-daygroup{min-width:0;display:grid;grid-template-columns:88px minmax(0,1fr);gap:7px;align-items:center;padding:7px 12px}
+.dwx-hours-daygroup+.dwx-hours-daygroup{border-left:1px solid #343941}
+.dwx-hours-dayhead{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dwx-hours-dayhead strong{font-size:12px;font-weight:730;color:#e8ecf1;line-height:1.35}
+.dwx-hours-dayhead small{font-size:10px;color:#8e9caa;line-height:1.3}
+.dwx-hours-dayvalues{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+.dwx-hour-extreme{min-width:0;font-variant-numeric:tabular-nums;padding:0 11px}
+.dwx-hour-extreme+.dwx-hour-extreme{border-left:1px solid #343941}
+.dwx-hour-extreme .day{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.dwx-hour-extreme .kind{display:block;font-size:10px;color:#a8b4be;line-height:1.25}
+.dwx-hour-extreme .reading{display:flex;align-items:baseline;gap:7px;min-width:0;margin-top:2px;white-space:nowrap}
+.dwx-hour-extreme .value{display:inline-block;margin:0;font-size:clamp(18px,2.2vw,26px);line-height:1.08;letter-spacing:-.045em;font-weight:730;white-space:nowrap;color:#f0cf91}
+.dwx-hour-extreme.is-min .value{color:#d7e5f0}
+.dwx-hour-extreme .value small{font-size:11px;font-weight:460;color:#a9b3bd;letter-spacing:0}
+.dwx-hour-extreme .clock{display:inline-block;margin:0;font-size:10px;line-height:1.2;color:#98a6b3;white-space:nowrap;vertical-align:baseline}
+.dwx-hour-extreme .clock time{font-weight:640;color:#c5d0db}
+.dwx-hours-summarylabel{margin:10px 0 6px;color:#aab6c1;font-size:10px;font-weight:700;letter-spacing:.055em;text-transform:uppercase}
+.dwx-hours-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:0;border:1px solid #31363d;background:#181b1f;border-radius:7px;overflow:hidden}
+.dwx-hour-kpi{min-width:0;padding:8px 13px 7px;border:0;border-radius:0;background:transparent;font-variant-numeric:tabular-nums}
+.dwx-hour-kpi+.dwx-hour-kpi{border-left:1px solid #31363d}
+.dwx-hour-kpi label{display:block;font-size:10px;color:#a9b4be;line-height:1.3;white-space:normal}
+.dwx-hour-kpi strong{display:block;margin-top:3px;font-size:clamp(19px,2.2vw,23px);line-height:1.12;color:#f0f2f5;font-weight:720;letter-spacing:-.04em;white-space:nowrap}
+.dwx-hour-kpi strong small{font-size:10px;font-weight:460;color:#9eacb8;letter-spacing:0}
+.dwx-hour-kpi .dwx-hour-accent-blue{color:#8dbbe3}.dwx-hour-kpi .dwx-hour-accent-gold{color:#f3ce83}
+.dwx-hours-more .dwx-hours-kpis{margin:12px 0 13px}
+
+.dwx-hours-section{margin-top:16px;background:#14181c;border:1px solid #323740;border-radius:7px;padding:12px 12px 10px}
+.dwx-hours-sectionhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:3px}
+.dwx-hours-sectionhead h3{font-size:13px;font-weight:700;letter-spacing:-.015em;margin:0;color:#dce3e9}
+.dwx-hours-sectionhead span{font-size:10px;color:#8b99a7;text-align:right;line-height:1.4}
+.dwx-hours-scroll{width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#475059 #171a1d;padding-bottom:8px}
+.dwx-hours-canvas{width:max-content;max-width:none}
+.dwx-hours-chart{display:block;height:166px;overflow:visible}
+.dwx-hours-grid{display:grid;width:max-content}
+.dwx-hours-slot{border-right:1px solid #2d333a;min-width:0;text-align:center;padding:8px 4px 3px;display:flex;flex-direction:column;align-items:center;gap:0}
+.dwx-hours-slot:last-child{border-right:0}
+.dwx-hours-slot.day-change{border-left:2px solid #78633e}
+.dwx-hours-time{font-size:11px;font-weight:720;color:#e5e8ed;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dwx-hours-time small{display:block;font-size:10px;font-weight:500;color:#8c9cab;margin-top:3px}
+.dwx-hours-icon{min-height:40px;display:flex;justify-content:center;align-items:center;margin:7px 0 1px}
+.dwx-hours-icon .dwx-week-icon{margin:0;min-height:33px}
+.dwx-hours-icon .dwx-week-icon svg{width:30px;height:32px}
+.dwx-hours-metric{width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;min-height:30px;display:flex;align-items:center;justify-content:center;gap:2px}
+.dwx-hours-metric strong{font-size:14px;font-weight:710;letter-spacing:-.04em;color:#e6eaf0}
+.dwx-hours-metric small{font-size:9px;color:#8997a7}
+.dwx-hours-metric.blue strong{color:#8fb9de}.dwx-hours-metric.gold strong{color:#eccb8a}
+.dwx-hours-metric .hint{font-size:10px;font-weight:500;color:#8e9ba8;margin-right:2px}
+.dwx-hours-metric .dwx-hours-dir{font-size:9px;color:#8795a3;margin-left:1px}
+.dwx-hours-slot .dwx-hours-solar{margin-top:5px;padding-top:7px;border-top:1px solid #31363d}
+.dwx-hours-legend{display:flex;flex-wrap:wrap;gap:6px 14px;color:#97a4b1;font-size:10px;margin-top:8px;line-height:1.6}
+.dwx-hours-legend b{font-weight:700;color:#d6dde6}
+.dwx-hours-legend .dwx-hours-swatch{display:inline-block;width:7px;height:7px;vertical-align:middle;margin-right:4px;border-radius:2px;background:#94bddf}
+.dwx-hours-legend .dwx-hours-swatch.temp{background:#eec778}
+.dwx-hours-legend .dwx-hours-swatch.sun{background:#e6c17b}
+.dwx-hours-mobilecue{display:none;margin-top:6px;font-size:10px;color:#8a96a3}
+.dwx-hours-footer{margin-top:12px;padding-top:12px;border-top:1px solid #30353b;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dwx-hours-footer .dwx-pill{font-size:11px;border-radius:5px;padding:5px 8px}
+.dwx-hours-source{font-size:10px;color:#8796a3;text-align:right}
+.dwx-hourly details.dwx-hours-more{margin-top:10px;background:#171a1f;border:1px solid #30353c;border-radius:7px;overflow:hidden}
+.dwx-hourly .dwx-hours-more summary{cursor:pointer;display:block;color:#d7bf8f;font-size:12px;font-weight:650;padding:12px 13px;list-style:none}
+.dwx-hourly .dwx-hours-more summary::-webkit-details-marker{display:none}
+.dwx-hourly .dwx-hours-more summary:before{content:'▤';margin-right:9px;color:#deb970}
+.dwx-hourly .dwx-hours-more summary:after{content:'⌄';float:right;color:#adb5c0}
+.dwx-hourly .dwx-hours-more[open] summary:after{content:'⌃'}
+.dwx-hourly .dwx-hours-more summary:focus-visible{outline:2px solid #f3ca76;outline-offset:-3px}
+.dwx-hourly .dwx-hours-morebody{padding:0 12px 13px;border-top:1px solid #2f343b}
+.dwx-hourly .dwx-hours-morebody .dwx-model-note{font-size:11px;line-height:1.6;color:#a8b3c0;margin-top:10px}
+.dwx-hourly .dwx-hours-morebody .dwx-stats{margin-top:12px}
+.dwx-hourly .dwx-hours-morebody .dwx-chart-block{margin-top:19px}
+.dwx-hourly .dwx-hours-morebody .dwx-hourtable{background:#181b20}
+.dwx-hourly .dwx-footer{font-size:10px}
+@media(max-width:1050px){.dwx-hour-extreme .reading{gap:5px}.dwx-hour-extreme .value{font-size:clamp(18px,2.2vw,24px)}.dwx-hour-extreme .clock{font-size:9px}}
+@media(max-width:900px){.dwx-hours-daygroup{grid-template-columns:75px minmax(0,1fr);padding:7px 8px}.dwx-hour-extreme{padding:0 7px}}
+@media(max-width:700px){.dwx.dwx-hourly{padding:14px 12px}.dwx-hours-extremes{grid-template-columns:1fr}.dwx-hours-daygroup{grid-template-columns:80px minmax(0,1fr);padding:7px 11px}.dwx-hours-daygroup+.dwx-hours-daygroup{border-left:0;border-top:1px solid #343941}.dwx-hour-extreme{padding:0 10px}.dwx-hour-extreme .value{font-size:23px}.dwx-hour-extreme .clock{font-size:10px}.dwx-hours-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dwx-hour-kpi:nth-child(3){border-left:0;border-top:1px solid #31363d}.dwx-hour-kpi:nth-child(4){border-top:1px solid #31363d}.dwx-hour-kpi strong{font-size:21px}.dwx-hours-section{padding:10px 7px 6px}.dwx-hours-mobilecue{display:block}.dwx-hourly .dwx-hours-range{display:none}.dwx-hours-footer{align-items:flex-start}.dwx-hours-source{text-align:left}}
+@media(max-width:375px){.dwx-hours-daygroup{grid-template-columns:63px minmax(0,1fr);gap:3px;padding:7px 6px}.dwx-hour-extreme{padding:0 6px}.dwx-hour-extreme .value{font-size:20px}.dwx-hour-extreme .clock{font-size:9px}.dwx-hour-extreme .reading{gap:3px}.dwx-hour-kpi{padding:9px 9px}.dwx-hour-kpi strong{font-size:19px}}
 @media(max-width:680px){.dwx{padding:12px}.dwx h2{font-size:18px}.dwx-days{grid-template-columns:repeat(2,minmax(0,1fr))}.dwx-pvrow{grid-template-columns:repeat(4,minmax(0,1fr))}.dwx-stat strong{font-size:20px}}
 </style>
 CSS;
@@ -1218,104 +1332,389 @@ private function dwLegend(): string
         '<span><span class="dwx-dot" style="background:#47d3b7"></span>ICON-D2</span>' .
         '<span><span class="dwx-dot" style="background:#88aaff"></span>ECMWF IFS</span></div>';
 }
-/** Nimmt ausschliesslich vollstaendige 2h-Intervalle, sonst wird ein Strich angezeigt. */
-
-
-private function dw2HourMetric(array $pair, string $metric, string $aggregation): ?float
-{
-    if (count($pair) !== 2) return null;
-    $values = [];
-    foreach ($pair as $part) {
-        $v = $this->dwIndexValue($part['mos'] ?? null, $metric);
-        if ($v === null) return null;
-        $values[] = $v;
-    }
-    if ($aggregation === 'sum') return $values[0] + $values[1];
-    if ($aggregation === 'max') return max($values);
-    return ($values[0] + $values[1]) / 2;
-}
-/** Genau 12 Zweistunden-Bloecke aus den naechsten 24 MOSMIX-Stunden. */
-
-
+/** Vollstaendige 2h-Detailtabelle fuer denselben Rest-heute-und-morgen-Zeitraum. */
 private function dwTwoHourlyPreview(array $joined): string
 {
-    // Erster Wert in joined endet an der naechsten vollen Stunde und gehoert
-    // daher teilweise noch zur laufenden Stunde. Ab Index 1 sind es 24 volle
-    // Stunden ab dem naechsten Stundenschlag.
-    $hours = array_slice($joined, 1, 24);
+    $blocks = $this->dwHourlyCompactBlocks($joined);
+    $n = count($blocks);
     $html = '<section class="dwx-chart-block"><div class="dwx-chart-head"><h3>🕑 Wettervorschau im 2-Stunden-Raster</h3>' .
-        '<span>12 Zeitfenster · ab nächster voller Stunde · DWD MOSMIX</span></div>' .
+        '<span>'.$n.' Zeitfenster · Rest heute + morgen bis 00:00 Uhr · DWD MOSMIX</span></div>' .
         '<div class="dwx-hourtable dwx-twohour-grid"><table><thead><tr>' .
         '<th>Zeitraum</th><th>Wetter</th><th>Temp. &Oslash;</th><th>Regen</th>' .
         '<th>Regenrisiko*</th><th>Sonne</th><th>Wind max.</th><th>Strahlung &Oslash;</th>' .
         '</tr></thead><tbody>';
     $hasData = false;
-    for ($i = 0; $i < 24; $i += 2) {
-        $pair = array_slice($hours, $i, 2);
-        if (count($pair) !== 2) break;
-        $start = (int)$pair[0]['ts'] - 3600;
-        $end = (int)$pair[1]['ts'];
+    foreach ($blocks as $block) {
+        $start = (int)$block['active_from'];
+        $end = (int)$block['end'];
         $range = date('d.m. H:i', $start) . '–' .
             (date('Y-m-d', $start) === date('Y-m-d', $end) ? date('H:i', $end) : date('d.m. H:i', $end));
-        $temp = $this->dw2HourMetric($pair, 'temp', 'avg');
-        $rain = $this->dw2HourMetric($pair, 'rain', 'sum');
-        $prob = $this->dw2HourMetric($pair, 'prob', 'max');
-        $sun = $this->dw2HourMetric($pair, 'sun', 'sum'); // MOSMIX SunD1: Sekunden
-        $wind = $this->dw2HourMetric($pair, 'wind', 'max');
-        $ghi = $this->dw2HourMetric($pair, 'ghi', 'avg'); // Stundenmittel in W/m2
-        $last = $pair[1]['mos'] ?? null;
-        $icon = '–'; $caption = 'Keine Daten';
-        if ($last !== null && (($last['ww'] ?? null) !== null || ($last['cloud'] ?? null) !== null)) {
-            [$icon, $caption] = $this->dwWeather($last['ww'] ?? null, $last['cloud'] ?? null);
-        }
+        $temp = $block['temp'];
+        $rain = $block['rain'];
+        $prob = $block['prob'];
+        $sun = $block['sun'];
+        $wind = $block['wind'];
+        $ghi = $block['ghi'];
+        $caption = $block['description'] ?? 'Keine Daten';
+        $icon = $caption === 'Keine Daten' ? '–' : $this->dwWeekIcon($caption);
         if ($temp !== null) $hasData = true;
         $html .= '<tr><td>'.$this->dwEsc($range).'</td><td title="'.$this->dwEsc($caption).'">'.$icon.' '.$this->dwEsc($caption).'</td>' .
-            '<td>'.$this->dwFmt($temp, 1).' &deg;C</td>' .
-            '<td>'.$this->dwFmt($rain, 1).' mm</td>' .
-            '<td>'.$this->dwFmt($prob, 0).' %</td>' .
-            '<td>'.$this->dwFmt($sun === null ? null : $sun/3600, 1).' h</td>' .
-            '<td>'.$this->dwFmt($wind, 0).' km/h</td>' .
-            '<td>'.$this->dwFmt($ghi, 0).' W/m&sup2;</td></tr>';
+            '<td>'.$this->dwFmt($temp,1).' &deg;C</td>' .
+            '<td>'.$this->dwFmt($rain,1).' mm</td>' .
+            '<td>'.$this->dwFmt($prob,0).' %</td>' .
+            '<td>'.$this->dwFmt($sun===null ? null : $sun/3600,1).' h</td>' .
+            '<td>'.$this->dwFmt($wind,0).' km/h</td>' .
+            '<td>'.$this->dwFmt($ghi,0).' W/m&sup2;</td></tr>';
     }
     $html .= '</tbody></table></div>' .
-        '<div class="dwx-tiny">Temperatur und Strahlung: 2-h-Mittel. Regen und Sonnenschein: 2-h-Summe. ' .
-        '* Regenrisiko: höchste Stundenwahrscheinlichkeit im jeweiligen Zeitfenster, keine 2-h-Eintrittswahrscheinlichkeit. ' .
-        'Die Werte gelten für den jeweiligen Zweistundenzeitraum und sind Vorhersagen, keine Messwerte.</div>';
-    if (!$hasData) {
-        $html .= '<div class="dwx-notice">Derzeit keine ausreichend vollständigen MOSMIX-Stundendaten für die Zweistundenansicht.</div>';
-    }
+        '<div class="dwx-tiny">Temperatur und Strahlung: zeitgewichtetes Mittel. Regen und Sonne: Summe der jeweiligen Zeitfenster. ' .
+        'Die noch laufende erste Stunde wird anteilig ab dem aktuellen Zeitpunkt berechnet. ' .
+        '* Regenrisiko: höchste Stundenwahrscheinlichkeit je Zeitfenster, keine Zeitfenster-Eintrittswahrscheinlichkeit. ' .
+        'Alle Werte sind Vorhersagen, keine Messwerte.</div>';
+    if (!$hasData) $html .= '<div class="dwx-notice">Derzeit keine ausreichend vollständigen MOSMIX-Stundendaten für die Zeitfensteransicht.</div>';
     return $html . '</section>';
 }
 
+/**
+ * Heute ab jetzt plus der komplette morgige Kalendertag, lokal bis 00:00 Uhr.
+ * MOSMIX-Stunden sind Intervalle [ts-3600, ts]. Nach lokaler 2h-Uhrzeit
+ * gruppieren, damit der Wechsel um Mitternacht und Sommerzeit korrekt bleibt.
+ * Die angebrochene erste Stunde wird fuer Mengen anteilig beruecksichtigt.
+ * Ein fehlender Eingabewert bleibt unbekannt und wird niemals zu 0.
+ * $now ist nur fuer deterministische Tests optional.
+ */
+private function dwHourlyCompactBlocks(array $joined, ?int $now = null): array
+{
+    $now ??= time();
+    $tz = new \DateTimeZone('Europe/Berlin');
+    $today = (new \DateTimeImmutable('@' . $now))->setTimezone($tz)->setTime(0, 0);
+    $end = $today->modify('+2 days')->getTimestamp(); // 00:00 nach morgen
+    $groups = [];
+    foreach ($joined as $point) {
+        $ts = (int)($point['ts'] ?? 0);
+        $hourStart = $ts - 3600;
+        $from = max($now, $hourStart);
+        $to = min($end, $ts);
+        if ($from >= $to) continue;
+        $clock = (new \DateTimeImmutable('@' . $hourStart))->setTimezone($tz);
+        $key = $clock->format('Y-m-d') . ':' . intdiv((int)$clock->format('G'), 2);
+        if (!isset($groups[$key])) {
+            $groups[$key] = [
+                'start'=>$hourStart, 'active_from'=>$from, 'end'=>$to,
+                'temp'=>null, 'rain'=>null, 'prob'=>null, 'sun'=>null,
+                'ghi'=>null, 'wind'=>null, 'wind_dir'=>null,
+                'description'=>null,
+                '_sum'=>['temp'=>0.0,'rain'=>0.0,'sun'=>0.0,'ghi'=>0.0],
+                '_weight'=>0.0,
+                '_missing'=>['temp'=>false,'rain'=>false,'sun'=>false,'ghi'=>false],
+                '_seen'=>['temp'=>false,'rain'=>false,'sun'=>false,'ghi'=>false]
+            ];
+        }
+        $b = &$groups[$key];
+        $b['end'] = max($b['end'], $to);
+        $weight = ($to - $from) / 3600.0;
+        $b['_weight'] += $weight;
+        foreach (['temp','rain','sun','ghi'] as $metric) {
+            $value = $this->dwIndexValue($point['mos'] ?? null, $metric);
+            if ($value === null) {
+                $b['_missing'][$metric] = true;
+            } else {
+                $b['_seen'][$metric] = true;
+                $b['_sum'][$metric] += $value * $weight;
+            }
+        }
+        $prob = $this->dwIndexValue($point['mos'] ?? null, 'prob');
+        if ($prob !== null) $b['prob'] = $b['prob'] === null ? $prob : max($b['prob'], $prob);
+        $wind = $this->dwIndexValue($point['mos'] ?? null, 'wind');
+        if ($wind !== null && ($b['wind'] === null || $wind > $b['wind'])) {
+            $b['wind'] = $wind;
+            $b['wind_dir'] = $this->dwIndexValue($point['mos'] ?? null, 'wind_dir');
+        }
+        $state = $point['mos'] ?? null;
+        if ($state !== null && (is_numeric($state['ww'] ?? null) || is_numeric($state['cloud'] ?? null))) {
+            [, $b['description']] = $this->dwWeather(
+                $this->dwIndexValue($state, 'ww'), $this->dwIndexValue($state, 'cloud')
+            );
+        }
+        unset($b);
+    }
+    $out = [];
+    foreach ($groups as $b) {
+        foreach (['temp','rain','sun','ghi'] as $metric) {
+            if (!$b['_missing'][$metric] && $b['_seen'][$metric] && $b['_weight'] > 0) {
+                $sum = $b['_sum'][$metric];
+                $b[$metric] = in_array($metric,['temp','ghi'],true)
+                    ? $sum / $b['_weight'] : $sum;
+            }
+        }
+        unset($b['_sum'],$b['_weight'],$b['_missing'],$b['_seen']);
+        $out[] = $b;
+    }
+    return $out;
+}
 
+/**
+ * Predicted MOSMIX temperature extremes for the rest of today and tomorrow.
+ * A MOSMIX temperature value belongs to its forecast timestamp (not to the
+ * hourly precipitation interval), so 00:00 is attributed to the NEW day.
+ * This does not claim to know temperatures observed earlier today.
+ */
+private function dwHourlyDailyExtrema(array $joined, ?int $now = null): array
+{
+    $now ??= time();
+    $tz = new \DateTimeZone('Europe/Berlin');
+    $day = (new \DateTimeImmutable('@'.$now))->setTimezone($tz)->setTime(0, 0);
+    $tomorrow = $day->modify('+1 day')->getTimestamp();
+    $afterTomorrow = $day->modify('+2 days')->getTimestamp();
+    $empty = ['max'=>null,'max_ts'=>null,'min'=>null,'min_ts'=>null];
+    $result = ['today'=>$empty,'tomorrow'=>$empty];
+    foreach ($joined as $point) {
+        $ts = (int)($point['ts'] ?? 0);
+        if ($ts < $now || $ts >= $afterTomorrow) continue;
+        $temp = $this->dwIndexValue($point['mos'] ?? null, 'temp');
+        if ($temp === null || !is_finite($temp)) continue;
+        $which = $ts < $tomorrow ? 'today' : 'tomorrow';
+        if ($result[$which]['max'] === null || $temp > $result[$which]['max']) {
+            $result[$which]['max'] = $temp;
+            $result[$which]['max_ts'] = $ts;
+        }
+        if ($result[$which]['min'] === null || $temp < $result[$which]['min']) {
+            $result[$which]['min'] = $temp;
+            $result[$which]['min_ts'] = $ts;
+        }
+    }
+    return $result;
+}
+
+/** HTML for one extreme in the forecast overview (local time). */
+private function dwHourlyExtremeCard(string $day, string $kind, ?float $temp, ?int $stamp, bool $isMin = false): string
+{
+    $time = $stamp === null ? null : (new \DateTimeImmutable('@'.$stamp))
+        ->setTimezone(new \DateTimeZone('Europe/Berlin'))->format('H:i');
+    return '<div class="dwx-hour-extreme'.($isMin?' is-min':'').'" title="'.$this->dwEsc($day.' · '.$kind).'">' .
+        '<span class="day">'.$this->dwEsc($day).'</span>' .
+        '<span class="kind">'.($isMin ? 'Min' : 'Max').'</span>' .
+        '<span class="reading"><strong class="value">'.$this->dwFmt($temp,1).'<small> &deg;C</small></strong>' .
+        '<span class="clock">'.($time === null ? 'Keine Prognose' :
+            '<time datetime="'.$this->dwEsc((new \DateTimeImmutable('@'.$stamp))->setTimezone(new \DateTimeZone('Europe/Berlin'))->format('c')).'" title="'.$this->dwEsc($time).' Uhr">'.$this->dwEsc($time).'</time>').'</span></span>' .
+        '</div>';
+}
+
+/** SVG: Temperatur oben; Regenbalken auf eigener gemeinsamer Linie und mm-Wert darunter. */
+private function dwHourlyCompactSvg(array $blocks): string
+{
+    $n = count($blocks);
+    if ($n === 0) return '<div class="dwx-muted">Noch keine Daten fuer das Stundenprofil vorhanden.</div>';
+    $col=92; $w=$n*$col; $h=166;
+    $chartTop=23.0; $chartBottom=86.0; $rainBaseline=121.0;
+    $temperatures=array_values(array_filter(array_column($blocks,'temp'),'is_numeric'));
+    $rainfall=array_values(array_filter(array_column($blocks,'rain'),'is_numeric'));
+    $lo=$temperatures ? (float)floor(min($temperatures)-2) : -3.0;
+    $hi=$temperatures ? (float)ceil(max($temperatures)+2) : 8.0;
+    if ($hi-$lo<4.0) {$mid=($hi+$lo)/2;$lo=$mid-2;$hi=$mid+2;}
+    $y=static fn(float $value):float=>$chartBottom-($value-$lo)/($hi-$lo)*($chartBottom-$chartTop);
+    $rainMax=max(.5,$rainfall ? (float)max($rainfall) : 0.0);
+    $svg='<svg class="dwx-hours-chart" style="width:'.$w.'px" viewBox="0 0 '.$w.' '.$h.'" xmlns="http://www.w3.org/2000/svg" role="img" ' .
+        'aria-label="Temperaturkurve und Niederschlag je Zeitfenster; blaue Balken ab einer gemeinsamen Linie mit Zahlenwert in Millimetern darunter">' .
+        '<defs><linearGradient id="dwx-hour-rain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#91c4ee"/>' .
+        '<stop offset="1" stop-color="#4d7b9e"/></linearGradient></defs>';
+    foreach ($blocks as $i=>$b) {
+        $x=$i*$col+$col/2;
+        if ($i>0 && date('Y-m-d',$b['start'])!==date('Y-m-d',$blocks[$i-1]['start'])) {
+            $svg.='<line x1="'.($i*$col).'" y1="8" x2="'.($i*$col).'" y2="158" stroke="#9e8551" opacity=".65" stroke-dasharray="3 5"/>';
+        } else {
+            $svg.='<line x1="'.$x.'" y1="17" x2="'.$x.'" y2="157" stroke="#30353a" stroke-width=".75" opacity=".35"/>';
+        }
+    }
+    foreach ([0,1,2] as $level) {
+        $value=$lo+($hi-$lo)*$level/2;
+        $yy=round($y($value),1);
+        $svg.='<line x1="0" y1="'.$yy.'" x2="'.$w.'" y2="'.$yy.'" stroke="#343942" opacity=".45" stroke-dasharray="2 6"/>';
+    }
+    $svg.='<text x="9" y="13" fill="#a5afb9" font-size="10">°C</text>' .
+        '<line class="dwx-rain-baseline" x1="0" y1="'.$rainBaseline.'" x2="'.$w.'" y2="'.$rainBaseline.'" stroke="#6088a9" stroke-width="1.4" opacity=".8"/>';
+    $path='';
+    foreach ($blocks as $i=>$b) {
+        $v=$b['temp'];
+        if (!is_numeric($v)) {$path='';continue;}
+        $x=$i*$col+$col/2; $yy=round($y((float)$v),1);
+        $path=$path==='' ? 'M '.$x.' '.$yy : $path.' L '.$x.' '.$yy;
+        $next=$blocks[$i+1]['temp']??null;
+        if (!is_numeric($next) || $i===$n-1) {
+            $svg.='<path d="'.$path.'" stroke="#f0c67a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>';
+            $path='';
+        }
+    }
+    foreach ($blocks as $i=>$b) {
+        $x=$i*$col+$col/2;
+        if (is_numeric($b['temp'])) {
+            $yy=round($y((float)$b['temp']),1);
+            $svg.='<circle cx="'.$x.'" cy="'.$yy.'" r="3.4" fill="#f5cb7f" stroke="#202329" stroke-width="1.5">' .
+                '<title>'.$this->dwEsc(date('H:i',$b['start']).'–'.date('H:i',$b['end']).' · '. $this->dwFmt($b['temp'],1).' °C').'</title></circle>' .
+                '<text x="'.$x.'" y="'.($yy-10).'" fill="#eff0f1" text-anchor="middle" font-size="13" font-weight="750">'.
+                $this->dwEsc($this->dwFmt($b['temp'],0)).'<tspan font-size="9" fill="#aeb5be">°</tspan></text>';
+        }
+        $rain=$b['rain'];
+        if (is_numeric($rain) && $rain>0.0) {
+            $barHeight=max(2,round((float)$rain/$rainMax*23,1));
+            $svg.='<rect class="dwx-rain-bar" x="'.($x-10).'" y="'.($rainBaseline-$barHeight).'" width="20" height="'.$barHeight.'" rx="2" fill="url(#dwx-hour-rain)">' .
+                '<title>'.$this->dwEsc('Regen '.date('H:i',$b['start']).'–'.date('H:i',$b['end']).': '.$this->dwFmt($rain,1).' mm').'</title></rect>';
+        }
+        $rainText=$rain===null ? '–' : $this->dwFmt($rain,1);
+        $svg.='<text class="dwx-rain-value" x="'.$x.'" y="145" text-anchor="middle" fill="'.($rain!==null && $rain>0?'#9dcbed':'#7d91a3').'" font-size="13" font-weight="700">' .
+            $this->dwEsc($rainText).($rain===null?'':'<tspan fill="#8596a6" font-size="9" font-weight="400"> mm</tspan>').'</text>';
+    }
+    return $svg.'</svg>';
+}
+
+/** Nachtvarianten nur fuer die 24h-Kachel; Tages-Icons bleiben identisch. */
+private function dwHourlyWeatherIcon(?string $description, int $midpoint): string
+{
+    if ($description === null) return '<span class="dwx-week-missing" title="Wetterstatus nicht verfügbar">–</span>';
+    $nightStates=['Heiter','Leicht bewölkt','Bewölkt','Wechselhaft'];
+    if (!in_array($description,$nightStates,true)) return $this->dwWeekIcon($description);
+    $latitude=(float)$this->setting('DW_LAT');
+    $longitude=(float)$this->setting('DW_LON');
+    // DWD-Standortkoordinaten, kein angenommener Sommer-/Winter-Uhrzeitbereich.
+    if ($latitude===0.0 && $longitude===0.0) return $this->dwWeekIcon($description);
+    $sunInfo=date_sun_info($midpoint,$latitude,$longitude);
+    $rise=$sunInfo['sunrise'] ?? false;
+    $set=$sunInfo['sunset'] ?? false;
+    if (!is_int($rise) || !is_int($set) || ($midpoint >= $rise && $midpoint < $set)) {
+        return $this->dwWeekIcon($description);
+    }
+    $moon='<path d="M17.8 2.8A8 8 0 1 0 22 17.7a7.7 7.7 0 0 1-4.2-14.9Z" ' .
+        'fill="#e8c47b" stroke="none"/>' .
+        '<path d="M3.5 3.8v2.7M2.1 5.15h2.8" stroke="#e8c47b" stroke-width="1.1"/>';
+    if ($description==='Heiter') {
+        $shape=$moon;
+    } else {
+        $cloud='<path d="M6 19h12a4 4 0 0 0 0-8 6 6 0 0 0-11.6 1.3A3.5 3.5 0 0 0 6 19Z"/>';
+        $front=$description==='Bewölkt'
+            ? '<g transform="translate(-1 0) scale(1.02)">'.$cloud.'</g>'
+            : '<g transform="translate(3.5 2) scale(.82)">'.$cloud.'</g>';
+        static $maskID=0;$maskID++;
+        $id='dwx-night-mask-'.$this->InstanceID.'-'.$maskID;
+        $shape='<defs><mask id="'.$id.'" maskUnits="userSpaceOnUse"><rect width="26" height="28" fill="#fff"/>' .
+            '<g fill="#000" stroke="#000" stroke-width="2">'.$front.'</g></mask></defs>' .
+            '<g mask="url(#'.$id.')">'.$moon.'</g><g fill="none" stroke="#b8c6d1" stroke-width="1.6">'.$front.'</g>';
+    }
+    $label=($description==='Heiter'?'Klare Nacht':'Nachts: '.$description);
+    return '<span class="dwx-week-icon is-night" role="img" aria-label="'.$this->dwEsc($label).'" ' .
+        'title="'.$this->dwEsc($label).'">' .
+        '<svg viewBox="0 0 26 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" ' .
+        'focusable="false">'.$shape.'</svg></span>';
+}
+
+private function dwHourlyCompactView(array $blocks): string
+{
+    if (!$blocks) return '<div class="dwx-errorbox">Keine Wetter-Zeitfenster vorhanden.</div>';
+    $html='<div class="dwx-hours-section"><div class="dwx-hours-sectionhead"><h3>Temperatur &amp; Niederschlag</h3>' .
+        '<span>'.count($blocks).' Zeitfenster · Rest heute + morgen bis 00:00 Uhr</span></div>' .
+        '<div class="dwx-hours-scroll" role="region" tabindex="0" aria-label="Rest heute und morgen, zeitlich scrollbar">' .
+        '<div class="dwx-hours-canvas">'.$this->dwHourlyCompactSvg($blocks).'<div class="dwx-hours-grid" style="grid-template-columns:repeat('.count($blocks).',92px)">';
+    $days=['So','Mo','Di','Mi','Do','Fr','Sa'];
+    foreach($blocks as $i=>$b) {
+        $dayLabel=$days[(int)date('w',$b['start'])].' '.date('d.m.',$b['start']);
+        $time=date('H:i',$b['start']); // Ausschliesslich Beginn des Zeitfensters
+        $icon=$this->dwHourlyWeatherIcon($b['description'], (int)(($b['start']+$b['end'])/2));
+        $dir=$this->dwWeekWindDirection(is_numeric($b['wind_dir'])?(float)$b['wind_dir']:null);
+        $dayChange=$i>0 && date('Y-m-d',$b['start'])!==date('Y-m-d',$blocks[$i-1]['start']);
+        $html.='<div class="dwx-hours-slot'.($dayChange?' day-change':'').'">' .
+            '<div class="dwx-hours-time" title="'.$this->dwEsc(date('H:i',$b['active_from']).'–'.date('H:i',$b['end'])).'">'.$this->dwEsc($time).'<small>'.$this->dwEsc($dayLabel).'</small></div>' .
+            '<div class="dwx-hours-icon">'.$icon.'</div>' .
+            '<div class="dwx-hours-metric blue" title="Hoechste stündliche Regenwahrscheinlichkeit im 2-h-Fenster">' .
+                '<strong>'.$this->dwFmt($b['prob'],0).'</strong><small>%</small></div>' .
+            '<div class="dwx-hours-metric gold" title="Sonnenscheindauer im 2-h-Fenster">' .
+                '<span class="hint">☀</span><strong>'.$this->dwFmt($b['sun']===null?null:$b['sun']/3600,1).'</strong><small>h</small></div>' .
+            '<div class="dwx-hours-metric" title="Hoechste Windgeschwindigkeit im 2-h-Fenster">' .
+                '<strong>'.$this->dwFmt($b['wind'],0).'</strong><small>km/h</small>' .
+                ($dir!==''?'<span class="dwx-hours-dir">'.$this->dwEsc($dir).'</span>':'').'</div>' .
+            '<div class="dwx-hours-metric dwx-hours-solar" title="Mittlere horizontale Globalstrahlung im 2-h-Fenster">' .
+                '<span class="hint">GHI</span><strong>'.$this->dwFmt($b['ghi'],0).'</strong><small>W/m²</small></div>' .
+            '</div>';
+    }
+    return $html.'</div></div></div>' .
+        '<div class="dwx-hours-legend">' .
+        '<span><i class="dwx-hours-swatch temp"></i><b>Gold</b> = Temperatur °C</span>' .
+        '<span><i class="dwx-hours-swatch"></i><b>Blau</b> = Regen / Regenrisiko</span>' .
+        '<span><i class="dwx-hours-swatch sun"></i>Sonne (h)</span>' .
+        '<span>Wind (km/h + Richtung)</span><span>GHI (W/m²)</span></div>' .
+        '<div class="dwx-hours-mobilecue">← Für weitere Stunden seitlich wischen →</div></div>';
+}
 
 private function dwHourlyHtml(array $joined, array $warnings, bool $warnOK, int $warnStamp,
     string $stationName, string $stationId, int $forecastStamp, string $forecastError,
     array $sourceInfo, string $warnHook = '', string $warnToken = '', bool $hookReady = false, int $widgetId = 0): string
 {
-    $mos=$this->dwMiniSummary($joined,'mos'); $icon=$this->dwMiniSummary($joined,'icon');
-    $html=$this->dwCSS().'<div class="dwx"><div class="dwx-head"><div><h2>📈 Wetter · 24 Stunden</h2>' .
-        '<div class="dwx-sub">Temperatur, Niederschlag, Sonnenschein und Solarstrahlung · '.$this->dwEsc($this->setting('DW_ORT')).'</div></div>'.
-        $this->dwForecastWarningButton($warnings,$warnOK,$warnStamp,$warnHook,$warnToken,'dwx_warn24_' . $widgetId, $hookReady).'</div>'.$this->dwDatedNotice($forecastError,$forecastStamp,'MOSMIX');
-    $html.='<div class="dwx-stats">' .
-        '<div class="dwx-stat"><label>🌧️ Niederschlag (MOSMIX)</label><strong>'.$this->dwFmt($mos['rain'],1).' <small>mm/24 h</small></strong></div>' .
-        '<div class="dwx-stat"><label>☀️ Sonnenstunden (MOSMIX)</label><strong>'.$this->dwFmt($mos['sun'],1).' <small>h/24 h</small></strong></div>' .
-        '<div class="dwx-stat"><label>⚡ Horizontalstrahlung (MOSMIX)</label><strong>'.$this->dwFmt($mos['ghi_kwhm2'],2).' <small>kWh/m²</small></strong></div>' .
-        '<div class="dwx-stat"><label>🌧️ Niederschlag (ICON-D2)</label><strong>'.$this->dwFmt($icon['rain'],1).' <small>mm/24 h</small></strong></div>' .
+    // Die kompakte Wetterleiste und die vollstaendige 2h-Tabelle nutzen dieselben
+    // MOSMIX-Zeitfenster; das letzte Modell-Detail bleibt unveraendert nutzbar.
+    $mos=$this->dwMiniSummary(array_slice($joined,1,24),'mos');
+    $icon=$this->dwMiniSummary(array_slice($joined,1,24),'icon');
+    $blocks=$this->dwHourlyCompactBlocks($joined);
+    $nextTemp=$this->dwIndexValue($joined[1]['mos'] ?? null,'temp');
+    $headerIcon=$this->dwWeatherSvg('Leicht bewölkt')['svg'];
+    $html=$this->dwCSS().'<section class="dwx dwx-hourly" aria-label="24-Stunden-Wettervorhersage '.$this->dwEsc($this->setting('DW_ORT')).'">' .
+        '<header class="dwx-hours-header"><div class="dwx-hours-titlebox">' .
+        '<span class="dwx-hours-emblem">'.$headerIcon.'</span><div><h2>24-Stunden-Vorhersage</h2>' .
+        '<div class="dwx-hours-sub">'.$this->dwEsc($this->setting('DW_ORT')).' · DWD MOSMIX_L · Stundenübersicht</div>' .
+        '</div></div><div class="dwx-hours-headright"><div class="dwx-hours-range">Rest heute + morgen bis 00:00 Uhr</div>' .
+        self::OUTDOOR_BEGIN . $this->dwOutdoorTemperatureHtml() . self::OUTDOOR_END . '</div></header>' .
+        $this->dwDatedNotice($forecastError,$forecastStamp,'MOSMIX');
+    $extrema = $this->dwHourlyDailyExtrema($joined);
+    $html .= '<div class="dwx-hours-extremes" aria-label="Temperatur-Maxima und -Minima mit Uhrzeit heute und morgen">' .
+        '<div class="dwx-hours-daygroup"><div class="dwx-hours-dayhead"><strong>Heute</strong><small>Rest des Tages</small></div><div class="dwx-hours-dayvalues">' .
+        $this->dwHourlyExtremeCard('Heute · Rest', 'Höchsttemperatur', $extrema['today']['max'], $extrema['today']['max_ts']) .
+        $this->dwHourlyExtremeCard('Heute · Rest', 'Tiefsttemperatur', $extrema['today']['min'], $extrema['today']['min_ts'], true) .
+        '</div></div><div class="dwx-hours-daygroup"><div class="dwx-hours-dayhead"><strong>Morgen</strong><small>Ganzer Tag</small></div><div class="dwx-hours-dayvalues">' .
+        $this->dwHourlyExtremeCard('Morgen', 'Höchsttemperatur', $extrema['tomorrow']['max'], $extrema['tomorrow']['max_ts']) .
+        $this->dwHourlyExtremeCard('Morgen', 'Tiefsttemperatur', $extrema['tomorrow']['min'], $extrema['tomorrow']['min_ts'], true) .
+        '</div></div></div>';
+    // Die vier 24h-Kennzahlen aus V1.1.8 bleiben in der Hauptansicht sichtbar,
+    // zusätzlich zu den Max-/Min-Werten aus V1.1.9. Details sind kein Ersatz.
+    $html.='<div class="dwx-hours-summarylabel">Weitere Wetterwerte · nächste 24 Stunden</div>' .
+        '<div class="dwx-hours-kpis" aria-label="Wetterkennzahlen der nächsten 24 Stunden">' .
+        '<div class="dwx-hour-kpi"><label>🌡️ Nächste volle Stunde</label><strong>'.$this->dwFmt($nextTemp,1).' <small>°C</small></strong></div>' .
+        '<div class="dwx-hour-kpi"><label>🌧️ Regen nächste 24 h</label><strong class="dwx-hour-accent-blue">'.$this->dwFmt($mos['rain'],1).' <small>mm</small></strong></div>' .
+        '<div class="dwx-hour-kpi"><label>☀️ Sonne nächste 24 h</label><strong class="dwx-hour-accent-gold">'.$this->dwFmt($mos['sun'],1).' <small>h</small></strong></div>' .
+        '<div class="dwx-hour-kpi"><label>⚡ Globalstrahlung nächste 24 h</label><strong>'.$this->dwFmt($mos['ghi_kwhm2'],2).' <small>kWh/m²</small></strong></div>' .
+        '</div>';
+    $html.=$this->dwHourlyCompactView($blocks);
+    $html.='<div class="dwx-hours-footer">' .
+        $this->dwForecastWarningButton($warnings,$warnOK,$warnStamp,$warnHook,$warnToken,'dwx_warn24_'.$widgetId,$hookReady) .
+        '<span class="dwx-hours-source">DWD · Punkt '.$this->dwEsc($stationId).' · '.($forecastStamp?date('H:i',$forecastStamp):'–').' Uhr</span></div>';
+    // Die bisherigen Diagramme, Modellvergleiche und die komplette 2h-Tabelle
+    // bleiben erhalten, nur optisch in einen aufklappbaren Bereich verschoben.
+    $html.='<details class="dwx-hours-more"><summary>Modelle, Diagramme &amp; vollständige 2-h-Tabelle</summary>' .
+        '<div class="dwx-hours-morebody"><div class="dwx-stats">' .
+        '<div class="dwx-stat"><label>🌧️ Niederschlag (DWD MOSMIX)</label><strong>'.$this->dwFmt($mos['rain'],1).' <small>mm / 24 h</small></strong></div>' .
+        '<div class="dwx-stat"><label>☀️ Sonnenscheindauer (DWD MOSMIX)</label><strong>'.$this->dwFmt($mos['sun'],1).' <small>h / 24 h</small></strong></div>' .
+        '<div class="dwx-stat"><label>⚡ Horizontalstrahlung (DWD MOSMIX)</label><strong>'.$this->dwFmt($mos['ghi_kwhm2'],2).' <small>kWh/m²</small></strong></div>' .
+        '<div class="dwx-stat"><label>🌧️ Niederschlag (ICON-D2)</label><strong>'.$this->dwFmt($icon['rain'],1).' <small>mm / 24 h</small></strong></div>' .
         '</div>'.$this->dwLegend();
     $html.=$this->dwTwoHourlyPreview($joined);
     $html.=$this->dwChartBlock($joined,'temp','🌡️ Temperaturvergleich','2-m-Temperatur in °C');
     $html.=$this->dwChartBlock($joined,'rain','🌧️ Niederschlagsvergleich','stündlicher Niederschlag in mm');
     $html.=$this->dwChartBlock($joined,'sun','☀️ Sonnenscheindauer','DWD MOSMIX: Minuten je Stunde');
     $html.=$this->dwChartBlock($joined,'ghi','⚡ Globalstrahlung','horizontale Solarstrahlung in W/m²');
-    $html.='<div class="dwx-tiny">Balkenwerte und Strahlung gehören jeweils zur vorhergehenden Stunde. ICON-D2 liefert höchstens rund 48 Stunden; ECMWF ergänzt den längeren Zeitraum. Unterschiede sind Modellstreuung, keine Fehlerquote.</div>';
+    $html.='<div class="dwx-hours-morebody dwx-model-note">Balkenwerte und Strahlung gehören jeweils zur vorhergehenden Stunde. ' .
+        'ICON-D2 liefert höchstens rund 48 Stunden; ECMWF ergänzt den längeren Zeitraum. ' .
+        'Unterschiede sind Modellstreuung, keine Fehlerquote. ' .
+        'Die Zeitfensteransicht zeigt Mittelwerte (Temperatur, GHI), Summen (Regen, Sonne), ' .
+        'das maximale stündliche Regenrisiko sowie die maximale Windgeschwindigkeit je Zeitraum. ' .
+        'Der erste angebrochene Stundenabschnitt wird für Regen und Sonne anteilig verwendet; die Stundenübersicht endet nach morgen um 00:00 Uhr. ' .
+        'Die Temperatur-Extremwerte oben beziehen sich bei Heute nur auf die Reststunden und bei Morgen auf den ganzen Folgetag. ' .
+        'Die vier 24h-Kennzahlen stehen weiterhin direkt oben unter den Temperatur-Extrema. Niederschlagsmengen stehen direkt im Diagramm und in der vollständigen Tabelle.</div>';
     foreach ($sourceInfo as $name=>$s) {
-        if (!$s['fresh']) $html.='<div class="dwx-notice">'.$name.' derzeit nicht aktuell: '.$this->dwEsc($s['error'] ?: 'letzte Daten zu alt oder noch nicht vorhanden').'.</div>';
-elseif (!empty($s['cached_after_error'])) $html.='<div class="dwx-notice">'.$name.': Der letzte Abruf ist fehlgeschlagen. Es werden gueltige gespeicherte Prognosewerte verwendet.</div>';
+        if (empty($s['fresh'])) {
+            $html.='<div class="dwx-notice">'.$this->dwEsc($name).' derzeit nicht aktuell: ' .
+                $this->dwEsc($s['error'] ?: 'letzte Daten zu alt oder noch nicht vorhanden').'.</div>';
+        } elseif (!empty($s['cached_after_error'])) {
+            $html.='<div class="dwx-notice">'.$this->dwEsc($name).': Letzter Abruf fehlgeschlagen; gültiger Cache wird verwendet.</div>';
+        }
     }
-    return $html.$this->dwFooter($stationName,$stationId,$forecastStamp,$warnStamp,$warnOK,true).'</div>';
+    return $html.$this->dwFooter($stationName,$stationId,$forecastStamp,$warnStamp,$warnOK,true).'</div></details></section>';
 }
-
 
 private function dwPvToday(int $time, int $offset=0): int
 {

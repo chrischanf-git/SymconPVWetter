@@ -1,5 +1,64 @@
 # Änderungen
 
+## 1.1.13 – Aktuelle Außentemperatur, mehrere Symcon-Sensoren
+
+- Instanzkonfiguration: optionale Listeneingabe `DW_AUSSENTEMP_SENSOREN` mit `SelectVariable` und ohne Vorbelegung.
+- Mittelwert nur aus numerischen Temperaturwerten (°C), deren `VariableUpdated` höchstens eine Stunde zurückliegt; doppelte IDs ignoriert.
+- In der 24-Stunden-Kachel oben neue anklickbare Ist-Außentemperatur, Details pro Sensor mit Zeitstempel und Ausschlussgründen.
+- 60-Sekunden-Sensortimer ohne Wetter-HTTP-Abruf und gezieltes HTML-SDK-Update für die Hauptkachel.
+- Drei Statusvariablen für Automationen, insbesondere `DWD_AUSSENTEMP_IST_VALID` zur Freigabe.
+- Bestehende Wettermodelle, 7 Kacheln, PV-Daten und Lernhistorie bleiben erhalten.
+
+
+## 1.1.12 – Uhrzeiten direkt hinter Temperaturwerten
+
+- Im oberen Bereich der 24-Stunden-Kachel wird die Uhrzeit jeweils rechts neben der Maximal-/Minimaltemperatur angezeigt, nicht mehr in einer separaten Zeile.
+- Die Tagesgruppen benötigen dadurch weniger Höhe. Desktop- und Mobilabstände angepasst.
+- Die acht Wetterkennzahlen, alle Stundenwerte, Warnungen, PV-Berechnungen und die Hauptkachel-Navigation bleiben erhalten.
+
+## 1.1.11 – Verdichtete obere 24h-Wetterübersicht
+
+- Max/Min heute (Rest) und morgen mit Uhrzeit jeweils als eine kompakte Tagesgruppe dargestellt.
+- Vier zusätzliche 24h-Wetterkennzahlen in einer einzigen flachen Zeile zusammengefasst, mobil in zwei Spalten.
+- Alle acht Werte bleiben sofort sichtbar; untere Prognose, Details, Warnungen und die anderen sechs Kacheln bleiben unverändert.
+
+## 1.1.10 – 24h-Kennzahlen zusammen mit Temperatur-Extrema anzeigen
+
+- Wiederhergestellt: Alle vier Kennzahlen der früheren oberen Übersicht (nächste volle Stunde, Regen/24 h, Sonne/24 h und Globalstrahlung/24 h) werden direkt angezeigt.
+- Die vier Höchst-/Tiefsttemperatur-Felder mit Uhrzeiten bleiben erhalten; die Kennzahlen bilden eine separate zweite Reihe.
+- Doppelte Kennzahlen im Detailbereich entfernt, der vollständige Modell- und Tabellenbereich bleibt erhalten.
+- Wie gewünscht keine separate Regenmenge unter den Wettersymbolen in den 2-Stunden-Spalten.
+- Einheitlicher Renderer für Hauptkachel und einzelne 24-Stunden-Kachel; keine Änderungen an der Ertragsprognose.
+
+## 1.1.9 - Temperatur-Extremwerte heute/morgen und reduzierte Stundenzeile
+
+- Oberhalb der Temperaturkurve stehen nun vier Prognosewerte: Heute (verbleibender Tag) Max/Min, Morgen Max/Min, jeweils mit lokaler Uhrzeit Europe/Berlin.
+- Die Extrema werden aus MOSMIX-Stundenwerten berechnet, nicht aus 2-h-Mittelwerten; bereits vergangene Stunden des heutigen Tages werden nicht als Vorhersage ausgegeben.
+- In den unteren 2-h-Spalten entfaellt ausschliesslich die doppelte Regenmenge. Die blauen Regenbalken und mm-Beschriftungen im Diagramm und die vollstaendige 2-h-Detailtabelle bleiben erhalten.
+- Bisherige vier Kennzahlen fuer die naechsten 24 Stunden sind nun im aufklappbaren Detailbereich verfuegbar.
+- Kein Eingriff in Wetterabruf, PV-Prognose, Lernfunktion, Warnungen oder Einzelkachel-Navigation.
+
+## 1.1.8 – Stundenansicht: Rest heute + morgen bis Mitternacht
+
+- Spalten zeigen nur die **Startuhrzeit**, nicht mehr den Start-Ende-Bereich. Der vollständige Zeitraum bleibt als Tooltip und in der Detailtabelle erhalten.
+- Regenbalken sind im Diagramm nach oben auf eine gemeinsame blaue Referenzlinie verlegt; darunter steht pro Spalte der numerische Niederschlagswert mit kleiner Einheit mm (auch 0 mm und fehlende Werte werden gekennzeichnet).
+- Die Stundenleiste zeigt jetzt **die Reststunden von heute und den vollständigen morgigen Kalendertag bis 00:00 Uhr** statt immer genau zwölf 2h-Fenster. Das erste laufende Intervall wird ab jetzt anteilig berechnet. Alle Tage nutzen lokale Uhrzeit Europe/Berlin; Anzahl und Diagrammbreite werden automatisch angepasst.
+- Details zeigen dieselben Zeitfenster, die bisherigen 24-Stunden-Kennzahlen und alle Modellvergleichsdiagramme bleiben unverändert.
+- Die PV-Leistungsprognose und die 24-Stunden-Automationsvariablen bleiben weiterhin rollierende 24h-Prognosen.
+- Entwurfsvorschau mit simulierten Daten (kein Live-DWD-Abruf).
+
+
+## 1.1.7 – 24-Stunden-Kachel im Today-Weather-Stil
+
+- 24-Stunden-Vorhersage modernisiert, passend zur unveränderten 7-Tage-Kachel.
+- 12 vertikale Zweistundenfenster, Temperatur-SVG und separate Regenbalken.
+- Regenrisiko (stündliches Maximum), Regenmenge (2-h-Summe), Sonne (2-h-Summe),
+  Wind (2-h-Maximum), mittlere Globalstrahlung und differenzierte SVG-Wettericons.
+- Größere Zahlen und kleinere Einheiten, geringe Spaltenbreite mit Touch-Scroll.
+- Alle bisherigen Modelle, vier Diagramme, die vollständige 2-h-Tabelle und
+  die Datenquellen bleiben in aufklappbaren Details erhalten.
+- Keine Änderungen an Wetterabruf, Warnfarben, PV-Prognose und Lernfunktion.
+
 ## 1.1.6 – Heute öffnet die 24-Stunden-Ansicht
 
 - Die Spalte **Heute** in der 7-Tage-Vorhersage ist anklickbar und per Tastatur erreichbar; die anderen Tages-Spalten bleiben unverändert.

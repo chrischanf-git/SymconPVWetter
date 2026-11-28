@@ -26,6 +26,7 @@ $emptyFields = [
     'DW_PV_UNIT_GESAMTERTRAG'=>'', 'DW_PV_UNIT_LEISTUNG'=>'',
     'DW_OM_ENABLE'=>false, 'DW_OM_PRIVATE_USE_ONLY'=>false,
     'DW_HTTP_TIMEOUT_S'=>0, 'DW_PV_LERN_MIN_TAGE'=>0,
+    'DW_AUSSENTEMP_SENSOREN'=>'[]',
 ];
 foreach ($emptyFields as $key=>$default) {
     must((new ReflectionProperty(IPSModuleStrict::class, 'properties'))->getValue($mod)[$key] === $default, 'Neue Instanz ohne Vorgabe: '.$key);
@@ -61,7 +62,7 @@ must($setting->invoke($mod,'DW_TAGE')===7,'Ohne Technikvorgabe: Sieben Tage inte
 must($setting->invoke($mod,'DW_PV_MESSINTERVALL_MIN')===5,'Ohne Technikvorgabe: PV-Intervall intern');
 
 must(count($mod->hooks)===1,'Eindeutiger Hook');
-must(count($mod->timers)===5,'Fuenf Module-Timer');
+must(count($mod->timers)===6,'Sechs Module-Timer');
 must($mod->GetIDForIdent('DWD_KACHEL_7T')>0,'7-Tage-HTML-Variable erstellt');
 must($mod->GetIDForIdent('DWD_KACHEL_WARN')>0,'Warnungskachel erstellt');
 must($mod->GetIDForIdent('DWD_KACHEL_PV_LEISTUNG_24H')>0,'PV-Stundenkachel erstellt');

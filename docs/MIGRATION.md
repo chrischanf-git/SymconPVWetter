@@ -12,3 +12,9 @@
 - Das alte Skript und die Kategorie nicht löschen, bevor die Kacheln, Werte und PV-Historie geprüft wurden.
 
 Bei geänderten Standort-/PV-Parametern wird der Cache bzw. Lernspeicher zurückgesetzt. Deshalb **zuerst die Modulkonfiguration abschließend festlegen und dann importieren**.
+
+## Update von Modul V1.1.12 auf V1.1.13
+
+Bestehende Instanz beibehalten. Bei Bedarf im neuen Formularbereich „Außentemperatur“ ein oder mehrere Integer-/Float-Sensoren auswählen (alle in °C). Die Liste ist bei vorhandenen Instanzen zunächst leer. Kein PV-Lernspeicher-Reset und keine Änderung an der Standortwahl. Die neue Sensoranzeige erscheint nach der nächsten berechneten Wetterkachel; die neuen Statusvariablen werden sofort bei `ApplyChanges()` erstellt.
+
+Bei Automationen **beide** Variablen prüfen: `DWD_AUSSENTEMP_IST_VALID` muss `true` sein, bevor `DWD_AUSSENTEMP_IST_C` interpretiert wird. Beim Ausfall aller Sensoren bleibt die Freigabe `false`, und der Float wird als technischer Wert `0.0` ausgegeben.

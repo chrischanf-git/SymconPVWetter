@@ -105,6 +105,36 @@
     },
     {
       "type": "ExpansionPanel",
+      "caption": "Außentemperatur (Messwerte aus IP-Symcon)",
+      "items": [
+        {
+          "type": "Label",
+          "caption": "Mehrere Temperaturvariablen auswählen (Einheit °C). Das Modul zeigt den arithmetischen Mittelwert. Werte mit VariableUpdated älter als 60 Minuten werden nicht berücksichtigt. Der Wert erscheint oben in der 24-Stunden-Kachel; ein Klick zeigt Einzelwerte und Zeitstempel. Die Konfiguration ist optional."
+        },
+        {
+          "type": "List",
+          "name": "DW_AUSSENTEMP_SENSOREN",
+          "caption": "Temperatur-Variablen",
+          "rowCount": 4,
+          "add": true,
+          "delete": true,
+          "columns": [
+            {
+              "caption": "Symcon-Temperaturvariable",
+              "name": "VariableID",
+              "width": "auto",
+              "add": 0,
+              "edit": {
+                "type": "SelectVariable"
+              }
+            }
+          ],
+          "values": []
+        }
+      ]
+    },
+    {
+      "type": "ExpansionPanel",
       "caption": "PV-Anlage",
       "items": [
         {

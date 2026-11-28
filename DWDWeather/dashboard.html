@@ -176,7 +176,33 @@ function applyDashboardData(data){
  if(data.notice)showNotice(String(data.notice));
  renderOverview();if(selectedKey!==null)choose(selectedKey);
 }
-function handleMessage(message){applyDashboardData(message)}
+function updateOutdoorTemperature(message){
+ if(!message||typeof message.fragment!=='string')return;
+ const begin='<!-- DWDW_OUTDOOR_BEGIN -->',end='<!-- DWDW_OUTDOOR_END -->';
+ const start=message.fragment.indexOf(begin),finish=message.fragment.indexOf(end);
+ if(start<0||finish<start)return;
+ const item=dashboardState.items.find(i=>i.key==='hour');
+ if(!item||typeof item.html!=='string')return;
+ const from=item.html.indexOf(begin),to=item.html.indexOf(end);
+ if(from<0||to<from)return;
+ item.html=item.html.substring(0,from)+message.fragment+item.html.substring(to+end.length);
+ if(selectedKey==='hour'){
+   const old=$('dwm-content').querySelector('.dwx-outdoor-live');
+   if(!old)return;
+   const template=document.createElement('template');
+   template.innerHTML=message.fragment;
+   const next=template.content.querySelector('.dwx-outdoor-live');
+   if(!next)return;
+   next.open=old.open;
+   old.replaceWith(next);
+ }
+}
+function handleMessage(message){
+ if(message&&typeof message==='object'&&message.type==='outdoor_temperature'){
+   updateOutdoorTemperature(message);return;
+ }
+ applyDashboardData(message);
+}
 $('dwm-back').addEventListener('click',()=>choose(null));
 $('dwm-refresh').addEventListener('click',()=>{
  if(typeof requestAction!=='function'){showNotice('Eine Aktualisierung ist nur innerhalb der Symcon-Kachelvisualisierung möglich.');return;}

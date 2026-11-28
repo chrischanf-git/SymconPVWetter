@@ -2,6 +2,61 @@
 
 **GitHub-installierbare Modulbibliothek für IP-Symcon ≥ 8.1**. Überführt das bisherige DWD-MOSMIX/PV-Skript V3.5 in eine Instanz mit konfigurierbaren Eigenschaften, eigenem WebHook, Timersteuerung und von anderen Instanzen getrennten Daten.
 
+## Neu ab 1.1.13: Aktuelle Außentemperatur aus mehreren Sensoren
+
+In der Instanzkonfiguration gibt es den neuen Bereich **„Außentemperatur (Messwerte aus IP-Symcon)“** mit einer Liste. Über **Hinzufügen** lassen sich beliebig viele vorhandene **Temperaturvariablen (Integer oder Float, in °C)** auswählen. Es sind **keine IDs vorausgefüllt**. Diese Auswahl ist optional und ändert keine vorhandenen Standort-, Wetter- oder PV-Konfigurationen.
+
+Die **24-Stunden-Kachel** zeigt oben rechts unter **„Außen aktuell“** den *arithmetischen Mittelwert* der ausgewählten Sensoren sowie `gültige / konfigurierte Sensoren`. Ein Klick auf die Temperatur öffnet direkt darunter die Einzelwerte mit Name, Objekt-ID, Messzeitpunkt, Alter und Gültigkeitsstatus. **Veraltete, fehlende oder nichtnumerische Werte** werden zwar zur Diagnose gezeigt, fließen aber **nicht** in den Durchschnitt ein.
+
+Für die Aktualität zählt ausschließlich `IPS_GetVariable($id)['VariableUpdated']`, nicht `VariableChanged`: Wenn sich eine Temperatur nicht verändert, aber der Sensor sie erneut übermittelt, gilt sie trotzdem als frisch. Der Messwert darf **maximal 3600 Sekunden (60 Minuten)** alt sein. Doppelte IDs werden nur einmal verwendet. Fehlt jeder gültige Sensor, erscheint **„– °C“** statt einer erfundenen Temperatur.
+
+**Aktualisierung:** Der neue `OutdoorTempTimer` prüft alle **60 Sekunden** und aktualisiert nur den Sensorbereich der 24-Stunden-Kachel; dafür werden **keine DWD-Daten neu heruntergeladen**. Die Hauptkachel erhält eine HTML-SDK-Teilaktualisierung, ohne die gerade geöffnete Ansicht zu schließen. Der gleiche Aufklappbereich funktioniert in der **Einzelkachel ohne JavaScript**.
+
+Zusätzlich entstehen drei numerische Symcon-Variablen für weitere Anwendungen:
+
+| Ident | Typ | Zweck |
+|---|---|---|
+| `DWD_AUSSENTEMP_IST_C` | Float | Arithmetisches Mittel in °C (bei ungültigen Daten technisch `0.0`) |
+| `DWD_AUSSENTEMP_IST_VALID` | Boolean | **Nur bei `true` darf der Mittelwert für Automationen genutzt werden** |
+| `DWD_AUSSENTEMP_IST_ANZAHL` | Integer | Zahl der berücksichtigten aktuellen Sensoren |
+
+Ein vorhandener Cache oder PV-Lernspeicher wird durch das Hinzufügen oder Entfernen von Temperatursensoren **nicht** zurückgesetzt. Die sieben Wetter-/PV-Kacheln und ihre Berechnungen bleiben ansonsten unverändert.
+
+## Neu ab 1.1.12: Uhrzeiten direkt hinter den Temperaturen
+
+In der oberen Übersicht der 24-Stunden-Kachel stehen die Uhrzeiten jetzt **rechts neben den Max-/Min-Temperaturen** statt darunter. Die Tage Heute und Morgen bleiben getrennt, alle vier Uhrzeiten und die zusätzlichen vier Wetterkennzahlen bleiben sichtbar. Die Anordnung spart Höhe und wird auch in der Hauptkachel verwendet.
+
+## Neu ab 1.1.11: Kompakte Temperatur- und Wetterübersicht
+
+- Die obere 24-Stunden-Übersicht nutzt nun zwei gemeinsame, flache Gruppen **Heute (Rest)** und **Morgen** statt vier großer Temperaturkarten. Jeweils Maximum/Minimum mit Uhrzeit bleiben sichtbar.
+- Die vier bisherigen Werte **Nächste volle Stunde**, **Regen / 24 h**, **Sonne / 24 h** und **Globalstrahlung / 24 h** stehen in einer platzsparenden gemeinsamen Kennzahlenleiste direkt darunter.
+- Auf schmalen Displays werden die Tagesgruppen untereinander und die Wetterkennzahlen in zwei Spalten dargestellt. Grafiken, 2-Stunden-Raster, vollständige Detailtabellen, Warnungen, PV-Daten und die sechs anderen Kacheln sind unverändert.
+- Die Einzelkachel und die Hauptkachel benutzen weiter dieselbe HTML-Ausgabe.
+
+## Neu ab 1.1.10: Wetterkennzahlen wieder dauerhaft sichtbar
+
+- Die vier Kennzahlen aus 1.1.8 – **Temperatur nächste volle Stunde**, **Regen**, **Sonne** und **Globalstrahlung nächste 24 h** – stehen wieder sichtbar in der 24-Stunden-Kachel, unmittelbar unter den vier Temperatur-Extremwerten für heute und morgen. Sie müssen **nicht** erst im Detailbereich geöffnet werden.
+- Die unteren 2-Stunden-Spalten bleiben ohne die doppelte Regenmenge; mm-Mengen stehen weiterhin im Niederschlagsdiagramm und in der Detailtabelle.
+- Keine Änderung an Tageszeitfenstern, Wetterdaten, PV-Funktionen oder den anderen sechs Einzelkacheln. Haupt- und Einzelkachel verwenden denselben Renderer.
+
+## Neu ab 1.1.9: Extremtemperaturen mit Uhrzeit
+
+- Vier Felder in der oberen 24h-Ansicht: Hoechst- und Tiefsttemperaturen fuer den Rest von heute und den kompletten morgigen Tag, mit Uhrzeit (MESZ/MEZ, Europe/Berlin).
+- Unter den Wettersymbolen nur noch Regenwahrscheinlichkeit, Sonnenschein, Wind und Solarstrahlung; Regenmenge bleibt im Diagramm und in der Detailtabelle.
+- Ab 1.1.10 sind die bisherigen vier 24h-Kennzahlen wieder direkt sichtbar, unterhalb der vier Extrema.
+
+## Neu ab 1.1.8: 24-Stunden-Vorhersage im neuen Design
+
+Die 24-Stunden-Ansicht verwendet jetzt dieselben schwarzen/dunkelgrauen Flächen,
+kleinen Eckradien und SVG-Wettericons wie die fertige 7-Tage-Kachel. Sichtbar sind
+vier Hauptkennzahlen und variabel viele Spalten mit 2-Stunden-Wetter, einer gemeinsamen
+Temperaturkurve, Regenbalken, Regenrisiko, Niederschlagsmenge,
+Sonnenscheindauer, Wind und Globalstrahlung. Die 24h-Ansicht ist horizontal scrollbar.
+**Die vollständige 2-Stunden-Tabelle und alle vier Modell-Diagramme sind unverändert
+verfügbar**, jetzt hinter „Modelle, Diagramme & vollständige 2-h-Tabelle“.
+Warnungen bleiben unten sichtbar; fehlende Werte erscheinen als Strich statt 0.
+Die Darstellung gilt automatisch für die Einzelkachel und die Hauptkachel.
+
 ## Neu ab 1.1.5: Wettericons ohne sichtbare Textbeschriftung
 
 In der 7-Tage-Vorhersage wird die Wetterbezeichnung unter den Symbolen nicht mehr angezeigt. Der Status bleibt als Tooltip (Mauszeiger über dem Icon) und für Screenreader im Symbol erhalten. Layout und übrige Daten bleiben unverändert.
@@ -145,3 +200,7 @@ Dieser Quellcode steht unter der MIT-Lizenz. Rechte und Lizenzbedingungen der ex
 
 ### Schneeflocke (Version 1.1.3)
 Die für Schnee und Schneeschauer verwendete Schneeflockenform entspricht der vom Nutzer vorgegebenen sechsarmigen Vorlage. Als editierbare SVG-Kontur liegt sie unter `DWDWeather/assets/snowflake.svg`; in den Kacheln wird sie direkt als Inline-SVG gerendert.
+
+### Stunden-Vorschau ab 1.1.8
+
+Die Kachel „24 Stunden“ zeigt in ihrer **grafischen Stundenleiste** alle verbleibenden Intervalle von heute und den morgigen Tag bis 00:00 Uhr danach. Die 2h-Fenster sind an den lokalen geraden Uhrzeiten ausgerichtet; das laufende erste Zeitfenster kann kürzer sein. Regen-/Sonnenmengen der noch laufenden Stunde werden zeitanteilig berechnet. Die Kennzahlen und Automationsvariablen „nächste 24 Stunden“ bleiben ausdrücklich rollierende 24-Stunden-Prognosen.

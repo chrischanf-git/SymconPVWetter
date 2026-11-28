@@ -14,7 +14,7 @@ class DWDWeather extends IPSModuleStrict
 
     private const PREFIX = 'DWDW';
 
-    private const PROPERTY_TYPES = ['DW_MAP_LOCATION'=>'String', 'DW_ORT'=>'String', 'DW_LAT'=>'Float', 'DW_LON'=>'Float', 'DW_HOEHE_M'=>'Integer', 'DW_WARNCELL_ID'=>'String', 'DW_WARNGEBIET_NAME'=>'String', 'DW_STATION_MANUELL'=>'String', 'DW_FALLBACK_STATION'=>'String', 'DW_FALLBACK_NAME'=>'String', 'DW_TAGE'=>'Integer', 'DW_STUNDEN'=>'Integer', 'DW_PV_KWP'=>'Float', 'DW_PV_TILT'=>'Integer', 'DW_PV_AZIMUTH'=>'Integer', 'DW_PV_PR'=>'Float', 'DW_PV_AC_LIMIT_W'=>'Integer', 'DW_VISU_ID'=>'Integer', 'DW_MANUELL_MIN_ABSTAND_S'=>'Integer', 'DW_HTTP_TIMEOUT_S'=>'Integer', 'DW_HTTP_RETRY_PAUSE_MS'=>'Integer', 'DW_OM_ENABLE'=>'Boolean', 'DW_OM_API_KEY'=>'String', 'DW_OM_PRIVATE_USE_ONLY'=>'Boolean', 'DW_PV_ID_TAGESERTRAG'=>'Integer', 'DW_PV_ID_GESAMTERTRAG'=>'Integer', 'DW_PV_ID_LEISTUNG'=>'Integer', 'DW_PV_UNIT_TAGESERTRAG'=>'String', 'DW_PV_UNIT_GESAMTERTRAG'=>'String', 'DW_PV_UNIT_LEISTUNG'=>'String', 'DW_PV_LERN_MIN_TAGE'=>'Integer', 'DW_PV_HISTORIE_TAGE'=>'Integer', 'DW_PV_MESSINTERVALL_MIN'=>'Integer'];
+    private const PROPERTY_TYPES = ['DW_MAP_LOCATION'=>'String', 'DW_ORT'=>'String', 'DW_LAT'=>'Float', 'DW_LON'=>'Float', 'DW_HOEHE_M'=>'Integer', 'DW_WARNCELL_ID'=>'String', 'DW_WARNGEBIET_NAME'=>'String', 'DW_STATION_MANUELL'=>'String', 'DW_FALLBACK_STATION'=>'String', 'DW_FALLBACK_NAME'=>'String', 'DW_TAGE'=>'Integer', 'DW_STUNDEN'=>'Integer', 'DW_PV_KWP'=>'Float', 'DW_PV_TILT'=>'Integer', 'DW_PV_AZIMUTH'=>'Integer', 'DW_PV_PR'=>'Float', 'DW_PV_AC_LIMIT_W'=>'Integer', 'DW_VISU_ID'=>'Integer', 'DW_MANUELL_MIN_ABSTAND_S'=>'Integer', 'DW_HTTP_TIMEOUT_S'=>'Integer', 'DW_HTTP_RETRY_PAUSE_MS'=>'Integer', 'DW_OM_ENABLE'=>'Boolean', 'DW_OM_API_KEY'=>'String', 'DW_OM_PRIVATE_USE_ONLY'=>'Boolean', 'DW_PV_ID_TAGESERTRAG'=>'Integer', 'DW_PV_ID_GESAMTERTRAG'=>'Integer', 'DW_PV_ID_LEISTUNG'=>'Integer', 'DW_PV_UNIT_TAGESERTRAG'=>'String', 'DW_PV_UNIT_GESAMTERTRAG'=>'String', 'DW_PV_UNIT_LEISTUNG'=>'String', 'DW_PV_LERN_MIN_TAGE'=>'Integer', 'DW_PV_HISTORIE_TAGE'=>'Integer', 'DW_PV_MESSINTERVALL_MIN'=>'Integer', 'DW_AUSSENTEMP_SENSOREN'=>'String'];
     // 0 in den erweiterten Feldern bedeutet: keine individuelle Vorgabe.
     // Die Betriebswerte gelten intern, ohne die Instanzkonfiguration vorzubelegen.
     private const INTERNAL_DEFAULTS = [
@@ -27,6 +27,9 @@ class DWDWeather extends IPSModuleStrict
         'DW_PV_HISTORIE_TAGE' => 120,
         'DW_PV_MESSINTERVALL_MIN' => 5,
     ];
+    private const OUTDOOR_BEGIN = '<!-- DWDW_OUTDOOR_BEGIN -->';
+    private const OUTDOOR_END = '<!-- DWDW_OUTDOOR_END -->';
+    private const OUTDOOR_MAX_AGE_SECONDS = 3600;
     private array $ids = [];
 
     public function Create(): void
@@ -68,6 +71,7 @@ class DWDWeather extends IPSModuleStrict
         $this->RegisterPropertyInteger('DW_PV_LERN_MIN_TAGE', 0);
         $this->RegisterPropertyInteger('DW_PV_HISTORIE_TAGE', 0);
         $this->RegisterPropertyInteger('DW_PV_MESSINTERVALL_MIN', 0);
+        $this->RegisterPropertyString('DW_AUSSENTEMP_SENSOREN', '[]');
         $this->RegisterPropertyInteger('LegacyCategoryID', 0);
         $this->RegisterAttributeString('ControlToken', '');
         $this->RegisterAttributeInteger('LastManual', 0);
@@ -79,6 +83,7 @@ class DWDWeather extends IPSModuleStrict
         $this->RegisterTimer('ForecastTimer', 0, 'DWDW_ForecastTick($_IPS[\'TARGET\']);');
         $this->RegisterTimer('WarningTimer', 0, 'DWDW_WarningTick($_IPS[\'TARGET\']);');
         $this->RegisterTimer('MeasureTimer', 0, 'DWDW_MeasureTick($_IPS[\'TARGET\']);');
+        $this->RegisterTimer('OutdoorTempTimer', 0, 'DWDW_OutdoorTempTick($_IPS[\'TARGET\']);');
         $this->RegisterTimer('BootstrapTimer', 0, 'DWDW_BootTick($_IPS[\'TARGET\']);');
         $this->RegisterTimer('ManualTimer', 0, 'DWDW_ManualTick($_IPS[\'TARGET\']);');
         // Der eigene WebHook ist pro Instanz eindeutig und wird beim Loeschen freigegeben.
@@ -89,7 +94,7 @@ class DWDWeather extends IPSModuleStrict
     {
         parent::ApplyChanges();
         if (!$this->configurationValid()) {
-            foreach (['ForecastTimer', 'WarningTimer', 'MeasureTimer', 'BootstrapTimer', 'ManualTimer'] as $timer) {
+            foreach (['ForecastTimer', 'WarningTimer', 'MeasureTimer', 'OutdoorTempTimer', 'BootstrapTimer', 'ManualTimer'] as $timer) {
                 $this->SetTimerInterval($timer, 0);
             }
             $this->invalidateAutomationOutputs();
@@ -122,7 +127,10 @@ class DWDWeather extends IPSModuleStrict
         $this->SetTimerInterval('WarningTimer', 15 * 60 * 1000);
         $this->SetTimerInterval('MeasureTimer', max(1, (int)$this->setting('DW_PV_MESSINTERVALL_MIN')) * 60 * 1000);
         $this->SetTimerInterval('BootstrapTimer', 5 * 1000);
+        // 60-Sekunden-Timer pruft die Frische lokaler Sensoren, ohne DWD-Downloads auszulosen.
+        $this->SetTimerInterval('OutdoorTempTimer', $this->outdoorSensorIds() ? 60 * 1000 : 0);
         $this->SetStatus(102);
+        $this->OutdoorTempTick();
         $this->UpdateVisualizationValue($this->dashboardPayload());
     }
 
@@ -408,6 +416,8 @@ class DWDWeather extends IPSModuleStrict
             'DWD_PV_MORGEN_VALID' => false,
             'DWD_PV_HEUTE_ERWARTET_VALID' => false,
             'DWD_WARN_VALID' => false,
+            'DWD_AUSSENTEMP_IST_VALID' => false,
+            'DWD_AUSSENTEMP_IST_ANZAHL' => 0,
             'DWD_PV_24H_QUALITAET' => 0,
             'DWD_PV_24H_QUALITAET_TEXT' => 'Instanz noch nicht vollstaendig konfiguriert',
         ];
@@ -494,6 +504,9 @@ class DWDWeather extends IPSModuleStrict
         $vPvPowerTile=$this->dwVar($categoryID,'DWD_KACHEL_PV_LEISTUNG_24H','07 · PV-Leistungsprognose (24 Stunden)',3,true);
 
         $vNowTemp   = $this->dwVar($categoryID, 'DWD_TEMP_1H', 'Temperatur nächste Stunde (°C)', 2);
+        $this->dwVar($categoryID, 'DWD_AUSSENTEMP_IST_C', 'Außentemperatur Mittelwert (°C)', 2);
+        $this->dwVar($categoryID, 'DWD_AUSSENTEMP_IST_VALID', 'Außentemperatur Mittelwert gültig', 0);
+        $this->dwVar($categoryID, 'DWD_AUSSENTEMP_IST_ANZAHL', 'Außentemperatur gültige Sensoren', 1);
         $vRain24    = $this->dwVar($categoryID, 'DWD_REGEN_24H', 'MOSMIX Niederschlag nächste 24 h (mm)', 2);
         $vSun24     = $this->dwVar($categoryID, 'DWD_SONNE_24H', 'MOSMIX Sonnenstunden nächste 24 h (h)', 2);
         $vProb24    = $this->dwVar($categoryID, 'DWD_PROB_MAX_24H', 'Maximaler Stunden-Regenwert 24 h (%)', 1);
@@ -577,6 +590,120 @@ class DWDWeather extends IPSModuleStrict
         return compact('vDaily', 'vHourly', 'vWarning', 'vPvTile', 'vCompare', 'vReality', 'vPvPowerTile', 'vNowTemp', 'vRain24', 'vSun24', 'vProb24', 'vGHINext', 'vGHI24', 'vPVNext', 'vPV24', 'vPVRest', 'vPVMorgen', 'vPV7', 'vPVFresh', 'vPV7Fresh', 'vPVMorrowValid', 'vMosFresh', 'vIconFresh', 'vECFresh', 'vAgree', 'vWarnCount', 'vWarnLevel', 'vWarnValid', 'vStatus', 'vFetchState', 'vModelStatus', 'vStation', 'vStationName', 'vLastSearch', 'vMosCache', 'vWarningCache', 'vMosStamp', 'vWarnStamp', 'vIconCache', 'vECCache', 'vIconStamp', 'vECStamp', 'vECName', 'vPVHourly', 'vPVSummary', 'vModelsJson', 'vRealityState', 'vRealityJson', 'vRealityPower', 'vRealityDay', 'vRealityTotal', 'vRealityDiff', 'vRealityDayExpected', 'vRealityRest', 'vRealityTomorrow', 'vRealityFactor', 'vRealityLearningDays', 'vRealityMeasValid', 'vRealityExpectedValid', 'vPowerValid', 'vPowerQuality', 'vPowerQualityText', 'vPowerCachedError', 'vPowerCurrent', 'vPowerNext', 'vPowerPeak', 'vPowerRolling3', 'vPowerRolling6', 'vPowerRolling24', 'vPowerHourlyJson', 'vPowerForecastStamp', 'vPowerHourCat', 'vPowerHourVars');
     }
 
+    /** Sensorliste aus der Konfiguration; doppelte IDs werden nur einmal gezahlt. */
+    private function outdoorSensorIds(): array
+    {
+        $rows = json_decode((string)$this->setting('DW_AUSSENTEMP_SENSOREN'), true);
+        if (!is_array($rows)) return [];
+        $ids = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) continue;
+            $id = (int)($row['VariableID'] ?? 0);
+            if ($id > 0) $ids[$id] = $id;
+            if (count($ids) >= 50) break;
+        }
+        return array_values($ids);
+    }
+
+    /** Ausschliesslich VariableUpdated entscheidet: auch ein unveranderter Messwert kann aktuell sein. */
+    private function dwOutdoorTemperatureData(?int $now = null): array
+    {
+        $now = $now ?? time();
+        $rows = [];
+        $sum = 0.0;
+        $valid = 0;
+        $ids = $this->outdoorSensorIds();
+        foreach ($ids as $id) {
+            $row = ['id' => $id, 'name' => 'Variable #' . $id, 'value' => null,
+                'updated' => 0, 'age' => null, 'valid' => false, 'reason' => 'Nicht gefunden'];
+            if (IPS_VariableExists($id)) {
+                $meta = IPS_GetVariable($id);
+                $object = IPS_GetObject($id);
+                $name = trim((string)($object['ObjectName'] ?? ''));
+                if ($name !== '') $row['name'] = $name;
+                $timestamp = (int)($meta['VariableUpdated'] ?? 0);
+                $type = (int)($meta['VariableType'] ?? -1);
+                $value = GetValue($id);
+                $row['updated'] = $timestamp;
+                $row['age'] = $timestamp > 0 ? max(0, $now - $timestamp) : null;
+                if (!in_array($type, [1, 2], true) || !is_numeric($value) || !is_finite((float)$value)) {
+                    $row['reason'] = 'Kein numerischer Messwert';
+                } else {
+                    $row['value'] = (float)$value;
+                    if ($timestamp <= 0) {
+                        $row['reason'] = 'Noch nie aktualisiert';
+                    } elseif ($timestamp > $now + 60) {
+                        $row['reason'] = 'Zeitstempel in der Zukunft';
+                    } elseif ($now - $timestamp > self::OUTDOOR_MAX_AGE_SECONDS) {
+                        $row['reason'] = 'Älter als 60 Minuten';
+                    } else {
+                        $row['valid'] = true;
+                        $row['reason'] = 'Aktuell';
+                        $sum += $row['value'];
+                        $valid++;
+                    }
+                }
+            }
+            $rows[] = $row;
+        }
+        return ['mean' => $valid > 0 ? $sum / $valid : null,
+            'validCount' => $valid, 'totalCount' => count($ids), 'rows' => $rows];
+    }
+
+    private function dwPublishOutdoorTempVariables(array $reading): void
+    {
+        $values = [
+            // Bei 0 gueltigen Sensoren ist 0.0 ausschliesslich ein technischer Ersatzwert.
+            // Fuer KNX-/Automationen immer DWD_AUSSENTEMP_IST_VALID pruefen.
+            'DWD_AUSSENTEMP_IST_C' => $reading['validCount'] > 0 ? (float)$reading['mean'] : 0.0,
+            'DWD_AUSSENTEMP_IST_VALID' => $reading['validCount'] > 0,
+            'DWD_AUSSENTEMP_IST_ANZAHL' => (int)$reading['validCount'],
+        ];
+        foreach ($values as $ident => $value) {
+            $id = @IPS_GetObjectIDByIdent($ident, $this->InstanceID);
+            if ($id !== false) $this->dwSetIfDifferent((int)$id, $value);
+        }
+    }
+
+    /** Natives HTML-details funktioniert auch in einzelnen Webinhalt-Kacheln ohne JavaScript. */
+    private function dwOutdoorTemperatureHtml(?array $reading = null): string
+    {
+        $reading = $reading ?? $this->dwOutdoorTemperatureData();
+        $count = (int)$reading['validCount'];
+        $total = (int)$reading['totalCount'];
+        $value = $count > 0 ? number_format((float)$reading['mean'], 1, ',', '.') : '–';
+        $status = $total === 0 ? 'Sensoren wählen' : $count . '/' . $total . ' gültig';
+        $html = '<details class="dwx-outdoor-live" aria-label="Aktuelle Außentemperatur und Messwerte">' .
+            '<summary title="Einzelwerte und letzte Aktualisierung anzeigen"><span class="dwx-outdoor-caption">Außen aktuell</span>' .
+            '<strong class="dwx-outdoor-reading">' . $value . '<small>°C</small></strong>' .
+            '<span class="dwx-outdoor-count">' . $this->dwEsc($status) . '</span>' .
+            '<span class="dwx-outdoor-chevron" aria-hidden="true">⌄</span></summary>' .
+            '<div class="dwx-outdoor-values"><div class="dwx-outdoor-values-head">' .
+            '<b>Temperatursensoren</b><span>Max. 60 Min. seit letzter Aktualisierung</span></div>';
+        if ($total === 0) {
+            $html .= '<p class="dwx-outdoor-empty">Bitte in der Modulinstanz unter „Außentemperatur“ mindestens eine Symcon-Variable auswählen.</p>';
+        } else {
+            foreach ($reading['rows'] as $row) {
+                $isValid = (bool)$row['valid'];
+                $sensorValue = $row['value'] === null ? '–' : number_format((float)$row['value'], 1, ',', '.') . ' °C';
+                $timestamp = (int)$row['updated'];
+                $since = $timestamp > 0 ? ((int)($row['age'] / 60)) . ' Min. alt' : 'ohne Zeitstempel';
+                $time = $timestamp > 0 ? (new DateTimeImmutable('@'.$timestamp))
+                    ->setTimezone(new DateTimeZone('Europe/Berlin'))->format('d.m. H:i') : '–';
+                $html .= '<div class="dwx-outdoor-sensor ' . ($isValid ? 'is-valid' : 'is-ignored') . '">' .
+                    '<span class="dwx-outdoor-dot" aria-hidden="true"></span>' .
+                    '<div class="dwx-outdoor-sensorname"><b>' . $this->dwEsc((string)$row['name']) . '</b>' .
+                    '<small>#' . (int)$row['id'] . ' · ' . $this->dwEsc($time) . ' · ' . $this->dwEsc($since) . '</small></div>' .
+                    '<strong>' . $this->dwEsc($sensorValue) . '</strong><span class="dwx-outdoor-state">' .
+                    ($isValid ? 'im Mittelwert' : $this->dwEsc((string)$row['reason'])) . '</span></div>';
+            }
+            $html .= '<div class="dwx-outdoor-total">' .
+                ($count > 0 ? 'Arithmetischer Mittelwert aus ' . $count . ' aktuellen Sensoren' :
+                    'Keine gültigen Messwerte · Mittelwert nicht verfügbar') . '</div>';
+        }
+        return $html . '</div></details>';
+    }
+
     private function hookName(): string
     {
         return 'dwd-weather-' . $this->InstanceID;
@@ -592,7 +719,9 @@ class DWDWeather extends IPSModuleStrict
             'DWD_PV_IST_STATE_JSON' => '', 'DWD_PV_IST_VERGLEICH_JSON' => '',
             'DWD_LAST_STATION_SEARCH' => 0, 'DWD_FORECAST_TIME' => 0,
             'DWD_WARNING_TIME' => 0, 'DWD_ICON_TIME' => 0, 'DWD_ECMWF_TIME' => 0,
-            'DWD_WARN_VALID' => false, 'DWD_PV_LEISTUNG_24H_VALID' => false,
+            'DWD_WARN_VALID' => false,
+            'DWD_AUSSENTEMP_IST_VALID' => false,
+            'DWD_AUSSENTEMP_IST_ANZAHL' => 0, 'DWD_PV_LEISTUNG_24H_VALID' => false,
             'DWD_PV_24H_QUALITAET' => 0, 'DWD_PV_VALID' => false,
             'DWD_PV_7D_VALID' => false, 'DWD_PV_MORGEN_VALID' => false,
             'DWD_PV_LEISTUNG_AKT_STUNDE_W' => 0,
@@ -644,6 +773,33 @@ class DWDWeather extends IPSModuleStrict
     public function ForecastTick(): void { $this->runCycle('forecast'); }
     public function WarningTick(): void { $this->runCycle('warn'); }
     public function MeasureTick(): void { $this->runCycle('measure'); }
+    public function OutdoorTempTick(): void
+    {
+        if (!$this->configurationValid()) {
+            return;
+        }
+        $lock = 'DWDW_OUTDOOR_' . $this->InstanceID;
+        if (!IPS_SemaphoreEnter($lock, 300)) return;
+        try {
+            $reading = $this->dwOutdoorTemperatureData();
+            $this->dwPublishOutdoorTempVariables($reading);
+            $newFragment = self::OUTDOOR_BEGIN . $this->dwOutdoorTemperatureHtml($reading) . self::OUTDOOR_END;
+            $hourId = @IPS_GetObjectIDByIdent('DWD_KACHEL_24H', $this->InstanceID);
+            if ($hourId === false) return;
+            $html = (string)GetValue((int)$hourId);
+            $start = strpos($html, self::OUTDOOR_BEGIN);
+            $end = strpos($html, self::OUTDOOR_END);
+            if ($start === false || $end === false || $end < $start) return;
+            $updated = substr($html, 0, $start) . $newFragment .
+                substr($html, $end + strlen(self::OUTDOOR_END));
+            if ($updated === $html) return;
+            $this->dwSetIfDifferent((int)$hourId, $updated);
+            // Teilaktualisierung: die ausgewahlte Hauptkachel/aufgeklappte Details bleiben offen.
+            $this->UpdateVisualizationValue(['type' => 'outdoor_temperature', 'fragment' => $newFragment]);
+        } finally {
+            IPS_SemaphoreLeave($lock);
+        }
+    }
     public function BootTick(): void
     {
         $this->SetTimerInterval('BootstrapTimer', 0);

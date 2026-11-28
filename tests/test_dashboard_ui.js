@@ -4,7 +4,7 @@ const html=fs.readFileSync(path.join(__dirname,'../DWDWeather/dashboard.html'),'
 const match=html.match(/<script>\s*([\s\S]*?)<\/script>/);
 assert(match,'dashboard JS missing');
 class Element {
- constructor(tag='div'){this.tagName=tag;this.children=[];this.textContent='';this.innerHTML='';this.dataset={};this.events={};this.attrs={};this.classes=new Set();this.classList={add:x=>this.classes.add(x),remove:x=>this.classes.delete(x),contains:x=>this.classes.has(x)};}
+ constructor(tag='div'){this.tagName=tag;this.children=[];this.textContent='';this.innerHTML='';this.dataset={};this.events={};this.attrs={};this.classes=new Set();if(tag==='template'){this.content={querySelector:()=>new Element('details')};}this.classList={add:x=>this.classes.add(x),remove:x=>this.classes.delete(x),contains:x=>this.classes.has(x)};}
  append(...nodes){this.children.push(...nodes)}
  appendChild(n){this.children.push(n)}
  replaceChildren(...nodes){this.children=[...nodes];this.innerHTML=''}
@@ -49,6 +49,21 @@ const updated={...payload,location:'Andere Stadt',items:items.map(x=>({...x,html
 context.handleMessage(updated);
 assert.strictEqual(dom.get('dwm-location').textContent,'Andere Stadt');
 assert(dom.get('dwm-content').innerHTML.includes('Aktualisiert hour'),'selected 24h view updated without closing');
+// A live sensor update changes only the current temperature block, not the selected tab.
+const markerStart='<!-- DWDW_OUTDOOR_BEGIN -->';
+const markerEnd='<!-- DWDW_OUTDOOR_END -->';
+const firstSensor=markerStart+'<details class="dwx-outdoor-live">alte Messung</details>'+markerEnd;
+updated.items.find(x=>x.key==='hour').html='<section class="dwx">'+firstSensor+'Stundentabelle bleibt erhalten</section>';
+context.handleMessage(updated);
+let replaced=false;
+dom.get('dwm-content').querySelector=()=>({open:true,replaceWith(next){replaced=true;assert.strictEqual(next.open,true,'popup stays open');}});
+const secondSensor=markerStart+'<details class="dwx-outdoor-live">frische Sensorwerte</details>'+markerEnd;
+context.handleMessage({type:'outdoor_temperature',fragment:secondSensor});
+assert(replaced,'live sensor patch updates visible detail in place');
+assert(updated.items.find(x=>x.key==='hour').html.includes('frische Sensorwerte'),'dashboard data updated for next selection');
+assert(updated.items.find(x=>x.key==='hour').html.includes('Stundentabelle bleibt erhalten'),'weather data not rerendered by sensor tick');
+assert(dom.get('dwm-detail').classes.has('active'),'selected tile stays open after sensor update');
+
 dom.get('dwm-back').click();assert(!dom.get('dwm-detail').classes.has('active'),'back to overview');
 dom.get('dwm-refresh').click();assert.deepStrictEqual(invoked,[['DashboardRefresh',true]],'secure SDK refresh action');
 context.handleMessage({configured:false,location:'',items:[]});
