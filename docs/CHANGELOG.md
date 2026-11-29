@@ -1,3 +1,11 @@
+## 1.1.17 (29.11.2026)
+
+- Kachel 4 (PV-Ertragsprognose) in den einheitlichen reduzierten Dark-Mode-Stil überführt.
+- Unveränderte sechs Prognosekennzahlen als kompakte 24h-Hauptzahl, dreiteilige Übersicht und zwei Stundendatenfelder.
+- Tagesertrag als Balken für die sieben folgenden Kalendertage, mit fehlenden Prognosestunden als „–“.
+- ICON-D2-/ECMWF-Tageswerte, Globalstrahlungsverlauf, dynamische Anlagenparameter und Berechnungsnotizen in zwei nutzbaren Detailbereichen erhalten.
+- Keine Änderungen an Symcon-Variablen-IDs, Modul-GUIDs, Konfiguration, Quellenabruf, Lernfunktion oder anderen Kacheln.
+
 # Änderungen
 
 ## 1.1.16 – DWD-Warnungskachel modernisiert

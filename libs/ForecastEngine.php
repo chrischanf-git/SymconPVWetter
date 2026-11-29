@@ -807,6 +807,102 @@ private function dwCSS(): string
  .dwx-hourly .dwx-hour-extreme .clock{font-size:9px}
  .dwx-hourly .dwx-hour-kpi strong{font-size:17px}
 }
+/* 1.1.17 – PV-Ertragsprognose: reduziertes Today-Weather-Layout; Daten und Berechnungen unveraendert. */
+.dwx.dwx-pvf{background:linear-gradient(160deg,#191c20,#14171a);border:1px solid #363a42;border-radius:10px;padding:18px 20px 14px}
+.dwx-pvf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.dwx-pvf-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.dwx-pvf-icon{width:33px;height:33px;flex:0 0 33px;display:flex;align-items:center;justify-content:center;background:#25292e;border:1px solid #41464b;border-radius:6px;color:#e7c277}
+.dwx-pvf h2{font-size:16px;line-height:1.3;font-weight:730;letter-spacing:-.025em}
+.dwx-pvf-sub{font-size:11px;line-height:1.5;color:#93a0ad;margin-top:3px}
+.dwx-pvf-headside{display:flex;align-items:flex-end;flex-direction:column;gap:6px;min-width:0}
+.dwx-pvf-params{font-size:11px;color:#d0b882;text-align:right}
+.dwx-pvf-badge{font-size:10px;line-height:1.3;background:#183027;border:1px solid #3a6450;color:#a8e0b9;border-radius:5px;padding:4px 7px}
+.dwx-pvf-badge.is-cache{background:#332b1d;border-color:#77663a;color:#e7c98b}
+.dwx-pvf-badge.is-missing{background:#432b28;border-color:#80534c;color:#e9a99e}
+.dwx-pvf-metrics{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);border:1px solid #353a40;background:#1e2227;border-radius:7px;margin-top:15px;overflow:hidden}
+.dwx-pvf-hero{padding:16px 17px 15px;background:linear-gradient(130deg,#292820,#222427);min-width:0;border-right:1px solid #3b3d40}
+.dwx-pvf-caption{display:block;color:#cbbd9d;font-size:11px;line-height:1.4}
+.dwx-pvf-hero strong{display:block;font-size:37px;font-weight:740;color:#f4d18b;letter-spacing:-.05em;line-height:1.15;margin-top:7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dwx-pvf-hero strong small{font-size:12px;color:#cfb98f;font-weight:520;letter-spacing:0}
+.dwx-pvf-hint{display:block;color:#9ca4ae;font-size:10px;margin-top:8px}
+.dwx-pvf-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
+.dwx-pvf-mini{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14px 12px;min-width:0}
+.dwx-pvf-mini+.dwx-pvf-mini{border-left:1px solid #32383f}
+.dwx-pvf-mini>span{font-size:10px;color:#9ca9b6;line-height:1.35}
+.dwx-pvf-mini strong{font-size:23px;line-height:1.15;font-weight:690;letter-spacing:-.04em;white-space:nowrap;color:#eaecef;font-variant-numeric:tabular-nums}
+.dwx-pvf-mini strong small{font-size:10px;color:#aeb5be;font-weight:480;letter-spacing:0}
+.dwx-pvf-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.dwx-pvf-facts>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 13px;background:#1c2024;border:1px solid #32373e;border-radius:6px;min-width:0}
+.dwx-pvf-facts span{font-size:10px;color:#a9b1bc;line-height:1.45}
+.dwx-pvf-facts strong{font-size:16px;color:#dfe4eb;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:690}
+.dwx-pvf-facts strong small{font-size:10px;color:#aab4bf;font-weight:480}
+.dwx-pvf-days{margin-top:17px}
+.dwx-pvf-sectionhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid #343941;padding-bottom:7px}
+.dwx-pvf-sectionhead h3{margin:0;font-size:13px;font-weight:710;color:#e7ebf0}
+.dwx-pvf-sectionhead span{font-size:10px;color:#99a5b0}
+.dwx-pvf-scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#474e58 #1a1d22;padding:11px 0 7px}
+.dwx-pvf-bars{display:grid;grid-template-columns:repeat(7,minmax(89px,1fr));gap:6px;min-width:660px}
+.dwx-pvf-day{text-align:center;min-width:0;padding:0 5px;border-right:1px solid #2b3037}
+.dwx-pvf-day:last-child{border-right:0}
+.dwx-pvf-dayvalue{white-space:nowrap;font-size:16px;font-weight:740;letter-spacing:-.025em;color:#e9edf0;font-variant-numeric:tabular-nums}
+.dwx-pvf-dayvalue small{font-size:9px;font-weight:480;color:#aab2bc;letter-spacing:0}
+.dwx-pvf-plot{height:106px;display:flex;align-items:flex-end;justify-content:center;position:relative;padding-bottom:0;margin-top:8px}
+.dwx-pvf-gridline{position:absolute;bottom:0;left:10px;right:10px;height:1px;background:#4a4e52}
+.dwx-pvf-bar{height:var(--dwx-bar,0%);width:25px;max-height:100%;min-height:0;border-radius:4px 4px 1px 1px;background:linear-gradient(180deg,#f0cb7e,#a8793e);position:relative;opacity:.92}
+.dwx-pvf-day.is-today .dwx-pvf-bar{background:linear-gradient(180deg,#e9dcb0,#b9a078)}
+.dwx-pvf-day.is-missing .dwx-pvf-dayvalue{color:#8d99a5}
+.dwx-pvf-dayname{color:#dce2e6;font-size:12px;font-weight:720;margin-top:8px}
+.dwx-pvf-date{font-size:10px;color:#86929e;margin-top:2px}
+.dwx-pvf-daynote{font-size:10px;color:#8896a3;margin:2px 0 0;line-height:1.5}
+.dwx-pvf-details{margin-top:9px;border:1px solid #343a42;border-radius:6px;background:#1a1e22;overflow:hidden}
+.dwx-pvf-details summary{list-style:none;cursor:pointer;padding:10px 12px;font-size:11px;color:#bbc5cf;font-weight:610;display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:38px}
+.dwx-pvf-details summary::-webkit-details-marker{display:none}
+.dwx-pvf-details summary span{color:#c8aa76}
+.dwx-pvf-details[open] summary{color:#e5e8ed;border-bottom:1px solid #343941}
+.dwx-pvf-details summary:focus-visible{outline:2px solid #ecc77a;outline-offset:-3px}
+.dwx-pvf-details[open] summary span{transform:rotate(180deg)}
+.dwx-pvf-tablewrap{overflow-x:auto}
+.dwx-pvf-table{width:100%;border-collapse:collapse;min-width:470px;font-size:11px}
+.dwx-pvf-table th,.dwx-pvf-table td{padding:8px 12px;border-bottom:1px solid #2d333b;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.dwx-pvf-table tr:last-child th,.dwx-pvf-table tr:last-child td{border-bottom:0}
+.dwx-pvf-table th:first-child{text-align:left}.dwx-pvf-table thead th{font-size:10px;color:#a8b3bd;background:#22262b}
+.dwx-pvf-table tbody th{font-weight:600;color:#dce0e7}
+.dwx-pvf-table tbody td{color:#c9d0d8}
+.dwx-pvf-detailinner{padding:12px}
+.dwx-pvf-detailinner .dwx-chart-block{margin-top:0}
+.dwx-pvf-method{font-size:11px;color:#a4adb8;line-height:1.6;margin:10px 0 0}
+.dwx-pvf-method strong{color:#d8dfeb}
+.dwx-pvf .dwx-footer{font-size:10px;padding-top:11px;border-top:1px solid #333941;margin-top:15px}
+@media(max-width:760px){
+ .dwx.dwx-pvf{padding:14px 12px}
+ .dwx-pvf-headside{align-items:flex-start;width:100%;flex-direction:row;flex-wrap:wrap;justify-content:space-between}
+ .dwx-pvf-params{text-align:left}
+ .dwx-pvf-hero{padding:12px}
+ .dwx-pvf-hero strong{font-size:30px}
+ .dwx-pvf-mini{padding:10px 9px;gap:6px}
+ .dwx-pvf-mini strong{font-size:19px}
+ .dwx-pvf-facts>div{padding:8px 10px}
+ .dwx-pvf-facts{gap:6px}
+}
+@media(max-width:580px){
+ .dwx-pvf h2{font-size:15px}
+ .dwx-pvf-metrics{grid-template-columns:1fr}
+ .dwx-pvf-hero{border-right:0;border-bottom:1px solid #383d41;padding:11px 13px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ .dwx-pvf-hero strong{font-size:28px;margin:0}
+ .dwx-pvf-hint{display:none}
+ .dwx-pvf-trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dwx-pvf-mini{padding:9px 8px;gap:4px}
+ .dwx-pvf-mini>span{font-size:9px}
+ .dwx-pvf-mini strong{font-size:18px}
+ .dwx-pvf-mini strong small{font-size:9px}
+ .dwx-pvf-facts span{font-size:9px}
+ .dwx-pvf-facts strong{font-size:15px}
+ .dwx-pvf-facts>div{display:block}
+ .dwx-pvf-facts strong{display:block;margin-top:3px}
+ .dwx-pvf-bars{min-width:637px;grid-template-columns:repeat(7,89px)}
+}
+@media(max-width:360px){.dwx-pvf-mini strong{font-size:16px}.dwx-pvf-params{font-size:10px}.dwx-pvf-hero strong{font-size:26px}}
+
 </style>
 CSS;
 }
@@ -1780,51 +1876,120 @@ private function dwPvToday(int $time, int $offset=0): int
 private function dwPvHtml(array $pvRows, array $joined, array $warn, bool $warnOK, int $warnStamp,
     string $stationName, string $stationId, int $forecastStamp, array $info): string
 {
-    $start=$pvRows[0]['ts'] ?? (int)(ceil(time()/3600)*3600);
-    $tomorrow=strtotime('tomorrow 00:00:00');
-    $dayAfter=strtotime('tomorrow 00:00:00 +1 day');
-    $energy24=$this->dwSumFuture($pvRows,'pv_kwh',$start,$start+86400);
-    $todayRest=$this->dwSumFuture($pvRows,'pv_kwh',$start,$tomorrow);
-    $tomorrowEnergy=$this->dwSumFuture($pvRows,'pv_kwh',$tomorrow,$dayAfter);
-    $energy7=$this->dwSumFuture($pvRows,'pv_kwh',$start,$start+7*86400);
-    $nextPV=$pvRows[0]['pv_kwh'] ?? null;
-    $nextGTI=$pvRows[0]['gti_wm2'] ?? null;
-    $html=$this->dwCSS().'<div class="dwx"><div class="dwx-head"><div><h2>☀️ PV-Ertragsprognose · '.$this->dwEsc($this->setting('DW_ORT')).'</h2>' .
-        '<div class="dwx-sub">ICON-D2 (bis ca. 48 h) und ECMWF IFS (7 Tage) · geneigte Modulfläche (GTI)</div></div>'.
-        ''.'</div>';
-    if (!$info['icon']['fresh'] && !$info['ecmwf']['fresh']) {
-        $html.='<div class="dwx-errorbox">Noch keine aktuellen ICON-/ECMWF-Solarwerte vorhanden. PV-Ertrag kann nicht seriös geschätzt werden. Prüfe den Modellabruf bzw. die Open-Meteo-Lizenz.</div>';
-    }
-    $html.='<div class="dwx-stats">' .
-        '<div class="dwx-stat"><label>⚡ PV-Ertrag nächste 24 h</label><strong>'.$this->dwFmt($energy24,1).' <small>kWh</small></strong></div>' .
-        '<div class="dwx-stat"><label>☀️ Heute noch zu erwarten</label><strong>'.$this->dwFmt($todayRest,1).' <small>kWh</small></strong></div>' .
-        '<div class="dwx-stat"><label>🌤️ Morgen</label><strong>'.$this->dwFmt($tomorrowEnergy,1).' <small>kWh</small></strong></div>' .
-        '<div class="dwx-stat"><label>📆 Nächste 168 Stunden</label><strong>'.$this->dwFmt($energy7,1).' <small>kWh</small></strong></div>' .
-        '<div class="dwx-stat"><label>🔌 Leistung kommende Stunde*</label><strong>'.$this->dwFmt($nextPV,2).' <small>kW</small></strong></div>' .
-        '<div class="dwx-stat"><label>🌞 Modul-Einstrahlung*</label><strong>'.$this->dwFmt($nextGTI,0).' <small>W/m²</small></strong></div></div>';
-    if ($energy24!==null && $energy7===null) {
-        $html.='<div class="dwx-notice">Für 7 Tage fehlen Modellstunden (z. B. ECMWF nicht verfügbar). Die 7-Tage-Summe wird bewusst nicht als 0 angezeigt.</div>';
-    }
-    $html.='<div class="dwx-chart-block"><div class="dwx-chart-head"><h3>📅 Ertrag nach Kalendertagen</h3><span>jeweils verbleibende Prognosestunden</span></div><div class="dwx-pvrow">';
-    $week=['So','Mo','Di','Mi','Do','Fr','Sa'];
-    for ($i=0;$i<7;$i++) {
-        $t=$this->dwPvToday(time(),$i); $next=$this->dwPvToday(time(),$i+1);
-        $from=max($start,$t);
-        $v=$this->dwSumFuture($pvRows,'pv_kwh',$from,$next);
-        $ic=$this->dwSumFuture($pvRows,'pv_icon_kwh',$from,$next);
-        $ec=$this->dwSumFuture($pvRows,'pv_ecmwf_kwh',$from,$next);
-        $sub=$ic!==null&&$ec!==null ? 'ICON '.$this->dwFmt($ic,1).' / EC '.$this->dwFmt($ec,1) :
-            ($ic!==null ? 'ICON-D2' : ($ec!==null ? 'ECMWF' : 'keine Daten'));
-        $html.='<div class="dwx-pvday"><div class="dwx-dlabel">'.($i===0?'Heute*':$week[(int)date('w',$t)]).' '.date('d.m.',$t).'</div>' .
-            '<div class="dwx-kwh">'.$this->dwFmt($v,1).'</div><div class="dwx-subline">kWh · '.$sub.'</div></div>';
-    }
-    $html.='</div></div>';
-    $html.=$this->dwChartBlock($joined,'ghi','☀️ Globalstrahlung – 24 h','W/m² horizontal · MOSMIX / ICON / ECMWF');
-    $html.='<div class="dwx-notice"><strong>PV-Anlagenparameter:</strong> '.$this->dwPvSpecs().'.</div>';
-    $html.='<div class="dwx-tiny">* Momentanleistung als Mittelwert der kommenden Prognosestunde aus einem 1-Stunden-Energieintervall angenähert. Modell: kWp × geneigte Strahlung / 1000 × PR. Keine Berücksichtigung von Verschattung, Schnee, Batterieladung oder individueller Wechselrichter-Begrenzung. Nicht als garantierter Ertrag oder Netz-Einspeiseprognose verwenden.</div>';
-    return $html.$this->dwFooter($stationName,$stationId,$forecastStamp,$warnStamp,$warnOK,true).'</div>';
-}
+    // Die bisherige Prognose-/Modellberechnung bleibt unveraendert. Nur die Anzeige wird neu gruppiert.
+    $start = (int)($pvRows[0]['ts'] ?? (int)(ceil(time()/3600)*3600));
+    $tomorrow = strtotime('tomorrow 00:00:00');
+    $dayAfter = strtotime('tomorrow 00:00:00 +1 day');
+    $energy24 = $this->dwSumFuture($pvRows, 'pv_kwh', $start, $start+86400);
+    $todayRest = $this->dwSumFuture($pvRows, 'pv_kwh', $start, $tomorrow);
+    $tomorrowEnergy = $this->dwSumFuture($pvRows, 'pv_kwh', $tomorrow, $dayAfter);
+    $energy7 = $this->dwSumFuture($pvRows, 'pv_kwh', $start, $start+7*86400);
+    $nextPV = $pvRows[0]['pv_kwh'] ?? null;
+    $nextGTI = $pvRows[0]['gti_wm2'] ?? null;
 
+    // Die Tagesgrafik zeigt wie zuvor sieben Kalendertage, heute nur die restlichen Stunden.
+    // Die Kennzahl "168 Stunden" ist davon absichtlich getrennt.
+    $days = [];
+    $maxDaily = 0.0;
+    $week = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+    for ($i=0; $i<7; $i++) {
+        $t = $this->dwPvToday(time(), $i);
+        $from = max($start, $t);
+        $next = $this->dwPvToday(time(), $i+1);
+        $total = $this->dwSumFuture($pvRows, 'pv_kwh', $from, $next);
+        $icon = $this->dwSumFuture($pvRows, 'pv_icon_kwh', $from, $next);
+        $ecmwf = $this->dwSumFuture($pvRows, 'pv_ecmwf_kwh', $from, $next);
+        if ($total !== null) $maxDaily = max($maxDaily, $total);
+        $days[] = [
+            'label' => $i===0 ? 'Heute' : $week[(int)date('w', $t)],
+            'date' => date('d.m.', $t),
+            'total' => $total, 'icon' => $icon, 'ecmwf' => $ecmwf,
+        ];
+    }
+
+    $iconFresh = (bool)($info['icon']['fresh'] ?? false);
+    $ecmwfFresh = (bool)($info['ecmwf']['fresh'] ?? false);
+    $cachedAfterError = (bool)($info['icon']['cached_after_error'] ?? false) ||
+                        (bool)($info['ecmwf']['cached_after_error'] ?? false);
+    $modelReady = $iconFresh || $ecmwfFresh;
+    $ready = $modelReady && $energy24 !== null;
+    $badgeText = !$modelReady ? 'Solarprognose nicht verfügbar' :
+        (!$ready ? 'Solarprognose unvollständig' :
+        ($cachedAfterError ? 'Solarprognose · Cache nach Abruffehler' : 'Solarprognose verfügbar'));
+    $badgeClass = !$ready ? ' is-missing' : ($cachedAfterError ? ' is-cache' : ' is-ready');
+    $sunIcon = '<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">' .
+        '<circle cx="12" cy="12" r="3.5"/><path d="M12 1.8v2.3M12 19.9v2.3M1.8 12h2.3M19.9 12h2.3M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M19.2 4.8l-1.6 1.6M6.4 17.6l-1.6 1.6"/></svg>';
+    $html = $this->dwCSS() . '<section class="dwx dwx-pvf" aria-label="PV-Ertragsprognose">' .
+        '<header class="dwx-pvf-head"><div class="dwx-pvf-brand"><span class="dwx-pvf-icon">'.$sunIcon.'</span>' .
+        '<div><h2>PV-Ertragsprognose</h2><div class="dwx-pvf-sub">' . $this->dwEsc($this->setting('DW_ORT')) .
+        ' · ICON-D2 / ECMWF · geneigte Modulfläche (GTI)</div></div></div>' .
+        '<div class="dwx-pvf-headside"><span class="dwx-pvf-params">'.$this->dwPvSpecs(true).'</span>' .
+        '<span class="dwx-pvf-badge'.$badgeClass.'">'.$this->dwEsc($badgeText).'</span></div></header>';
+
+    if (!$modelReady) {
+        $html .= '<div class="dwx-errorbox">Noch keine aktuellen ICON-/ECMWF-Solarwerte vorhanden. ' .
+            'PV-Ertrag kann nicht seriös geschätzt werden. Prüfe den Modellabruf bzw. die Open-Meteo-Lizenz.</div>';
+    } elseif (!$ready) {
+        $html .= '<div class="dwx-errorbox">Die Vorhersage für die nächsten 24 Stunden ist unvollständig. ' .
+            'Es wird ausdrücklich kein Ersatzwert für fehlende Stunden angezeigt.</div>';
+    }
+
+    // Alle sechs bisherigen Hauptkennzahlen bleiben sichtbar, aber in einem ruhigeren Layout.
+    $html .= '<section class="dwx-pvf-metrics" aria-label="PV-Kennzahlen">' .
+        '<div class="dwx-pvf-hero"><span class="dwx-pvf-caption">Ertrag · nächste 24 Stunden</span>' .
+        '<strong>'.$this->dwFmt($energy24,1).' <small>kWh</small></strong>' .
+        '<span class="dwx-pvf-hint">Erwartete PV-Erzeugung</span></div>' .
+        '<div class="dwx-pvf-trio">' .
+        '<div class="dwx-pvf-mini"><span>Heute noch</span><strong>'.$this->dwFmt($todayRest,1).' <small>kWh</small></strong></div>' .
+        '<div class="dwx-pvf-mini"><span>Morgen</span><strong>'.$this->dwFmt($tomorrowEnergy,1).' <small>kWh</small></strong></div>' .
+        '<div class="dwx-pvf-mini"><span>Nächste 168 h</span><strong>'.$this->dwFmt($energy7,1).' <small>kWh</small></strong></div>' .
+        '</div></section>' .
+        '<div class="dwx-pvf-facts" aria-label="Werte für die kommende Stunde">' .
+        '<div><span>Ø PV-Leistung · nächste Stunde*</span><strong>'.$this->dwFmt($nextPV,2).' <small>kW</small></strong></div>' .
+        '<div><span>Einstrahlung Modulfläche · nächste Stunde*</span><strong>'.$this->dwFmt($nextGTI,0).' <small>W/m²</small></strong></div>' .
+        '</div>';
+    if ($energy24 !== null && $energy7 === null) {
+        $html .= '<div class="dwx-notice">Für 7 Tage fehlen Modellstunden (z. B. ECMWF nicht verfügbar). Die 7-Tage-Summe wird bewusst nicht als 0 angezeigt.</div>';
+    }
+
+    $html .= '<section class="dwx-pvf-days" aria-label="PV-Ertrag nach Kalendertagen">' .
+        '<div class="dwx-pvf-sectionhead"><h3>Ertrag nach Tagen</h3><span>Heute ab jetzt · Werte in kWh</span></div>' .
+        '<div class="dwx-pvf-scroll"><div class="dwx-pvf-bars">';
+    foreach ($days as $day) {
+        $total = $day['total'];
+        $height = $total===null ? 0 : ($maxDaily>0 ? round(max(0, $total)/$maxDaily*100,1) : 0);
+        $caption = $day['label'].' '.$day['date'].' · Prognose '.$this->dwFmt($total,1).' kWh' .
+            ' · ICON-D2 '.$this->dwFmt($day['icon'],1).' kWh · ECMWF '.$this->dwFmt($day['ecmwf'],1).' kWh';
+        $html .= '<div class="dwx-pvf-day'.($total===null?' is-missing':'').($day['label']==='Heute'?' is-today':'').'" title="'.$this->dwEsc($caption).'">' .
+            '<div class="dwx-pvf-dayvalue">'.$this->dwFmt($total,1).' <small>kWh</small></div>' .
+            '<div class="dwx-pvf-plot"><div class="dwx-pvf-gridline"></div>' .
+            '<div class="dwx-pvf-bar" style="height:'.$height.'%"></div></div>' .
+            '<div class="dwx-pvf-dayname">'.$this->dwEsc($day['label']).'</div><div class="dwx-pvf-date">'.$this->dwEsc($day['date']).'</div></div>';
+    }
+    $html .= '</div></div><p class="dwx-pvf-daynote">Die Grafik zeigt sieben Kalendertage; heute nur die verbleibenden Prognosestunden. ' .
+        'Unvollständige Modellabdeckung wird als „–“ angezeigt.</p></section>';
+
+    // Alle Informationen der bisherigen Kachel bleiben per nativen Details erhalten.
+    $html .= '<details class="dwx-pvf-details"><summary>ICON-D2 / ECMWF · Tageswerte im Detail <span aria-hidden="true">⌄</span></summary>' .
+        '<div class="dwx-pvf-tablewrap"><table class="dwx-pvf-table"><thead><tr><th>Tag</th><th>PV-Prognose</th><th>ICON-D2</th><th>ECMWF</th></tr></thead><tbody>';
+    foreach ($days as $day) {
+        $html .= '<tr><th>'.$this->dwEsc($day['label'].' '.$day['date']).'</th>' .
+            '<td>'.$this->dwFmt($day['total'],1).' kWh</td>' .
+            '<td>'.$this->dwFmt($day['icon'],1).' kWh</td>' .
+            '<td>'.$this->dwFmt($day['ecmwf'],1).' kWh</td></tr>';
+    }
+    $html .= '</tbody></table></div></details>' .
+        '<details class="dwx-pvf-details"><summary>Globalstrahlung, Anlagenparameter & Berechnung <span aria-hidden="true">⌄</span></summary>' .
+        '<div class="dwx-pvf-detailinner">' .
+        $this->dwChartBlock($joined,'ghi','Globalstrahlung – nächste 24 h','W/m² horizontal · MOSMIX / ICON / ECMWF') .
+        '<p class="dwx-pvf-method"><strong>PV-Anlagenparameter:</strong> '.$this->dwPvSpecs().'</p>' .
+        '<p class="dwx-pvf-method">* Momentanleistung als Mittelwert der kommenden Prognosestunde aus einem ' .
+        '1-Stunden-Energieintervall angenähert. Modell: kWp × geneigte Strahlung / 1000 × PR. ' .
+        'Keine Berücksichtigung von Verschattung, Schnee, Batterieladung oder individueller Wechselrichter-Begrenzung. ' .
+        'Nicht als garantierter Ertrag oder Netz-Einspeiseprognose verwenden.</p>' .
+        '</div></details>';
+    return $html . $this->dwFooter($stationName,$stationId,$forecastStamp,$warnStamp,$warnOK,true) . '</section>';
+}
 
 private function dwCompareHtml(array $joined, array $pvRows, array $warnings, bool $warnOK, int $warnStamp,
     string $stationName, string $stationId, int $forecastStamp, array $info, array $cmp,

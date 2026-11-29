@@ -21,6 +21,7 @@ jobs:
           php tests/test_week_layout.php
           php tests/test_hourly_layout.php
           php tests/test_warning_layout.php
+          php tests/test_pv_layout.php
           php tests/test_outdoor_temperature.php
           php tests/test_weather_icons.php
       - name: Test dashboard navigation (without a browser or Internet)

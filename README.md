@@ -2,6 +2,15 @@
 
 **GitHub-installierbare Modulbibliothek für IP-Symcon ≥ 8.1**. Überführt das bisherige DWD-MOSMIX/PV-Skript V3.5 in eine Instanz mit konfigurierbaren Eigenschaften, eigenem WebHook, Timersteuerung und von anderen Instanzen getrennten Daten.
 
+## Neu ab 1.1.17: PV-Ertragsprognose im reduzierten Design
+
+- Die vierte Kachel „PV-Ertragsprognose“ verwendet jetzt eine kompakte Hauptkennzahl für den Ertrag der nächsten 24 Stunden, daneben Rest heute, morgen und die rollierenden nächsten 168 Stunden.
+- PV-Leistung und geneigte Einstrahlung der kommenden Prognosestunde bleiben direkt sichtbar. Die Ertragsprognosen für die nächsten sieben **Kalendertage** sind als goldene Säulen mit Tageszahlen dargestellt und auf mobilen Geräten horizontal scrollbar.
+- Die ICON-D2-/ECMWF-Tageswerte und die bisherige Globalstrahlungs-Grafik sowie sämtliche Anlagenparameter/Methodenhinweise bleiben über native aufklappbare Detailbereiche verfügbar. Keine Berechnung oder Datenquelle entfällt.
+- Standort und alle Anlagenparameter stammen aus der jeweiligen Modulinstanz; es gibt keine fest eingetragenen Musterwerte. Ungültige bzw. unvollständige Modellstunden erscheinen als „–“, nie als künstlicher Nullertrag.
+- Die Darstellung ist identisch in der Einzelkachel und in der interaktiven Hauptkachel. Die übrigen sechs Kacheln und die Wetter-/PV-Datenverarbeitung sind unverändert.
+- HTML-Vorschau enthält **simulierte Daten**, keine Live-Ertragsprognose.
+
 ## Neu ab 1.1.16: DWD-Wetterwarnungen im reduzierten Design
 
 - Die dritte Kachel „Wetterwarnungen“ übernimmt das dunkle Today-Weather-Layout. Warnstufen behalten ihre bisherigen Farbgruppen (Vorabinformation/Blau/Gelb-Rot/Violett).

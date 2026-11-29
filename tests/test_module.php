@@ -106,6 +106,7 @@ foreach (['DWD_FORECAST_TIME','DWD_ICON_TIME','DWD_ECMWF_TIME','DWD_WARNING_TIME
 SetValue($mod->GetIDForIdent('DWD_WARN_VALID'),true);
 SetValue($mod->GetIDForIdent('DWD_CACHE_WARNINGS'),'[]');
 $mod->MeasureTick();
+must(str_contains((string)GetValue($mod->GetIDForIdent('DWD_KACHEL_PV')),'dwx-pvf-bars'),'PV-Ertragsprognose nutzt neues Balken-Layout');
 must((bool)GetValue($mod->GetIDForIdent('DWD_PV_LEISTUNG_24H_VALID')),'Simulierte 24h PV-Daten freigegeben');
 must((int)GetValue($mod->GetIDForIdent('DWD_PV_24H_QUALITAET'))===1,'Simulierte Prognose mit Qualitaet 1');
 $hourly=json_decode(GetValue($mod->GetIDForIdent('DWD_PV_LEISTUNG_24H_JSON')),true);

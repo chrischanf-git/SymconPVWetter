@@ -26,3 +26,12 @@ Bei Automationen **beide** Variablen prüfen: `DWD_AUSSENTEMP_IST_VALID` muss `t
 ## Update von Modul V1.1.13 auf V1.1.14
 
 Dateien im vorhandenen GitHub-Repository aktualisieren, Modul in IP-Symcon updaten. Keine Neuinstallation und keine Konfigurationsänderung nötig. Einzig die Kopfzeilen-Angabe zur Zahl gültiger Sensoren und der bisherige 24h-Detailklappbereich werden entfernt. Der Sensor-Popup bleibt unverändert, Modellvergleich und PV-Automationsvariablen bleiben bestehen.
+
+## Aktualisierung auf 1.1.17 (PV-Ertragsprognose)
+
+Reines UI-Update der vierten Kachel. Vorhandene Modulinstanzen, Einstellungen, Daten-Caches,
+PV-Lernhistorie und Objekt-IDs bleiben erhalten. Das GitHub-Repository wie gewohnt aktualisieren;
+es ist weder eine neue Instanz noch eine erneute Sensorauswahl erforderlich.
+
+Die PV-Tageswerte nach ICON-D2/ECMWF und das Globalstrahlungsdiagramm sind weiterhin
+in der PV-Kachel vorhanden, jedoch in nativen aufklappbaren Bereichen.
