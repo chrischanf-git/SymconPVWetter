@@ -498,10 +498,16 @@ class DWDWeather extends IPSModuleStrict
         $vDaily     = $this->dwVar($categoryID, 'DWD_KACHEL_7T', '01 · Wettervorhersage (7 Tage)', 3, true);
         $vHourly    = $this->dwVar($categoryID, 'DWD_KACHEL_24H', '02 · Wetterdiagramme (24 Stunden)', 3, true);
         $vWarning   = $this->dwVar($categoryID, 'DWD_KACHEL_WARN', '03 · Wetterwarnungen', 3, true);
-        $vPvTile    = $this->dwVar($categoryID, 'DWD_KACHEL_PV', '04 · PV-Ertragsprognose', 3, true);
+        $vPvTile    = $this->dwVar($categoryID, 'DWD_KACHEL_PV', '04 · PV-Prognose (Ertrag & Leistung)', 3, true);
         $vCompare   = $this->dwVar($categoryID, 'DWD_KACHEL_MODELLE', '05 · Wettermodelle im Vergleich', 3, true);
         $vReality   = $this->dwVar($categoryID, 'DWD_KACHEL_PV_IST', '06 · PV-Prognose und Ist-Vergleich', 3, true);
-        $vPvPowerTile=$this->dwVar($categoryID,'DWD_KACHEL_PV_LEISTUNG_24H','07 · PV-Leistungsprognose (24 Stunden)',3,true);
+        // Legacy tile is kept for existing links, but it is not a separate
+        // selectable tile anymore. New installations create six tiles only.
+        $oldPowerTile = @IPS_GetObjectIDByIdent('DWD_KACHEL_PV_LEISTUNG_24H', $categoryID);
+        $vPvPowerTile = $oldPowerTile === false ? 0 : $this->dwVar(
+            $categoryID, 'DWD_KACHEL_PV_LEISTUNG_24H',
+            'Alt · PV-Leistung (in der PV-Prognose enthalten)', 3, true, true
+        );
 
         $vNowTemp   = $this->dwVar($categoryID, 'DWD_TEMP_1H', 'Temperatur nächste Stunde (°C)', 2);
         $this->dwVar($categoryID, 'DWD_AUSSENTEMP_IST_C', 'Außentemperatur Mittelwert (°C)', 2);
@@ -1220,20 +1226,27 @@ class DWDWeather extends IPSModuleStrict
             $this->dwSetIfDifferent($vHourly,$this->dwHourlyHtml($joined,$warnings,$warnOK,$warnStamp,$stationName,$stationId,$mosStamp,$errors['mos'],
                 ['ICON-D2'=>$info['icon'],'ECMWF'=>$info['ecmwf']], $hookPath,$controlToken,$hookReady,$vHourly));
             $this->dwSetIfDifferent($vWarning,$this->dwWarningHtml($warnings,$warnOK,$warnStamp));
-            $pvRendered=$this->dwPvHtml($pvRows,$joined,$warnings,$warnOK,$warnStamp,$stationName,$stationId,$mosStamp,$info);
+            $pvRendered=$this->dwPvHtml($pvRows,$joined,$warnings,$warnOK,$warnStamp,$stationName,$stationId,$mosStamp,$info,[
+                'series'=>$powerSeries, 'summary'=>$powerSummary, 'reading'=>$obsReading,
+                'factor'=>$powerFactor, 'quality'=>$pvQuality, 'info'=>$info,
+            ]);
             if($pvQuality['code']===2) {
                 $insert='<div class="dwx-notice"><strong>Wetterdaten eingeschraenkt:</strong> '.$this->dwEsc($pvQuality['details']).'. Die 24h-Leistungsprognose bleibt verfuegbar (Qualitaet 2).</div>';
                 $needle='<div class="dwx-footer">'; $place=strrpos($pvRendered,$needle);
                 if($place!==false) $pvRendered=substr_replace($pvRendered,$insert,$place,0);
             }
-            // Den vorhandenen PV-Kachel-Inhalt unveraendert lassen und einen Ist-Block anhaengen.
+            // Messwerte unterhalb der kombinierten Ertrags- und Leistungskachel einblenden.
             // Der Block steht vor dem letzten schliessenden DIV der Kachel.
             $pos=strrpos($pvRendered,'<div class="dwx-footer">');
             if($pos!==false) $pvRendered=substr_replace($pvRendered,$this->dwPVMeasuredInline($reality),$pos,0);
             $this->dwSetIfDifferent($vPvTile,$pvRendered);
             $this->dwSetIfDifferent($vReality,$this->dwPVRealityHtml($reality,$warnings,$warnOK,$warnStamp));
             $this->dwSetIfDifferent($vCompare,$this->dwCompareHtml($joined,$pvRows,$warnings,$warnOK,$warnStamp,$stationName,$stationId,$mosStamp,$info,$cmp, $hookPath,$controlToken,$hookReady,$scriptID));
-            $this->dwSetIfDifferent($vPvPowerTile,$this->dwPVPowerHtml($powerSeries,$powerSummary,$obsReading,$powerFactor,$warnings,$warnOK,$warnStamp,$info,$pvQuality));
+            // Existing links to the old power tile continue receiving data.
+            // New installations do not register this redundant HTML variable.
+            if ($vPvPowerTile > 0) {
+                $this->dwSetIfDifferent($vPvPowerTile,$this->dwPVPowerHtml($powerSeries,$powerSummary,$obsReading,$powerFactor,$warnings,$warnOK,$warnStamp,$info,$pvQuality));
+            }
             $sourceLabels=['mos'=>'MOSMIX','icon'=>'ICON-D2','ecmwf'=>'ECMWF'];
             $statusParts=[];
             foreach($sourceLabels as $source=>$title) {
@@ -1264,8 +1277,9 @@ class DWDWeather extends IPSModuleStrict
     }
 
     /**
-     * Acht Originalkacheln: sieben Webinhalt-Variablen einzeln nutzbar und
-     * eine native, interaktive Hauptkachel direkt auf dieser Modulinstanz.
+     * Sechs aktive Einzelkacheln, plus eine native, interaktive Hauptkachel.
+     * Ein bestehender alter PV-Leistungs-Webinhalt bleibt als verborgenes
+     * Legacy-Objekt erhalten, wird aber nicht erneut angelegt.
      * Die Hauptkachel verwendet die bereits gerenderten Einzelansichten.
      * Keine doppelte Wetter- oder PV-Berechnung und keine Kopie der Fachlogik.
      */
@@ -1364,10 +1378,12 @@ class DWDWeather extends IPSModuleStrict
                 'description'=>!$warnValid ? 'Warnstatus derzeit nicht verifiziert' : ($warnCount ? 'Amtliche Warnungen für das gewählte Gebiet' : 'Keine aktiven amtlichen Warnungen'),
                 'footer'=>'DWD WarnWetter', 'warnLevel'=>$warnLevel,
                 'ident'=>'DWD_KACHEL_WARN'],
-            ['key'=>'pv','title'=>'PV-Ertragsprognose','shortTitle'=>'PV-Ertrag','icon'=>'☼',
+            ['key'=>'pv','title'=>'PV-Prognose · Ertrag & Leistung','shortTitle'=>'PV-Prognose','icon'=>'☼',
                 'metric'=>$pvValid ? $reading($this->dashboardValue('DWD_PV_24_KWH'),1) : '–',
-                'unit'=>'kWh nächste 24 h','description'=>$reading($this->setting('DW_PV_KWP'),1).' kWp · '.$this->setting('DW_PV_TILT').'° · Azimut '.$this->setting('DW_PV_AZIMUTH').'°',
-                'footer'=>'Ertrag heute · morgen · 7 Tage','ident'=>'DWD_KACHEL_PV'],
+                'unit'=>'kWh nächste 24 h','description'=>$reading($this->setting('DW_PV_KWP'),1).' kWp · '.
+                    ($pvPowerValid ? 'nächste volle Stunde '.$reading($this->dashboardValue('DWD_PV_LEISTUNG_NAECHSTE_STUNDE_W'),0).' W' : 'PV-Leistungsdaten nicht freigegeben'),
+                'footer'=>'Ertrag & Leistung · 7 Tage / 24 h',
+                'spark'=>$pvPowerValid ? $powerSpark : [],'ident'=>'DWD_KACHEL_PV'],
             ['key'=>'models','title'=>'Wettermodelle im Vergleich','shortTitle'=>'Modelle','icon'=>'≋',
                 'metric'=>$sourceCount.' / '.$configuredSources,
                 'unit'=>'Modelle verfügbar','description'=>'MOSMIX'.($this->setting('DW_OM_ENABLE') ? ' · ICON-D2 · ECMWF' : ''),
@@ -1377,12 +1393,6 @@ class DWDWeather extends IPSModuleStrict
                 'unit'=>'kWh heute erzeugt',
                 'description'=>$measured ? 'Aktuell: '.$reading($this->dashboardValue('DWD_PV_IST_LEISTUNG_KW'),2).' kW' : 'PV-Messwerte fehlen oder sind veraltet',
                 'footer'=>'Messwerte · Lernfaktor · Historie','ident'=>'DWD_KACHEL_PV_IST'],
-            ['key'=>'power','title'=>'PV-Leistung · 24 Stunden','shortTitle'=>'PV-Leistung','icon'=>'ϟ',
-                'metric'=>$pvPowerValid ? $reading($this->dashboardValue('DWD_PV_LEISTUNG_NAECHSTE_STUNDE_W'),0) : '–',
-                'unit'=>'W nächste Stunde',
-                'description'=>$pvPowerValid ? 'Maximum: '.$reading($this->dashboardValue('DWD_PV_LEISTUNG_MAX_24H_W'),0).' W · Qualität '.(int)$this->dashboardValue('DWD_PV_24H_QUALITAET',0) : 'Keine für Automationen gültige Leistungsprognose',
-                'footer'=>'24 Stundenwerte · Automationsstatus','spark'=>$pvPowerValid ? $powerSpark : [],
-                'ident'=>'DWD_KACHEL_PV_LEISTUNG_24H'],
         ];
         foreach ($items as &$item) {
             $item['html'] = (string)$this->dashboardValue($item['ident'], '');

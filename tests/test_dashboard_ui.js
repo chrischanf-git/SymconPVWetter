@@ -13,7 +13,7 @@ class Element {
  click(){assert(this.events.click,'event handler missing');this.events.click()}
 }
 const dom=new Map();for(const id of ['dwm-root','dwm-location','dwm-stamp','dwm-quality','dwm-refresh','dwm-alert','dwm-overview','dwm-detail','dwm-back','dwm-detailtitle','dwm-tabs','dwm-content','dwm-initial'])dom.set(id,new Element(id));
-const items=['week','hour','warnings','pv','models','reality','power'].map((key,i)=>({key,title:'Kachel '+(i+1),shortTitle:'K'+i,icon:'•',metric:'10',unit:'kWh',description:key,footer:'Test',html:key==='week'?'<section class="dwx"><div class="dwx-weekgrid">Original week</div></section>':'<div class="dwx">Original '+key+'</div>',spark:i===0?[1,4,2]:[]}));
+const items=['week','hour','warnings','pv','models','reality'].map((key,i)=>({key,title:'Kachel '+(i+1),shortTitle:'K'+i,icon:'•',metric:'10',unit:'kWh',description:key,footer:'Test',html:key==='week'?'<section class="dwx"><div class="dwx-weekgrid">Original week</div></section>':'<div class="dwx">Original '+key+'</div>',spark:i===0?[1,4,2]:[]}));
 const payload={configured:true,location:'Beispielstadt',updated:'28.11.2026 14:22 Uhr',quality:'Wetter bereit',items};
 dom.get('dwm-initial').textContent=JSON.stringify(payload);
 const invoked=[];
@@ -22,7 +22,7 @@ const context=vm.createContext({
  requestAction:(ident,value)=>invoked.push([ident,value]),console,JSON,Math,Number,Array,String,setTimeout:()=>1,clearTimeout:()=>{},
 });
 vm.runInContext(match[1],context);
-assert.strictEqual(dom.get('dwm-overview').children.length,7,'seven cards');
+assert.strictEqual(dom.get('dwm-overview').children.length,6,'six cards');
 assert(dom.get('dwm-overview').children[0].className.includes('dwm-week-feature'),'week as full-width featured day strip');
 assert(dom.get('dwm-overview').children[0].children[0].innerHTML.includes('dwx-weekgrid'),'week card embeds actual single-tile renderer');
 dom.get('dwm-overview').children[0].children[1].click();
@@ -31,8 +31,9 @@ dom.get('dwm-back').click();
 assert.strictEqual(dom.get('dwm-location').textContent,'Beispielstadt','location variable');
 dom.get('dwm-overview').children[3].click();
 assert(dom.get('dwm-detail').classes.has('active'),'detail visible');
-assert.strictEqual(dom.get('dwm-tabs').children.length,7,'seven switch tabs');
+assert.strictEqual(dom.get('dwm-tabs').children.length,6,'six switch tabs');
 assert(dom.get('dwm-content').innerHTML.includes('Original pv'),'selected tile content');
+vm.runInContext("choose('power')",context);assert.strictEqual(dom.get('dwm-detailtitle').textContent,'Kachel 4','old power view opens merged PV forecast');
 // Simulate click on Today in the embedded 7-day tile, from any active view.
 let prevented=0;
 dom.get('dwm-root').events.click({

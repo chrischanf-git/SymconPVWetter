@@ -18,4 +18,4 @@ $mod->SetTestProperty('DW_AUSSENTEMP_SENSOREN', json_encode([
 $mod->ApplyChanges();
 $mod->MeasureTick();
 file_put_contents(__DIR__ . '/../dashboard_preview_demo.html', $mod->GetVisualizationTile());
-echo "Dashboard preview 1.1.15 with demo sensors created\n";
+echo "Dashboard preview 1.1.18 with six tiles created\n";

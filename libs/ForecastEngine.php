@@ -873,6 +873,27 @@ private function dwCSS(): string
 .dwx-pvf-method{font-size:11px;color:#a4adb8;line-height:1.6;margin:10px 0 0}
 .dwx-pvf-method strong{color:#d8dfeb}
 .dwx-pvf .dwx-footer{font-size:10px;padding-top:11px;border-top:1px solid #333941;margin-top:15px}
+
+/* 1.1.18: combined PV yield and hourly power in one compact tile. */
+.dwx-pvcp{margin-top:17px}
+.dwx-pvcp-heading{margin-bottom:8px}
+.dwx-pvcp-quality{border:1px solid #424951;background:#252a30;color:#d1d8df;font-size:10px;border-radius:5px;padding:4px 8px}
+.dwx-pvcp-quality.is-ok{color:#aee1bb;background:#1c3026;border-color:#416d54}
+.dwx-pvcp-quality.is-cache{color:#ecd29b;background:#352b1f;border-color:#806838}
+.dwx-pvcp-quality.is-invalid{color:#efaaa0;background:#422a29;border-color:#80514b}
+.dwx-pvcp-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 9px}
+.dwx-pvcp-metric{display:flex;flex-direction:column;gap:5px;min-width:0;background:#1d2226;border:1px solid #363d42;border-radius:6px;padding:10px 11px}
+.dwx-pvcp-metric span{font-size:10px;color:#a8b2bb;line-height:1.35}
+.dwx-pvcp-metric strong{font-size:21px;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:720;color:#ebedef;letter-spacing:-.035em}
+.dwx-pvcp-metric strong small{font-size:10px;color:#abb8c2;font-weight:450;letter-spacing:0}
+.dwx-pvcp-chart{margin:10px 0 13px}
+.dwx-pvcp-chart .dwx-chart-scroll{padding:7px 4px 0}
+.dwx-pvcp-chart .dwx-chart-scroll svg{min-width:650px}
+.dwx-pvcp-secondary .dwx-pvcp-metric{padding:8px 10px}
+.dwx-pvcp-secondary .dwx-pvcp-metric strong{font-size:17px}
+@media(max-width:760px){.dwx-pvcp-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dwx-pvcp-metric strong{font-size:19px}}
+@media(max-width:370px){.dwx-pvcp-metric{padding:8px 8px}.dwx-pvcp-metric strong{font-size:18px}.dwx-pvcp-secondary .dwx-pvcp-metric strong{font-size:16px}}
+
 @media(max-width:760px){
  .dwx.dwx-pvf{padding:14px 12px}
  .dwx-pvf-headside{align-items:flex-start;width:100%;flex-direction:row;flex-wrap:wrap;justify-content:space-between}
@@ -1874,7 +1895,7 @@ private function dwPvToday(int $time, int $offset=0): int
 
 
 private function dwPvHtml(array $pvRows, array $joined, array $warn, bool $warnOK, int $warnStamp,
-    string $stationName, string $stationId, int $forecastStamp, array $info): string
+    string $stationName, string $stationId, int $forecastStamp, array $info, ?array $powerData = null): string
 {
     // Die bisherige Prognose-/Modellberechnung bleibt unveraendert. Nur die Anzeige wird neu gruppiert.
     $start = (int)($pvRows[0]['ts'] ?? (int)(ceil(time()/3600)*3600));
@@ -1921,7 +1942,7 @@ private function dwPvHtml(array $pvRows, array $joined, array $warn, bool $warnO
         '<circle cx="12" cy="12" r="3.5"/><path d="M12 1.8v2.3M12 19.9v2.3M1.8 12h2.3M19.9 12h2.3M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M19.2 4.8l-1.6 1.6M6.4 17.6l-1.6 1.6"/></svg>';
     $html = $this->dwCSS() . '<section class="dwx dwx-pvf" aria-label="PV-Ertragsprognose">' .
         '<header class="dwx-pvf-head"><div class="dwx-pvf-brand"><span class="dwx-pvf-icon">'.$sunIcon.'</span>' .
-        '<div><h2>PV-Ertragsprognose</h2><div class="dwx-pvf-sub">' . $this->dwEsc($this->setting('DW_ORT')) .
+        '<div><h2>PV-Prognose · Ertrag &amp; Leistung</h2><div class="dwx-pvf-sub">' . $this->dwEsc($this->setting('DW_ORT')) .
         ' · ICON-D2 / ECMWF · geneigte Modulfläche (GTI)</div></div></div>' .
         '<div class="dwx-pvf-headside"><span class="dwx-pvf-params">'.$this->dwPvSpecs(true).'</span>' .
         '<span class="dwx-pvf-badge'.$badgeClass.'">'.$this->dwEsc($badgeText).'</span></div></header>';
@@ -1948,6 +1969,11 @@ private function dwPvHtml(array $pvRows, array $joined, array $warn, bool $warnO
         '<div><span>Ø PV-Leistung · nächste Stunde*</span><strong>'.$this->dwFmt($nextPV,2).' <small>kW</small></strong></div>' .
         '<div><span>Einstrahlung Modulfläche · nächste Stunde*</span><strong>'.$this->dwFmt($nextGTI,0).' <small>W/m²</small></strong></div>' .
         '</div>';
+    // One PV tile for both energy and hourly power. The same hourly data are
+    // still published separately as numeric automation variables and JSON.
+    if ($powerData !== null) {
+        $html .= $this->dwPVIntegratedPowerHtml($powerData);
+    }
     if ($energy24 !== null && $energy7 === null) {
         $html .= '<div class="dwx-notice">Für 7 Tage fehlen Modellstunden (z. B. ECMWF nicht verfügbar). Die 7-Tage-Summe wird bewusst nicht als 0 angezeigt.</div>';
     }
@@ -1989,6 +2015,93 @@ private function dwPvHtml(array $pvRows, array $joined, array $warn, bool $warnO
         'Nicht als garantierter Ertrag oder Netz-Einspeiseprognose verwenden.</p>' .
         '</div></details>';
     return $html . $this->dwFooter($stationName,$stationId,$forecastStamp,$warnStamp,$warnOK,true) . '</section>';
+}
+
+
+/**
+ * Visible power preview inside the energy forecast. Extra KPIs and the full
+ * 24-hour model table stay available through a native details section.
+ * This is presentation only: no changes to data sources, PV learning or
+ * automation validity checks.
+ */
+private function dwPVIntegratedPowerHtml(array $data): string
+{
+    $series = $data['series'] ?? [];
+    $summary = $data['summary'] ?? [];
+    $reading = $data['reading'] ?? [];
+    $quality = $data['quality'] ?? [];
+    $info = $data['info'] ?? [];
+    $factor = (float)($data['factor'] ?? 1.0);
+    $full = array_slice($series, 1, 24);
+    $code = (int)($quality['code'] ?? 0);
+    $powerOK = $code > 0 && (bool)($summary['valid'] ?? false);
+    $status = $code === 1 ? 'Daten aktuell' : ($code === 2 ? 'Cache / Ersatzmodell' : 'Keine Automationsfreigabe');
+    $statusClass = $code === 1 ? ' is-ok' : ($code === 2 ? ' is-cache' : ' is-invalid');
+    $fmt = fn(mixed $v, int $digits): string => $this->dwFmt($powerOK ? $v : null, $digits);
+    $actualW = isset($reading['power']) && is_numeric($reading['power'])
+        ? round((float)$reading['power'] * 1000) : null;
+    $html = '<section class="dwx-pvcp" aria-label="PV-Leistungsprognose 24 Stunden">' .
+        '<div class="dwx-pvf-sectionhead dwx-pvcp-heading"><h3>PV-Leistung · nächste 24 Stunden</h3>' .
+        '<span class="dwx-pvcp-quality'.$statusClass.'">'.$this->dwEsc($status).'</span></div>' .
+        '<div class="dwx-pvcp-metrics">' .
+        '<div class="dwx-pvcp-metric"><span>Leistung live (Messung)</span><strong>'.$this->dwFmt($actualW,0).' <small>W</small></strong></div>' .
+        '<div class="dwx-pvcp-metric"><span>Aktuelle Stunde (Ø Prognose)</span><strong>'.$fmt($summary['current_hour_mean_w'] ?? null,0).' <small>W</small></strong></div>' .
+        '<div class="dwx-pvcp-metric"><span>Nächste volle Stunde (Ø)</span><strong>'.$fmt($summary['next_full_hour_mean_w'] ?? null,0).' <small>W</small></strong></div>' .
+        '<div class="dwx-pvcp-metric"><span>Maximum nächste 24 h (Ø)</span><strong>'.$fmt($summary['peak_full_hours_w'] ?? null,0).' <small>W</small></strong></div>' .
+        '</div>';
+    if (!$powerOK) {
+        $html .= '<div class="dwx-errorbox">Stündliche PV-Leistungsprognose nicht vollständig oder nicht aktuell. ' .
+            'Automationen nicht freigegeben; die Messung oben ist davon unabhängig.</div>';
+    } elseif ($code === 2) {
+        $html .= '<div class="dwx-notice">Prognose nutzbar, aber eingeschränkte Datenqualität: ' .
+            $this->dwEsc((string)($quality['details'] ?? 'Cache / Ersatzmodell')).'.</div>';
+    }
+    $html .= '<div class="dwx-pvcp-chart">' .
+        '<div class="dwx-chart-head"><h3>Erwartete Leistung im Tagesverlauf</h3><span>24 volle Stunden · Watt im Stundenmittel</span></div>' .
+        '<div class="dwx-chart-scroll">' .
+        ($powerOK ? $this->dwPVPowerSvg($full) :
+            '<div class="dwx-muted">Keine gültige Leistungsreihe vorhanden.</div>') .
+        '</div><div class="dwx-legend"><span><i style="background:#eabb62"></i>Prognose</span>' .
+        '<span><i style="background:#56d6b5"></i>ICON-D2</span>' .
+        '<span><i style="background:#87abfa"></i>ECMWF IFS</span></div></div>';
+    $html .= '<details class="dwx-pvf-details"><summary>Stundenwerte, Kurzfrist-Ertrag &amp; Automationsstatus ' .
+        '<span aria-hidden="true">⌄</span></summary><div class="dwx-pvf-detailinner">' .
+        '<div class="dwx-pvcp-metrics dwx-pvcp-secondary">' .
+        '<div class="dwx-pvcp-metric"><span>Ertrag nächste 3 h ab jetzt</span><strong>'.$fmt($summary['rolling_3h_kwh'] ?? null,2).' <small>kWh</small></strong></div>' .
+        '<div class="dwx-pvcp-metric"><span>Ertrag nächste 6 h ab jetzt</span><strong>'.$fmt($summary['rolling_6h_kwh'] ?? null,2).' <small>kWh</small></strong></div>' .
+        '<div class="dwx-pvcp-metric"><span>Ertrag nächste 24 h ab jetzt</span><strong>'.$fmt($summary['rolling_24h_kwh'] ?? null,2).' <small>kWh</small></strong></div>' .
+        '<div class="dwx-pvcp-metric"><span>PV-Lernfaktor</span><strong>'.$this->dwFmt($factor,3).' <small>×</small></strong></div></div>' .
+        '<p class="dwx-pvf-method">Automationsqualität: '.(int)$code.' (0 = gesperrt, 1 = normal, 2 = eingeschränkt). ' .
+        'Vollständige Stunden: '.(int)($summary['full_hours_available'] ?? 0).'/24. ' .
+        'Bei fehlender Freigabe immer <code>DWD_PV_LEISTUNG_24H_VALID</code> prüfen; ' .
+        'Nullwerte in Automationsvariablen können auch ungültige Daten bedeuten.</p>' .
+        '<div class="dwx-hourtable"><table><thead><tr><th>Zeitraum</th><th>Prognose</th><th>ICON-D2</th><th>ECMWF</th><th>Quelle</th></tr></thead><tbody>';
+    foreach ($full as $row) {
+        $label = date('D d.m. H:i', (int)$row['start_ts']).'–'.date('H:i', (int)$row['end_ts']);
+        $label = str_replace(['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+            ['Mo','Di','Mi','Do','Fr','Sa','So'], $label);
+        $forecast = $powerOK ? ($row['forecast_power_w'] ?? null) : null;
+        $icon = $powerOK ? ($row['icon_power_w'] ?? null) : null;
+        $ecmwf = $powerOK ? ($row['ecmwf_power_w'] ?? null) : null;
+        $html .= '<tr><td>'.$this->dwEsc($label).'</td>' .
+            '<td class="dwx-solar">'.$this->dwFmt($forecast,0).' W</td>' .
+            '<td>'.$this->dwFmt($icon,0).' W</td>' .
+            '<td>'.$this->dwFmt($ecmwf,0).' W</td>' .
+            '<td class="dwx-source">'.$this->dwEsc((string)($row['source'] ?? 'keine Daten')).'</td></tr>';
+    }
+    $modelStamp = max((int)($info['icon']['ts'] ?? 0),(int)($info['ecmwf']['ts'] ?? 0));
+    $html .= '</tbody></table></div>' .
+        '<p class="dwx-pvf-method">Watt = prognostiziertes Stundenmittel; nicht gleich Ladeüberschuss. ' .
+        'Die laufende Stunde ist oben separat. 3/6/24-h-Energie ab jetzt ist anteilig berechnet, ' .
+        'und die Tages-/7-Tage-Ertragsprognose verwendet Kalendergrenzen. ' .
+        'Berechnung: GTI × '.$this->dwFmt($this->setting('DW_PV_KWP'),1).' kWp × PR ' .
+        $this->dwFmt($this->setting('DW_PV_PR')*100,0).' % × Lernfaktor '.$this->dwFmt($factor,3) .
+        ($this->setting('DW_PV_AC_LIMIT_W')>0
+            ? ' · AC-Limit '.$this->dwFmt($this->setting('DW_PV_AC_LIMIT_W'),0).' W' : '') .
+        '. Keine berücksichtigte Verschattung, Schneelast, Hauslast oder Batterieladung. ' .
+        'Stand Modellabruf: '.($modelStamp ? date('d.m. H:i',$modelStamp).' Uhr' : 'unbekannt').'.</p>' .
+        '</div></details></section>';
+    return $html;
 }
 
 private function dwCompareHtml(array $joined, array $pvRows, array $warnings, bool $warnOK, int $warnStamp,

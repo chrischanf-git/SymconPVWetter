@@ -39,4 +39,26 @@ $missing=$ref->invoke($mod,array_slice($rows,0,24),$joined,[],false,0,'O013','O0
 $check(str_contains($missing,'Solarprognose nicht verfügbar')&&str_contains($missing,'Noch keine aktuellen'),'Missing forecast notice');
 $check(str_contains($missing,'Für 7 Tage fehlen Modellstunden')&&str_contains($missing,'–'),'Seven days missing not zero');
 $check(!str_contains($missing,'22,5 kWp'),'No hardcoded installed power');
+$now=time();
+$makeSeries=new ReflectionMethod($mod,'dwPVPowerSeries');
+$powerSeries=$makeSeries->invoke($mod,$rows,1.0,$now);
+$makeSummary=new ReflectionMethod($mod,'dwPVPowerSummary');
+$powerSummary=$makeSummary->invoke($mod,$powerSeries,$now);
+$combined=$ref->invoke($mod,$rows,$joined,[],true,$now,'O013','O013',$now,$info,[
+    'series'=>$powerSeries,'summary'=>$powerSummary,
+    'reading'=>['power'=>3.8], 'factor'=>1.0,
+    'quality'=>['code'=>1,'details'=>'OK'],'info'=>$info
+]);
+$check(str_contains($combined,'PV-Prognose · Ertrag &amp; Leistung'),'Merged title');
+$check(str_contains($combined,'dwx-pvf-bars')&&str_contains($combined,'dwx-pvcp-chart'),'Both charts in one tile');
+$check(str_contains($combined,'3.800')&&str_contains($combined,'Leistung live'),'Live power kept');
+$check(str_contains($combined,'Stundenwerte, Kurzfrist-Ertrag')&&substr_count($combined,'class="dwx-solar"')===24,'24 model rows preserved');
+$check(str_contains($combined,'PV-Lernfaktor')&&str_contains($combined,'3 h ab jetzt'),'Rolling energy and factor preserved');
+$check(str_contains($combined,'Globalstrahlung')&&str_contains($combined,'ICON-D2 / ECMWF · Tageswerte'),'Existing energy details preserved');
+$invalid=$ref->invoke($mod,$rows,$joined,[],false,$now,'O013','O013',$now,$info,[
+    'series'=>$powerSeries,'summary'=>$powerSummary,
+    'reading'=>['power'=>3.8], 'factor'=>1.0,
+    'quality'=>['code'=>0,'details'=>'invalid'],'info'=>$info
+]);
+$check(str_contains($invalid,'Keine Automationsfreigabe')&&str_contains($invalid,'Keine gültige Leistungsreihe'),'Safety: no stale power chart when invalid');
 echo "PV layout tests: PASS\n";

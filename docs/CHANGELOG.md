@@ -1,3 +1,10 @@
+## 1.1.18 (29.11.2026)
+
+- PV-Ertragsprognose und PV-Leistungsprognose zur einzigen aktiven **PV-Prognose-Kachel** verbunden. Leistungskurve, Live-PV, Stromertrag und 7-Tage-Balken direkt sichtbar; 24-Stunden-Tabelle, Modellvergleich und Automationsqualitaet aufklappbar.
+- Hauptkachel von sieben auf sechs waehlbare Bereiche reduziert und Grid angepasst. Alter `power`-Navigationskey zeigt auf `pv`.
+- Fuer neue Instanzen nur noch sechs HTML-Kachelvariablen. Bestehende PV-Leistungs-HTML-Variable bleibt mit identischer ID verborgen und wird fuer alte Links weiter aktualisiert; **keine Loeschung oder Aenderung von 24 Watt-Automationsvariablen oder PV-Lerndaten**.
+- Kein Eingriff in Datenabruf, Modellqualitaet oder Prognoseformeln.
+
 ## 1.1.17 (29.11.2026)
 
 - Kachel 4 (PV-Ertragsprognose) in den einheitlichen reduzierten Dark-Mode-Stil überführt.

@@ -65,13 +65,13 @@ must(count($mod->hooks)===1,'Eindeutiger Hook');
 must(count($mod->timers)===6,'Sechs Module-Timer');
 must($mod->GetIDForIdent('DWD_KACHEL_7T')>0,'7-Tage-HTML-Variable erstellt');
 must($mod->GetIDForIdent('DWD_KACHEL_WARN')>0,'Warnungskachel erstellt');
-must($mod->GetIDForIdent('DWD_KACHEL_PV_LEISTUNG_24H')>0,'PV-Stundenkachel erstellt');
+must(IPS_GetObjectIDByIdent('DWD_KACHEL_PV_LEISTUNG_24H',9001)===false,'Keine doppelte PV-Leistungs-HTML-Kachel in neuen Instanzen');
 $dashboard=$mod->GetVisualizationTile();
 must(str_contains($dashboard,'dwm-overview'),'Interaktive Hauptkachel vorhanden');
 must(str_contains($dashboard,'function handleMessage(message)'),'Live-Nachrichten via HTML-SDK');
 must(str_contains($dashboard,'DashboardRefresh'),'Manuelle Dashboard-Aktion nur via HTML-SDK');
 must(str_contains($dashboard,'7-Tage-Wetter'),'7 Tage als Waehleintrag');
-foreach (['DWD_KACHEL_7T','DWD_KACHEL_24H','DWD_KACHEL_WARN','DWD_KACHEL_PV','DWD_KACHEL_MODELLE','DWD_KACHEL_PV_IST','DWD_KACHEL_PV_LEISTUNG_24H'] as $ident) {
+foreach (['DWD_KACHEL_7T','DWD_KACHEL_24H','DWD_KACHEL_WARN','DWD_KACHEL_PV','DWD_KACHEL_MODELLE','DWD_KACHEL_PV_IST'] as $ident) {
     must($mod->GetIDForIdent($ident)>0,'Einzelkachel bleibt erhalten: '.$ident);
 }
 must($mod->GetIDForIdent('DWD_PV_LEISTUNG_24H_VALID')>0,'Gueltigkeitsvariable erstellt');
@@ -118,17 +118,23 @@ must(str_contains($weekHtml,'dwd_view=hour&amp;dwd_key='.$hourViewKey),'Heute-Sp
 must(substr_count($weekHtml,'data-dwm-nav="hour"')===1,'Nur heute verlinkt');
 $payload=$mod->lastVisualizationPayload;
 must(is_array($payload),'Dashboard erhielt Symcon-Nachricht nach Messung');
-must(count($payload['items'])===7,'Hauptkachel hat exakt sieben auswählbare Ansichten');
+must(count($payload['items'])===6,'Hauptkachel hat exakt sechs auswählbare Ansichten');
 foreach ($payload['items'] as $item) {
     must(str_contains($item['html'], 'dwx'), 'Hauptkachel uebernimmt dieselbe vollstaendige Einzelansicht: '.$item['key']);
-    $ids=['week'=>'DWD_KACHEL_7T','hour'=>'DWD_KACHEL_24H','warnings'=>'DWD_KACHEL_WARN','pv'=>'DWD_KACHEL_PV','models'=>'DWD_KACHEL_MODELLE','reality'=>'DWD_KACHEL_PV_IST','power'=>'DWD_KACHEL_PV_LEISTUNG_24H'];
+    $ids=['week'=>'DWD_KACHEL_7T','hour'=>'DWD_KACHEL_24H','warnings'=>'DWD_KACHEL_WARN','pv'=>'DWD_KACHEL_PV','models'=>'DWD_KACHEL_MODELLE','reality'=>'DWD_KACHEL_PV_IST'];
     must($item['html']===(string)GetValue($mod->GetIDForIdent($ids[$item['key']])), 'Detailinhalt ist bitgenau gleich Einzelkachel: '.$item['key']);
 }
 must($payload['location']==='Niederdorf / Erzgebirge (09366)','Hauptkachel verwendet Ortsnamen der Instanz');
-$powerCards=array_values(array_filter($payload['items'], static fn($x)=>$x['key']==='power'));
-must(count($powerCards)===1 && count($powerCards[0]['spark'])===24, 'Hauptkachel zeigt Leistungsprognose als 24-Punkte-Kurve');
+$pvCards=array_values(array_filter($payload['items'], static fn($x)=>$x['key']==='pv'));
+must(count($pvCards)===1 && count($pvCards[0]['spark'])===24, 'Kombinierte PV-Kachel zeigt Leistungskurve in der Hauptuebersicht');
+must(!in_array('power',array_column($payload['items'],'key'),true),'Keine doppelte PV-Leistung im Hauptmenue');
+$combined=(string)GetValue($mod->GetIDForIdent('DWD_KACHEL_PV'));
+must(str_contains($combined,'PV-Leistung · nächste 24 Stunden'),'PV-Leistung und Ertrag in EINER Kachel');
+must(str_contains($combined,'dwx-pvcp-chart') && str_contains($combined,'dwx-pvf-bars'),'Stundenverlauf und Tagesertrag in derselben Kachel');
+must(str_contains($combined,'Stundenwerte, Kurzfrist-Ertrag') && str_contains($combined,'PV-Lernfaktor'),'Stundentabelle und Lernwert weiter abrufbar');
+must(substr_count($combined,'<td class="dwx-solar">')===24,'24 Werte im Detail integriert');
 $keys=array_column($payload['items'],'key');
-must($keys===['week','hour','warnings','pv','models','reality','power'],'Reihenfolge der sieben Kacheln stabil');
+must($keys===['week','hour','warnings','pv','models','reality'],'Reihenfolge der sechs Kacheln stabil');
 must(str_contains($mod->GetVisualizationTile(),'Niederdorf / Erzgebirge'),'Hauptkachel initialisiert mit Live-Ort');
 try {$mod->RequestAction('foo', true); throw new RuntimeException('Ungültige Aktion wurde angenommen');}
 catch (InvalidArgumentException $e) {must(str_contains($e->getMessage(),'Unbekannte'),'Unbekannte Dashboard-Aktion abgewiesen');}
@@ -180,6 +186,21 @@ must($second->ImportLegacy()===2,'Altdaten einmalig importiert');
 must(str_contains((string)GetValue($second->GetIDForIdent('DWD_PV_IST_STATE_JSON')),'2026-11-20'),'PV-Historie erhalten');
 try {$second->ImportLegacy(); throw new RuntimeException('Zweiter Import haette scheitern muessen');}
 catch (RuntimeException $e) {must(str_contains($e->getMessage(),'bereits importiert'),'Import nur einmal');}
+// Migration: old PV power HTML variable is not deleted and receives updates,
+// but it is hidden and not listed in the six active views.
+$legacy=new DWDWeather(9003);
+$legacyVar=IPS_CreateVariable(3);
+IPS_SetParent($legacyVar,9003);
+IPS_SetIdent($legacyVar,'DWD_KACHEL_PV_LEISTUNG_24H');
+IPS_SetName($legacyVar,'07 · PV-Leistungsprognose');
+SetValue($legacyVar,'Legacy content');
+foreach ($required as $key=>$value) $legacy->SetTestProperty($key,$value);
+$legacy->ApplyChanges();
+must($legacy->GetIDForIdent('DWD_KACHEL_PV_LEISTUNG_24H')===$legacyVar,'Legacy-ID unveraendert');
+must(($GLOBALS['mockObjects'][$legacyVar]['Hidden']??false)===true,'Legacy-HTML-Tile verborgen statt geloescht');
+must(count((new ReflectionMethod($legacy,'dashboardPayload'))->invoke($legacy)['items'])===6,'Legacy-Instanz zeigt nur sechs Kacheln');
+$legacy->MeasureTick();
+must(str_contains((string)GetValue($legacyVar),'PV-Leistungsprognose'),'Legacy-Verknuepfung erhaelt weiter Power-HTML');
 echo "Alle Mock-Tests bestanden.\n";
 
 ob_end_flush();

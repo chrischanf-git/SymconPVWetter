@@ -28,10 +28,9 @@ button:focus-visible{outline:2px solid #f3c976;outline-offset:3px}
 .dwm-card[data-key="week"]{grid-column:span 12}
 .dwm-card[data-key="hour"]{grid-column:span 5}
 .dwm-card[data-key="warnings"]{grid-column:span 3}
-.dwm-card[data-key="pv"]{grid-column:span 5}
-.dwm-card[data-key="models"]{grid-column:span 4}
-.dwm-card[data-key="reality"]{grid-column:span 5}
-.dwm-card[data-key="power"]{grid-column:span 7}
+.dwm-card[data-key="pv"]{grid-column:span 4}
+.dwm-card[data-key="models"]{grid-column:span 5}
+.dwm-card[data-key="reality"]{grid-column:span 7}
 .dwm-cardhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .dwm-title{font-size:13px;font-weight:650;letter-spacing:-.01em;color:#e9ebed}
 .dwm-symbol{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;height:30px;width:30px;background:#24282d;border-radius:6px;border:1px solid #333b40;color:#f3cb80;font-size:16px}
@@ -95,7 +94,7 @@ button:focus-visible{outline:2px solid #f3c976;outline-offset:3px}
     <nav class="dwm-tabs" id="dwm-tabs" aria-label="Kachel wechseln"></nav>
     <div class="dwm-content" id="dwm-content"></div>
   </section>
-  <div class="dwm-foot"><span>Sieben Einzelkacheln bleiben separat in IP-Symcon verfügbar.</span><span>Daten: DWD MOSMIX · optional ICON-D2 / ECMWF</span></div>
+  <div class="dwm-foot"><span>Sechs Einzelkacheln sind separat in IP-Symcon verfügbar.</span><span>Daten: DWD MOSMIX · optional ICON-D2 / ECMWF</span></div>
 </main>
 <script type="application/json" id="dwm-initial">__DWD_DASHBOARD_DATA__</script>
 <script>
@@ -139,6 +138,7 @@ function renderTabs(){
  });
 }
 function choose(key){
+ if(key==='power')key='pv'; // Upgrade of old selected dashboard view.
  if(key===null||!dashboardState.items.some(i=>i.key===key)){
    selectedKey=null;$('dwm-overview').classList.remove('hidden');$('dwm-detail').classList.remove('active');return;
  }

@@ -2,6 +2,15 @@
 
 **GitHub-installierbare Modulbibliothek für IP-Symcon ≥ 8.1**. Überführt das bisherige DWD-MOSMIX/PV-Skript V3.5 in eine Instanz mit konfigurierbaren Eigenschaften, eigenem WebHook, Timersteuerung und von anderen Instanzen getrennten Daten.
 
+## Neu ab 1.1.18: PV-Ertrag und PV-Leistung in EINER Kachel
+
+- **Einzelkachel `DWD_KACHEL_PV` = PV-Prognose (Ertrag & Leistung).** Oben: kWh naechste 24 h, Rest heute, morgen, naechste 168 h, prognostizierte Stundenleistung und Einstrahlung. Darunter: **24-h-Leistungsdiagramm in Watt**, gemessene Live-PV-Leistung, aktuell/naechste Stunde und Maximum. Anschliessend die goldene 7-Tage-Ertragsgrafik.
+- Alle bisherigen Informationen der Leistungsansicht bleiben in **"Stundenwerte, Kurzfrist-Ertrag & Automationsstatus"**: 3/6/24-h-Energie ab jetzt, Lernfaktor, Modellqualitaet, 24-stuendige Watt-Tabelle (ICON-D2 / ECMWF), Quellenangabe und Berechnungshinweise. Die ICON-/ECMWF-Tageswerte und Globalstrahlung der Ertragsansicht bleiben in ihren bestehenden Detailbereichen.
+- Die Hauptkachel bietet jetzt **sechs** waehlbare Ansichten. Es gibt keinen gesonderten Menuepunkt "PV-Leistung" mehr. Die Hauptkachel nutzt denselben HTML-Inhalt wie `DWD_KACHEL_PV`.
+- **Neue Instanzen erstellen nur sechs HTML-Einzelkacheln.** Bei vorhandenen Instanzen wird `DWD_KACHEL_PV_LEISTUNG_24H` **nicht geloescht**, sondern aus der normalen Objektauswahl ausgeblendet. Bestehende Verknuepfungen/IDs koennen weiter verwendet werden; fuer eine einzige sichtbare Kachel die alte Verknuepfung in der Visualisierung entfernen. Das alte HTML wird weiterhin aktualisiert.
+- **Unveraendert**: 24 Watt-Automationsvariablen, `DWD_PV_LEISTUNG_24H_VALID`, `DWD_PV_24H_QUALITAET`, PV-Lernhistorie, Standort, Anlage, Timer, Wetterdatenabruf und alle fuenf anderen Kacheln.
+- Die HTML-Vorschau verwendet simulierte Daten, kein Live-Wetter. Die Version wurde mit PHP-Modultests und Browser-Screenshots geprueft; ein Live-Test in IP-Symcon ist noch offen.
+
 ## Neu ab 1.1.17: PV-Ertragsprognose im reduzierten Design
 
 - Die vierte Kachel „PV-Ertragsprognose“ verwendet jetzt eine kompakte Hauptkennzahl für den Ertrag der nächsten 24 Stunden, daneben Rest heute, morgen und die rollierenden nächsten 168 Stunden.
@@ -103,9 +112,9 @@ Die anderen sechs Kacheln und alle PV-Berechnungen sind unverändert. Die neue W
 
 ## Neu ab Version 1.1.0: Zwei unabhängige Anzeigeformen
 
-**Hauptkachel:** Die **DWD-Wetter-und-PV-Modulinstanz selbst** ist jetzt eine interaktive Kachel in der IP-Symcon-Kachelvisualisierung (HTML-SDK). In der Übersicht stehen sieben kompakte Karten mit echten, aktuellen Werten. Ein Klick auf eine Karte öffnet innerhalb derselben Hauptkachel ihre vollständige Einzelansicht. Über die Register am oberen Rand kann zwischen den sieben Ansichten gewechselt werden; mit „Übersicht“ geht es zurück. Die gewählte Ansicht bleibt auch beim zyklischen Update geöffnet. Eine manuelle Aktualisierung läuft über die sichere HTML-SDK-Aktion, nicht über ein neues ungeschütztes WebHook.
+**Hauptkachel:** Die **DWD-Wetter-und-PV-Modulinstanz selbst** ist jetzt eine interaktive Kachel in der IP-Symcon-Kachelvisualisierung (HTML-SDK). In der Übersicht stehen sechs kompakte Karten mit echten, aktuellen Werten. Ein Klick auf eine Karte öffnet innerhalb derselben Hauptkachel ihre vollständige Einzelansicht. Über die Register am oberen Rand kann zwischen den sechs Ansichten gewechselt werden; mit „Übersicht“ geht es zurück. Die gewählte Ansicht bleibt auch beim zyklischen Update geöffnet. Eine manuelle Aktualisierung läuft über die sichere HTML-SDK-Aktion, nicht über ein neues ungeschütztes WebHook.
 
-**Einzelkacheln:** Alle sieben bereits existierenden `DWD_KACHEL_*`-HTML-Variablen bleiben erhalten und können **auch allein** in die Symcon-Visualisierung gelegt werden. Dazu im Objektbaum die betreffende Statusvariable anzeigen oder eine Verknüpfung in einer Visualisierungskategorie anlegen. Es ist kein zweites Wettermodul nötig. Die Modulinstanz/Links und die sieben Variablen können auch gleichzeitig in unterschiedlichen Kategorien/Visualisierungen verwendet werden.
+**Einzelkacheln:** Sechs aktive `DWD_KACHEL_*`-HTML-Variablen werden angeboten; eine vorhandene alte PV-Leistungsvariable bleibt verborgen erhalten und können **auch allein** in die Symcon-Visualisierung gelegt werden. Dazu im Objektbaum die betreffende Statusvariable anzeigen oder eine Verknüpfung in einer Visualisierungskategorie anlegen. Es ist kein zweites Wettermodul nötig. Die Modulinstanz/Links und die sieben Variablen können auch gleichzeitig in unterschiedlichen Kategorien/Visualisierungen verwendet werden.
 
 Die vollständigen Einzelansichten werden **nur einmal im Modul gerendert** und von der Hauptkachel übernommen. Deshalb sind in der Hauptkachel keine Tabellen, Werte, Quellenhinweise oder Warninformationen verloren, sondern lediglich auf einer eigenen Ebene erreichbar. Die Übersicht fasst die wichtigsten Werte zusammen und zeigt bei fehlenden oder ungültigen Prognosen einen Strich statt eines erfundenen Werts. Die Hauptkachel erhält dieselben Aktualisierungen wie die Einzelkacheln; keine separaten Wetterdatenabrufe.
 
@@ -118,10 +127,10 @@ Die vollständigen Einzelansichten werden **nur einmal im Modul gerendert** und 
 | 7 Tage | `DWD_KACHEL_7T` | `dwDailyHtml` |
 | 24 Stunden | `DWD_KACHEL_24H` | `dwHourlyHtml` |
 | Warnungen | `DWD_KACHEL_WARN` | `dwWarningHtml` |
-| PV-Ertrag | `DWD_KACHEL_PV` | `dwPvHtml` |
+| PV-Prognose: Ertrag & Leistung | `DWD_KACHEL_PV` | `dwPvHtml` + `dwPVIntegratedPowerHtml` |
 | Modelle | `DWD_KACHEL_MODELLE` | `dwCompareHtml` |
 | PV-Istvergleich | `DWD_KACHEL_PV_IST` | `dwPVRealityHtml` |
-| PV-Leistung | `DWD_KACHEL_PV_LEISTUNG_24H` | `dwPVPowerHtml` |
+| Alte PV-Leistung (nur Bestandsinstanzen, verborgen) | `DWD_KACHEL_PV_LEISTUNG_24H` | `dwPVPowerHtml` |
 
 Das Grundlayout und die Navigation der Hauptkachel befinden sich separat in `DWDWeather/dashboard.html`. Wir können so Schritt für Schritt **Design und Inhalte einer Einzelkachel anpassen** und die Hauptkachel übernimmt dieselbe Ansicht automatisch.
 
@@ -132,10 +141,9 @@ Das Grundlayout und die Navigation der Hauptkachel befinden sich separat in `DWD
 | 01 · Wettervorhersage (7 Tage) | MOSMIX, Tageswerte, anklickbarer DWD-Warnstatus |
 | 02 · Wetterdiagramme (24 Stunden) | Temperatur, Regen, Sonnenschein, Strahlung, 2-Stunden-Tabelle, Warn-Link |
 | 03 · Wetterwarnungen | Amtliche Warnungen für konfigurierbares Warngebiet, Warnfarben und Aktualitätsstatus |
-| 04 · PV-Ertragsprognose | 24 h, morgen, 7 Tage; Standort-/Anlagenwerte aus der Instanz |
+| 04 · PV-Prognose (Ertrag & Leistung) | kWh heute/morgen/7 Tage, Leistung W fuer 24 h, Modellqualitaet, Stundenwerte |
 | 05 · Wettermodelle im Vergleich | MOSMIX, ICON-D2, ECMWF; Button für manuellen Abruf |
 | 06 · PV-Prognose und Ist-Vergleich | Tages-/Gesamtertrag, PV-Leistung, Historie und Lernfaktor |
-| 07 · PV-Leistungsprognose (24 Stunden) | Stündliche Wattwerte, 3/6/24-h-kWh, Modellqualität |
 
 Alle Kacheln verwenden Schwarz/Dunkelgrau und kleinere Eckradien; Wetterwarnungen behalten ihre Warnfarben. Der Ortsname kommt aus `DW_ORT` im Konfigurationsformular.
 
@@ -146,7 +154,7 @@ Alle Kacheln verwenden Schwarz/Dunkelgrau und kleinere Eckradien; Wetterwarnunge
 3. Änderungen auf dem Branch `main` committen. Eine ZIP-Datei **als einzelnes Repository-Asset** einzustellen genügt *nicht*; IP-Symcon braucht die Verzeichnisstruktur im Repository.
 4. In IP-Symcon die **Konsole → Kern-Instanzen → Modules (Module Control)** öffnen. Mit **+** die URL des Repositories hinzufügen, etwa `https://github.com/DEIN-NAME/symcon-dwd-weather-pv`.
 5. Über **Instanz hinzufügen** eine neue Geräteinstanz **`DWDWeather`** (Hersteller `DWD Wetter PV`) erstellen.
-6. Neue Instanz öffnen. Sie enthält **keine Standort-, PV- oder Messvariablen-Vorgaben**. Unter **Standort und Warnungen** auf **Standort auf Karte auswählen** klicken, den Ort markieren, dann **Standort aus Karte übernehmen und Daten ermitteln** anklicken. Die Suche läuft **nur nach dem Button-Klick**, nicht zyklisch. Anschließend das Formular neu öffnen, Ort, Koordinaten, Warngebiet und ungefähre Höhe kontrollieren. Wenn die Warnregion nicht eindeutig bestimmt werden konnte, die DWD-WarnCell-ID **manuell** ergänzen. Dann PV-Leistung, Neigung, Ausrichtung, PR, Messvariablen und Einheiten ausfüllen und **Übernehmen**. Erst dann werden sieben Statusvariablen für die einzelnen Kacheln, Mess-/Prognosewerte und eine Unterkategorie mit 24 Stundenwerten angelegt. Die Instanz selbst bietet zusätzlich die Hauptkachel an.
+6. Neue Instanz öffnen. Sie enthält **keine Standort-, PV- oder Messvariablen-Vorgaben**. Unter **Standort und Warnungen** auf **Standort auf Karte auswählen** klicken, den Ort markieren, dann **Standort aus Karte übernehmen und Daten ermitteln** anklicken. Die Suche läuft **nur nach dem Button-Klick**, nicht zyklisch. Anschließend das Formular neu öffnen, Ort, Koordinaten, Warngebiet und ungefähre Höhe kontrollieren. Wenn die Warnregion nicht eindeutig bestimmt werden konnte, die DWD-WarnCell-ID **manuell** ergänzen. Dann PV-Leistung, Neigung, Ausrichtung, PR, Messvariablen und Einheiten ausfüllen und **Übernehmen**. Erst dann werden sechs Statusvariablen für die einzelnen Kacheln, Mess-/Prognosewerte und eine Unterkategorie mit 24 Stundenwerten angelegt. Die Instanz selbst bietet zusätzlich die Hauptkachel an.
 7. **Hauptkachel:** die Modulinstanz als Kachel anzeigen. **Einzelkacheln:** die HTML-Variablen `DWD_KACHEL_*` einzeln einbinden oder verknüpfen. Im Formular, der Hauptkachel oder in Kachel 05 auf „Wetterdaten jetzt abrufen“ klicken. Der erste Abruf kann wegen der DWD-KMZ-Downloads etwas dauern.
 
 ### Ersteinrichtung ohne voreingetragene Werte (ab V1.0.3)

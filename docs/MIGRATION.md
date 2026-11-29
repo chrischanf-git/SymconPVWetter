@@ -1,3 +1,11 @@
+## Update 1.1.17 -> 1.1.18: Eine statt zwei PV-Prognosekacheln
+
+Die vorhandene `DWD_KACHEL_PV` bleibt **ID-stabil** und erhaelt zusaetzlich die 24-h-Leistungskurve, Live-/Stunden-/Maximalleistung, 24-Stunden-Watt-Tabelle, 3/6/24-h-Ertraege und Lernfaktor. Die Hauptkachel zeigt nur **sechs** Bereiche; "PV-Leistung" gibt es nicht mehr als eigenen Punkt.
+
+Die bisherige `DWD_KACHEL_PV_LEISTUNG_24H` wird bei vorhandenen Instanzen **verborgen, NICHT geloescht** und weiter aktualisiert (Kompatibilitaet fuer alte Verknuepfungen). Falls sie in der alten Visualisierung noch verlinkt ist, **entferne dort nur die alte Verknuepfung**; die Variable im Objektbaum nicht loeschen, wenn du IDs bewahren willst. Bei neuen Instanzen wird die alte Variable nicht mehr angelegt.
+
+Alle numerischen Watt-Variablen einschliesslich `DWD_PV_LEISTUNG_24H_VALID`, `DWD_PV_24H_QUALITAET`, `DWD_PV_LEISTUNG_H01_W` bis `H24_W` bleiben unveraendert. PV-Lernhistorie, Konfiguration und Cache werden nicht zurueckgesetzt.
+
 ## Update auf 1.1.16 – Warnungsdesign
 
 Das Update von V1.1.15 auf V1.1.16 ändert ausschließlich das Erscheinungsbild der DWD-Warnungskachel. Instanzkonfiguration, IDs der vorhandenen sieben Kacheln, PV-Lerndaten und WebHook-Adressen bleiben erhalten. Keine neue Instanz nötig. Nach dem GitHub-Update die Ansicht gegebenenfalls einmal neu laden.
