@@ -14,7 +14,7 @@ class DWDWeather extends IPSModuleStrict
 
     private const PREFIX = 'DWDW';
 
-    private const PROPERTY_TYPES = ['DW_MAP_LOCATION'=>'String', 'DW_ORT'=>'String', 'DW_LAT'=>'Float', 'DW_LON'=>'Float', 'DW_HOEHE_M'=>'Integer', 'DW_WARNCELL_ID'=>'String', 'DW_WARNGEBIET_NAME'=>'String', 'DW_STATION_MANUELL'=>'String', 'DW_FALLBACK_STATION'=>'String', 'DW_FALLBACK_NAME'=>'String', 'DW_TAGE'=>'Integer', 'DW_STUNDEN'=>'Integer', 'DW_PV_KWP'=>'Float', 'DW_PV_TILT'=>'Integer', 'DW_PV_AZIMUTH'=>'Integer', 'DW_PV_PR'=>'Float', 'DW_PV_AC_LIMIT_W'=>'Integer', 'DW_VISU_ID'=>'Integer', 'DW_MANUELL_MIN_ABSTAND_S'=>'Integer', 'DW_HTTP_TIMEOUT_S'=>'Integer', 'DW_HTTP_RETRY_PAUSE_MS'=>'Integer', 'DW_OM_ENABLE'=>'Boolean', 'DW_OM_API_KEY'=>'String', 'DW_OM_PRIVATE_USE_ONLY'=>'Boolean', 'DW_PV_ID_TAGESERTRAG'=>'Integer', 'DW_PV_ID_GESAMTERTRAG'=>'Integer', 'DW_PV_ID_LEISTUNG'=>'Integer', 'DW_PV_UNIT_TAGESERTRAG'=>'String', 'DW_PV_UNIT_GESAMTERTRAG'=>'String', 'DW_PV_UNIT_LEISTUNG'=>'String', 'DW_PV_LERN_MIN_TAGE'=>'Integer', 'DW_PV_HISTORIE_TAGE'=>'Integer', 'DW_PV_MESSINTERVALL_MIN'=>'Integer', 'DW_AUSSENTEMP_SENSOREN'=>'String'];
+    private const PROPERTY_TYPES = ['DW_MAP_LOCATION'=>'String', 'DW_ORT'=>'String', 'DW_LAT'=>'Float', 'DW_LON'=>'Float', 'DW_HOEHE_M'=>'Integer', 'DW_WARNCELL_ID'=>'String', 'DW_WARNGEBIET_NAME'=>'String', 'DW_STATION_MANUELL'=>'String', 'DW_FALLBACK_STATION'=>'String', 'DW_FALLBACK_NAME'=>'String', 'DW_TAGE'=>'Integer', 'DW_STUNDEN'=>'Integer', 'DW_PV_KWP'=>'Float', 'DW_PV_TILT'=>'Integer', 'DW_PV_AZIMUTH'=>'Integer', 'DW_PV_PR'=>'Float', 'DW_PV_AC_LIMIT_W'=>'Integer', 'DW_VISU_ID'=>'Integer', 'DW_MANUELL_MIN_ABSTAND_S'=>'Integer', 'DW_HTTP_TIMEOUT_S'=>'Integer', 'DW_HTTP_RETRY_PAUSE_MS'=>'Integer', 'DW_OM_ENABLE'=>'Boolean', 'DW_OM_API_KEY'=>'String', 'DW_OM_PRIVATE_USE_ONLY'=>'Boolean', 'DW_PV_ID_TAGESERTRAG'=>'Integer', 'DW_PV_ID_GESAMTERTRAG'=>'Integer', 'DW_PV_ID_LEISTUNG'=>'Integer', 'DW_PV_UNIT_TAGESERTRAG'=>'String', 'DW_PV_UNIT_GESAMTERTRAG'=>'String', 'DW_PV_UNIT_LEISTUNG'=>'String', 'DW_PV_LERN_MIN_TAGE'=>'Integer', 'DW_PV_HISTORIE_TAGE'=>'Integer', 'DW_PV_MESSINTERVALL_MIN'=>'Integer', 'DW_AUSSENTEMP_SENSOREN'=>'String', 'DW_PV_LIVE_MIN_S'=>'Integer', 'DW_PV_LIVE_DELTA_W'=>'Integer', 'DW_PV_LIVE_FORCE_S'=>'Integer', 'DW_PV_LIVE_DAY_S'=>'Integer', 'DW_PV_LIVE_TOTAL_S'=>'Integer'];
     // 0 in den erweiterten Feldern bedeutet: keine individuelle Vorgabe.
     // Die Betriebswerte gelten intern, ohne die Instanzkonfiguration vorzubelegen.
     private const INTERNAL_DEFAULTS = [
@@ -26,7 +26,13 @@ class DWDWeather extends IPSModuleStrict
         'DW_PV_LERN_MIN_TAGE' => 5,
         'DW_PV_HISTORIE_TAGE' => 120,
         'DW_PV_MESSINTERVALL_MIN' => 5,
+        'DW_PV_LIVE_MIN_S' => 5,
+        'DW_PV_LIVE_DELTA_W' => 50,
+        'DW_PV_LIVE_FORCE_S' => 30,
+        'DW_PV_LIVE_DAY_S' => 30,
+        'DW_PV_LIVE_TOTAL_S' => 60,
     ];
+    private const PV_LIVE_VM_UPDATE = 10603;
     private const OUTDOOR_BEGIN = '<!-- DWDW_OUTDOOR_BEGIN -->';
     private const OUTDOOR_END = '<!-- DWDW_OUTDOOR_END -->';
     private const OUTDOOR_MAX_AGE_SECONDS = 3600;
@@ -72,6 +78,12 @@ class DWDWeather extends IPSModuleStrict
         $this->RegisterPropertyInteger('DW_PV_HISTORIE_TAGE', 0);
         $this->RegisterPropertyInteger('DW_PV_MESSINTERVALL_MIN', 0);
         $this->RegisterPropertyString('DW_AUSSENTEMP_SENSOREN', '[]');
+        // 0 = interner Default: stromsparende, ereignisgesteuerte Anzeige.
+        $this->RegisterPropertyInteger('DW_PV_LIVE_MIN_S', 0);
+        $this->RegisterPropertyInteger('DW_PV_LIVE_DELTA_W', 0);
+        $this->RegisterPropertyInteger('DW_PV_LIVE_FORCE_S', 0);
+        $this->RegisterPropertyInteger('DW_PV_LIVE_DAY_S', 0);
+        $this->RegisterPropertyInteger('DW_PV_LIVE_TOTAL_S', 0);
         $this->RegisterPropertyInteger('LegacyCategoryID', 0);
         $this->RegisterAttributeString('ControlToken', '');
         $this->RegisterAttributeInteger('LastManual', 0);
@@ -79,11 +91,13 @@ class DWDWeather extends IPSModuleStrict
         $this->RegisterAttributeBoolean('LegacyImported', false);
         $this->RegisterAttributeString('ResolvedMapLocation', '');
         $this->RegisterAttributeString('ResolvedLocationSummary', '');
+        $this->RegisterAttributeString('PvLiveSubscriptions', '[]');
 
         $this->RegisterTimer('ForecastTimer', 0, 'DWDW_ForecastTick($_IPS[\'TARGET\']);');
         $this->RegisterTimer('WarningTimer', 0, 'DWDW_WarningTick($_IPS[\'TARGET\']);');
         $this->RegisterTimer('MeasureTimer', 0, 'DWDW_MeasureTick($_IPS[\'TARGET\']);');
         $this->RegisterTimer('OutdoorTempTimer', 0, 'DWDW_OutdoorTempTick($_IPS[\'TARGET\']);');
+        $this->RegisterTimer('PvLiveTimer', 0, 'DWDW_PvLiveTick($_IPS[\'TARGET\']);');
         $this->RegisterTimer('BootstrapTimer', 0, 'DWDW_BootTick($_IPS[\'TARGET\']);');
         $this->RegisterTimer('ManualTimer', 0, 'DWDW_ManualTick($_IPS[\'TARGET\']);');
         // Der eigene WebHook ist pro Instanz eindeutig und wird beim Loeschen freigegeben.
@@ -94,9 +108,11 @@ class DWDWeather extends IPSModuleStrict
     {
         parent::ApplyChanges();
         if (!$this->configurationValid()) {
-            foreach (['ForecastTimer', 'WarningTimer', 'MeasureTimer', 'OutdoorTempTimer', 'BootstrapTimer', 'ManualTimer'] as $timer) {
+            foreach (['ForecastTimer', 'WarningTimer', 'MeasureTimer', 'OutdoorTempTimer', 'PvLiveTimer', 'BootstrapTimer', 'ManualTimer'] as $timer) {
                 $this->SetTimerInterval($timer, 0);
             }
+            $this->dwPvLiveSubscriptions(false);
+            $this->SetBuffer('PvLiveState', '');
             $this->invalidateAutomationOutputs();
             $this->SetStatus(201);
             return;
@@ -105,6 +121,9 @@ class DWDWeather extends IPSModuleStrict
             $this->WriteAttributeString('ControlToken', bin2hex(random_bytes(32)));
         }
         $this->ids = $this->ensureVariables();
+        $this->dwPvLiveSubscriptions(true);
+        $this->SetTimerInterval('PvLiveTimer', 0);
+        $this->SetBuffer('PvLiveState', '');
         $this->RegisterHook($this->hookName());
         $fingerprint = hash('sha256', json_encode([
             $this->setting('DW_LAT'), $this->setting('DW_LON'), $this->setting('DW_HOEHE_M'),
@@ -777,6 +796,215 @@ class DWDWeather extends IPSModuleStrict
     public function ForecastTick(): void { $this->runCycle('forecast'); }
     public function WarningTick(): void { $this->runCycle('warn'); }
     public function MeasureTick(): void { $this->runCycle('measure'); }
+    public function PvLiveTick(): void { $this->dwPvLiveSync(true); }
+    /**
+     * Abonnement nur auf echte PV-Messvariablen, nie auf eigene Statusvariablen.
+     * Entfernt alte Registrierungen beim Umstellen der IDs oder Deaktivieren.
+     */
+    private function dwPvLiveSubscriptions(bool $enable): void
+    {
+        $prior = json_decode($this->ReadAttributeString('PvLiveSubscriptions'), true);
+        if (!is_array($prior)) $prior = [];
+        $wanted = [];
+        if ($enable) {
+            foreach (['DW_PV_ID_LEISTUNG','DW_PV_ID_TAGESERTRAG','DW_PV_ID_GESAMTERTRAG'] as $name) {
+                $id = (int)$this->setting($name);
+                if ($id > 0 && IPS_VariableExists($id)) $wanted[$id] = $id;
+            }
+        }
+        $prior = array_values(array_unique(array_map('intval', $prior)));
+        foreach ($prior as $old) {
+            if (!in_array($old, $wanted, true)) $this->UnregisterMessage($old, self::PV_LIVE_VM_UPDATE);
+        }
+        foreach ($wanted as $id) $this->RegisterMessage($id, self::PV_LIVE_VM_UPDATE);
+        $this->WriteAttributeString('PvLiveSubscriptions', json_encode(array_values($wanted)));
+    }
+
+    /** Kein zusaetzliches Polling der Wechselrichter: nur VM_UPDATE. */
+    public function MessageSink(int $TimeStamp, int $SenderID, int $Message, array $Data): void
+    {
+        if ($Message !== self::PV_LIVE_VM_UPDATE || !$this->configurationValid()) return;
+        if (!in_array($SenderID, [
+            (int)$this->setting('DW_PV_ID_LEISTUNG'),
+            (int)$this->setting('DW_PV_ID_TAGESERTRAG'),
+            (int)$this->setting('DW_PV_ID_GESAMTERTRAG')
+        ], true)) return;
+        $this->dwPvLiveSync(false);
+    }
+
+    /** Gleiche Plausibilitaet und Einheiten wie die PV-Lernfunktion. */
+    private function dwPvLiveValues(): array
+    {
+        $r = $this->dwPVGetReading(time());
+        return [
+            'power' => $r['power'] === null ? null : round((float)$r['power'], 4), // kW
+            'day' => $r['day'] === null ? null : round((float)$r['day'], 4),       // kWh
+            'total' => $r['total'] === null ? null : round((float)$r['total'], 4),
+        ];
+    }
+
+    /** Kleinformat fuer das HTML-SDK und die initiale Hauptkachel. */
+    private function dwPvLivePresentation(array $values): array
+    {
+        return [
+            'power_kw' => $values['power'],
+            'power_w' => $values['power'] === null ? null : round($values['power'] * 1000),
+            'day_kwh' => $values['day'],
+            'total_kwh' => $values['total'],
+        ];
+    }
+
+    /** Aktualisiert ausschliesslich markierte Zahlen, ohne SVG/Prognosen neu zu rendern. */
+    private function dwPvLivePatchHtml(string $html, array $values): string
+    {
+        $fields = $this->dwPvLivePresentation($values);
+        return (string)preg_replace_callback(
+            '~(<span data-dwd-live="(power_w|power_kw|day_kwh|total_kwh)" data-dwd-digits="([0-3])">)([^<]*)(</span>)~',
+            static function (array $match) use ($fields): string {
+                $value = $fields[$match[2]];
+                $printed = $value === null ? "\u{2013}" : number_format((float)$value, (int)$match[3], ',', '.');
+                return $match[1] . $printed . $match[5];
+            }, $html
+        );
+    }
+
+    /**
+     * Speicherzustand nur im RAM, keine Persistenz-Schreibzugriffe bei jeder
+     * PV-Meldung. Ein Einmal-Timer sendet zur naechsten faelligen Frist nach.
+     * HTML-Variablen werden hoechstens alle 30/60 s geschrieben.
+     */
+    private function dwPvLiveSync(bool $fromTimer): void
+    {
+        if (!$this->configurationValid()) {
+            $this->SetTimerInterval('PvLiveTimer', 0);
+            return;
+        }
+        $lock = 'DWDW_PVLIVE_' . $this->InstanceID;
+        if (!IPS_SemaphoreEnter($lock, 250)) {
+            // Bei seltenen konkurrierenden Updates spaeter nachziehen.
+            $this->SetTimerInterval('PvLiveTimer', 1000);
+            return;
+        }
+        try {
+            $now = microtime(true);
+            $state = json_decode($this->GetBuffer('PvLiveState'), true);
+            if (!is_array($state)) $state = [];
+            if ($fromTimer) {
+                $state['due'] = 0.0;
+                $this->SetTimerInterval('PvLiveTimer', 0);
+            }
+            $values = $this->dwPvLiveValues();
+            $sent = is_array($state['sent'] ?? null) ? $state['sent'] : [];
+            $change = [];
+            $nextDue = INF;
+            $min = (int)$this->setting('DW_PV_LIVE_MIN_S');
+            $force = max($min, (int)$this->setting('DW_PV_LIVE_FORCE_S'));
+            $delta = (int)$this->setting('DW_PV_LIVE_DELTA_W');
+            foreach (['power','day','total'] as $key) {
+                $new = $values[$key];
+                $prior = $sent[$key] ?? null;
+                $old = $prior['value'] ?? null;
+                $hasPrior = is_array($prior) && array_key_exists('value', $prior);
+                $changed = !$hasPrior || ($old === null xor $new === null) ||
+                    ($old !== null && $new !== null && abs((float)$new - (float)$old) > 0.00001);
+                if (!$changed) continue;
+                $seconds = $key === 'power' ? $min : ($key === 'day' ?
+                    (int)$this->setting('DW_PV_LIVE_DAY_S') : (int)$this->setting('DW_PV_LIVE_TOTAL_S'));
+                $lastAt = (float)($prior['at'] ?? 0.0);
+                $elapsed = $now - $lastAt;
+                $changedValidity = $hasPrior && ($old === null xor $new === null);
+                $largePower = $new !== null && $old !== null && abs(($new-$old)*1000) >= $delta;
+                if (!$hasPrior || $changedValidity ||
+                    ($elapsed >= $seconds && ($key !== 'power' || $largePower || $elapsed >= $force))) {
+                    $change[$key] = $new;
+                    $sent[$key] = ['value'=>$new,'at'=>$now];
+                } else {
+                    $deadline = $lastAt + $seconds;
+                    if ($key === 'power' && !$largePower) $deadline = $lastAt + $force;
+                    $nextDue = min($nextDue, $deadline);
+                }
+            }
+            if ($change !== []) {
+                $updates = [];
+                if (array_key_exists('power', $change)) {
+                    $updates['power_kw'] = $change['power'];
+                    $updates['power_w'] = $change['power'] === null ? null : round($change['power'] * 1000);
+                    if ($change['power'] !== null) {
+                        $id = @IPS_GetObjectIDByIdent('DWD_PV_IST_LEISTUNG_KW', $this->InstanceID);
+                        if ($id !== false) $this->dwSetIfDifferent((int)$id, round($change['power'], 3));
+                    }
+                }
+                foreach (['day'=>'day_kwh','total'=>'total_kwh'] as $key=>$name) {
+                    if (!array_key_exists($key, $change)) continue;
+                    $updates[$name] = $change[$key];
+                    if ($change[$key] !== null) {
+                        $id = @IPS_GetObjectIDByIdent(
+                            $key === 'day' ? 'DWD_PV_IST_HEUTE_KWH' : 'DWD_PV_IST_GESAMT_KWH', $this->InstanceID);
+                        if ($id !== false) $this->dwSetIfDifferent((int)$id, round($change[$key], 3));
+                    }
+                }
+                // Keine kompletten Kacheln, kein Wetter-Download, keine Lernberechnung.
+                $this->UpdateVisualizationValue(['type'=>'pv_live','values'=>$updates]);
+            }
+            $state['sent'] = $sent;
+            $tile = $state['tile'] ?? [];
+            $tileValues = $tile['values'] ?? [];
+            $tileChanged = false;
+            foreach ($values as $key=>$value) {
+                if (!array_key_exists($key, $tileValues) || $tileValues[$key] !== $value) {
+                    $tileChanged = true;
+                    break;
+                }
+            }
+            if ($tileChanged) {
+                $lastAt = (float)($tile['at'] ?? 0.0);
+                $elapsed = $now - $lastAt;
+                $powerDayChange = !array_key_exists('power',$tileValues) || !array_key_exists('day',$tileValues) ||
+                    $values['power'] !== $tileValues['power'] || $values['day'] !== $tileValues['day'];
+                $interval = $powerDayChange ? 30 : 60;
+                if ($elapsed >= $interval) {
+                    $this->dwPvLiveUpdateWebContents($values);
+                    $state['tile'] = ['at'=>$now,'values'=>$values];
+                } else {
+                    $nextDue = min($nextDue, $lastAt + $interval);
+                }
+            }
+            // Einen bereits laufenden Timer nicht durch jeden neuen VM_UPDATE
+            // auf einen spaeteren Zeitpunkt verschieben (wichtig bei 1-Hz-Quellen).
+            $scheduled = (float)($state['due'] ?? 0.0);
+            if (is_finite($nextDue)) {
+                if ($scheduled <= 0 || $nextDue < $scheduled - 0.1) {
+                    $delay = (int)max(250, ceil(($nextDue-$now)*1000));
+                    $this->SetTimerInterval('PvLiveTimer', $delay);
+                    $state['due'] = $now + $delay/1000;
+                }
+            } elseif ($scheduled > 0) {
+                $this->SetTimerInterval('PvLiveTimer', 0);
+                $state['due'] = 0.0;
+            }
+            $this->SetBuffer('PvLiveState', json_encode($state, JSON_THROW_ON_ERROR));
+        } catch (Throwable $e) {
+            $this->SetTimerInterval('PvLiveTimer', 1000);
+            $this->SendDebug('PV-Live', $e->getMessage(), 0);
+        } finally {
+            IPS_SemaphoreLeave($lock);
+        }
+    }
+
+    private function dwPvLiveUpdateWebContents(array $values): void
+    {
+        // Separate Webinhalt-Stringvariablen bekommen weiterhin eine gedrosselte
+        // Komplettwert-Uebertragung. Es erfolgt aber kein Neu-Rendering der Diagramme.
+        foreach (['DWD_KACHEL_PV', 'DWD_KACHEL_PV_IST', 'DWD_KACHEL_PV_LEISTUNG_24H'] as $ident) {
+            $id = @IPS_GetObjectIDByIdent($ident, $this->InstanceID);
+            if ($id === false) continue;
+            $current = (string)GetValue((int)$id);
+            if (!str_contains($current, 'data-dwd-live=')) continue;
+            $updated = $this->dwPvLivePatchHtml($current, $values);
+            if ($updated !== $current) $this->dwSetIfDifferent((int)$id, $updated);
+        }
+    }
+
     public function OutdoorTempTick(): void
     {
         if (!$this->configurationValid()) {
@@ -825,6 +1053,8 @@ class DWDWeather extends IPSModuleStrict
     private function runCycle(string $mode): void
     {
         if (!$this->configurationValid()) {
+            $this->dwPvLiveSubscriptions(false);
+            $this->SetBuffer('PvLiveState', '');
             $this->invalidateAutomationOutputs();
             $this->SetStatus(201);
             return;
@@ -1266,6 +1496,9 @@ class DWDWeather extends IPSModuleStrict
             $status=implode(' | ',$statusParts);
             $this->dwSetIfDifferent($vStatus,$status);
             $this->SendDebug('Wetterstatus', $status, 0);
+            // Ein langer Wetterdownload darf inzwischen geaenderte Live-Messwerte
+            // nicht mit dem vorher eingelesenen PV-Wert ueberschreiben.
+            $this->dwPvLiveUpdateWebContents($this->dwPvLiveValues());
             $this->UpdateVisualizationValue($this->dashboardPayload());
         } catch (Throwable $e) {
             $this->dwLog('Modul-Laufzeitfehler: ' . $this->dwSafeFetchError($e->getMessage()));
@@ -1323,7 +1556,7 @@ class DWDWeather extends IPSModuleStrict
         $location = trim((string)$this->setting('DW_ORT'));
         if (!$configured) {
             return ['configured'=>false,'location'=>$location,'updated'=>'',
-                'quality'=>'Einrichtung ausstehend','items'=>[]];
+                'quality'=>'Einrichtung ausstehend','items'=>[],'live'=>[]];
         }
         $stamp = (int)$this->dashboardValue('DWD_FORECAST_TIME', 0);
         $mosValid = (bool)$this->dashboardValue('DWD_MOS_VALID', false);
@@ -1361,6 +1594,7 @@ class DWDWeather extends IPSModuleStrict
             }
             if (count($powerSpark) >= 24) break;
         }
+        $liveValues = $this->dwPvLivePresentation($this->dwPvLiveValues());
         $items = [
             ['key'=>'week','title'=>'7-Tage-Wetter','shortTitle'=>'7 Tage','icon'=>'☀',
                 'metric'=>$mosValid ? $reading($this->dashboardValue('DWD_TEMP_1H'),1) : '–',
@@ -1403,6 +1637,7 @@ class DWDWeather extends IPSModuleStrict
             'configured'=>true,'location'=>$location,
             'updated'=>$stamp>0 ? (new DateTimeImmutable('@'.$stamp))->setTimezone(new DateTimeZone('Europe/Berlin'))->format('d.m.Y H:i').' Uhr' : '',
             'quality'=>$mosValid ? ($pvPowerValid ? 'Wetter und PV bereit' : 'Wetter bereit · PV eingeschränkt') : 'Wetterdaten fehlen / veraltet',
+            'live'=>$liveValues,
             'items'=>$items
         ];
     }

@@ -924,6 +924,7 @@ private function dwCSS(): string
 }
 @media(max-width:360px){.dwx-pvf-mini strong{font-size:16px}.dwx-pvf-params{font-size:10px}.dwx-pvf-hero strong{font-size:26px}}
 
+.dwx-stat strong span[data-dwd-live],.dwx-pvcp-metric strong span[data-dwd-live]{font:inherit;color:inherit;letter-spacing:inherit;line-height:inherit}
 </style>
 CSS;
 }
@@ -2044,7 +2045,7 @@ private function dwPVIntegratedPowerHtml(array $data): string
         '<div class="dwx-pvf-sectionhead dwx-pvcp-heading"><h3>PV-Leistung · nächste 24 Stunden</h3>' .
         '<span class="dwx-pvcp-quality'.$statusClass.'">'.$this->dwEsc($status).'</span></div>' .
         '<div class="dwx-pvcp-metrics">' .
-        '<div class="dwx-pvcp-metric"><span>Leistung live (Messung)</span><strong>'.$this->dwFmt($actualW,0).' <small>W</small></strong></div>' .
+        '<div class="dwx-pvcp-metric"><span>Leistung live (Messung)</span><strong>'.'<span data-dwd-live="power_w" data-dwd-digits="0">'.$this->dwFmt($actualW,0).'</span> <small>W</small></strong></div>' .
         '<div class="dwx-pvcp-metric"><span>Aktuelle Stunde (Ø Prognose)</span><strong>'.$fmt($summary['current_hour_mean_w'] ?? null,0).' <small>W</small></strong></div>' .
         '<div class="dwx-pvcp-metric"><span>Nächste volle Stunde (Ø)</span><strong>'.$fmt($summary['next_full_hour_mean_w'] ?? null,0).' <small>W</small></strong></div>' .
         '<div class="dwx-pvcp-metric"><span>Maximum nächste 24 h (Ø)</span><strong>'.$fmt($summary['peak_full_hours_w'] ?? null,0).' <small>W</small></strong></div>' .
@@ -2632,8 +2633,8 @@ private function dwPVMeasuredInline(array $r): string
     if(!$r['configured']) return '<div class="dwx-notice">PV-Istvergleich noch nicht eingerichtet: bitte die drei PV-Variablen-IDs oben im Skript eintragen. Es werden keine fiktiven Messwerte angezeigt.</div>';
     return '<section class="dwx-chart-block"><div class="dwx-chart-head"><h3>🔋 Deine PV-Anlage · Live</h3><span>Messwerte aus IP-Symcon</span></div>' .
         '<div class="dwx-stats" style="margin-top:0">' .
-        '<div class="dwx-stat"><label>Heute erzeugt</label><strong>'.$this->dwFmt($r['day_kwh'],1).' <small>kWh</small></strong></div>' .
-        '<div class="dwx-stat"><label>Momentanleistung</label><strong>'.$this->dwFmt($r['power_kw'],2).' <small>kW</small></strong></div>' .
+        '<div class="dwx-stat"><label>Heute erzeugt</label><strong>'.'<span data-dwd-live="day_kwh" data-dwd-digits="1">'.$this->dwFmt($r['day_kwh'],1).'</span> <small>kWh</small></strong></div>' .
+        '<div class="dwx-stat"><label>Momentanleistung</label><strong>'.'<span data-dwd-live="power_kw" data-dwd-digits="2">'.$this->dwFmt($r['power_kw'],2).'</span> <small>kW</small></strong></div>' .
         '<div class="dwx-stat"><label>Heute gesamt erwartet (Ist + Rest)</label><strong>'.$this->dwFmt($r['today_expected_kwh'],1).' <small>kWh</small></strong></div>' .
         '<div class="dwx-stat"><label>Lernkorrektur</label><strong>'.$this->dwFmt($r['learning']['factor']*100,0).' <small>%</small></strong></div>' .
         '</div></section>';
@@ -2651,9 +2652,9 @@ private function dwPVRealityHtml(array $r,array $warnings,bool $warnOK,int $warn
             'Einheiten (Wh/kWh bzw. W/kW) und Anlagenleistung pruefen. Bis dahin erscheinen absichtlich keine erfundenen Ist-Werte.</div></div>';
     }
     $html.='<div class="dwx-stats">' .
-        '<div class="dwx-stat"><label>☀️ Heute erzeugt (Ist)</label><strong>'.$this->dwFmt($r['day_kwh'],2).' <small>kWh</small></strong></div>' .
-        '<div class="dwx-stat"><label>⚡ Aktuelle PV-Leistung</label><strong>'.$this->dwFmt($r['power_kw'],2).' <small>kW</small></strong></div>' .
-        '<div class="dwx-stat"><label>🔢 PV-Gesamtertrag</label><strong>'.$this->dwFmt($r['total_kwh'],0).' <small>kWh</small></strong></div>' .
+        '<div class="dwx-stat"><label>☀️ Heute erzeugt (Ist)</label><strong>'.'<span data-dwd-live="day_kwh" data-dwd-digits="2">'.$this->dwFmt($r['day_kwh'],2).'</span> <small>kWh</small></strong></div>' .
+        '<div class="dwx-stat"><label>⚡ Aktuelle PV-Leistung</label><strong>'.'<span data-dwd-live="power_kw" data-dwd-digits="2">'.$this->dwFmt($r['power_kw'],2).'</span> <small>kW</small></strong></div>' .
+        '<div class="dwx-stat"><label>🔢 PV-Gesamtertrag</label><strong>'.'<span data-dwd-live="total_kwh" data-dwd-digits="0">'.$this->dwFmt($r['total_kwh'],0).'</span> <small>kWh</small></strong></div>' .
         '<div class="dwx-stat"><label>📌 Heute prognostiziert (Tagesbeginn)</label><strong>'.$this->dwFmt($r['forecast_fixed_adjusted_kwh'],1).' <small>kWh</small></strong></div>' .
         '<div class="dwx-stat"><label>📈 Bis jetzt laut Prognose</label><strong>'.$this->dwFmt($r['forecast_sofar_adjusted_kwh'],1).' <small>kWh</small></strong></div>' .
         '<div class="dwx-stat"><label>⚖️ Abweichung bis jetzt</label><strong>'.($r['difference_sofar_kwh']!==null && $r['difference_sofar_kwh']>0?'+':'').$this->dwFmt($r['difference_sofar_kwh'],1).' <small>kWh</small></strong></div>' .
@@ -2878,7 +2879,7 @@ private function dwPVPowerHtml(array $series, array $summary, array $reading, fl
     }
     $actual = $reading['power']!==null ? round($reading['power']*1000) : null;
     $html.='<div class="dwx-stats">'.
-        '<div class="dwx-stat"><label>⚡ PV-Leistung live (Messung)</label><strong>'.$this->dwFmt($actual,0).' <small>W</small></strong></div>'.
+        '<div class="dwx-stat"><label>⚡ PV-Leistung live (Messung)</label><strong>'.'<span data-dwd-live="power_w" data-dwd-digits="0">'.$this->dwFmt($actual,0).'</span> <small>W</small></strong></div>'.
         '<div class="dwx-stat"><label>🌤️ Aktuelle Stunde (Ø Prognose)</label><strong>'.$this->dwFmt($summary['current_hour_mean_w'],0).' <small>W</small></strong></div>'.
         '<div class="dwx-stat"><label>⏭️ Nächste volle Stunde (Ø)</label><strong>'.$this->dwFmt($summary['next_full_hour_mean_w'],0).' <small>W</small></strong></div>'.
         '<div class="dwx-stat"><label>📈 Spitzen-Stundenmittel nächste 24 h</label><strong>'.$this->dwFmt($summary['peak_full_hours_w'],0).' <small>W</small></strong></div>'.

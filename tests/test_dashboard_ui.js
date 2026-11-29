@@ -8,6 +8,16 @@ class Element {
  append(...nodes){this.children.push(...nodes)}
  appendChild(n){this.children.push(n)}
  replaceChildren(...nodes){this.children=[...nodes];this.innerHTML=''}
+ querySelectorAll(){return []}
+ querySelector(selector){
+  const target=selector.startsWith('.')?selector.slice(1):selector;
+  const walk=el=>{
+   if((el.className||'').split(' ').includes(target))return el;
+   for(const child of el.children||[]){const found=walk(child);if(found)return found;}
+   return null;
+  };
+  return walk(this);
+ }
  setAttribute(k,v){this.attrs[k]=v}
  addEventListener(k,fn){this.events[k]=fn}
  click(){assert(this.events.click,'event handler missing');this.events.click()}
@@ -18,7 +28,7 @@ const payload={configured:true,location:'Beispielstadt',updated:'28.11.2026 14:2
 dom.get('dwm-initial').textContent=JSON.stringify(payload);
 const invoked=[];
 const context=vm.createContext({
- document:{getElementById:id=>dom.get(id),createElement:tag=>new Element(tag),createElementNS:(_,tag)=>new Element(tag)},
+ document:{getElementById:id=>dom.get(id),createElement:tag=>new Element(tag),createTextNode:text=>new Element('text'),createElementNS:(_,tag)=>new Element(tag)},
  requestAction:(ident,value)=>invoked.push([ident,value]),console,JSON,Math,Number,Array,String,setTimeout:()=>1,clearTimeout:()=>{},
 });
 vm.runInContext(match[1],context);
@@ -46,6 +56,12 @@ assert(dom.get('dwm-content').innerHTML.includes('Original hour'),'24 hour detai
 // Any future re-render uses delegated listener, not one bound to stale day nodes.
 dom.get('dwm-root').events.click({target:{closest:()=>null},preventDefault:()=>{throw new Error('other day unexpectedly clickable')}});
 assert.strictEqual(dom.get('dwm-detailtitle').textContent,'Kachel 2','other day does not navigate');
+// The live message updates only marked numbers, without re-rendering the page.
+const liveNode=new Element('span');liveNode.dataset.dwdLive='power_w';liveNode.dataset.dwdDigits='0';
+dom.get('dwm-root').querySelectorAll=()=>[liveNode];
+context.handleMessage({type:'pv_live',values:{power_w:3850}});
+assert.strictEqual(liveNode.textContent,'3.850','power value patched with German number formatting');
+assert(dom.get('dwm-detail').classes.has('active'),'live update keeps selected view');
 const updated={...payload,location:'Andere Stadt',items:items.map(x=>({...x,html:x.html.replace('Original','Aktualisiert')}))};
 context.handleMessage(updated);
 assert.strictEqual(dom.get('dwm-location').textContent,'Andere Stadt');

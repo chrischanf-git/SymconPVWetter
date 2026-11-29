@@ -1,3 +1,12 @@
+## 1.1.19 (29.11.2026)
+
+- PV-Leistung, Tages- und Gesamtzaehler ereignisgesteuert ueber `VM_UPDATE` beobachten; geaenderte Messvariablen-IDs automatisch neu abonnieren.
+- Gezielt nur betroffene Zahlen per HTML-SDK (`type: pv_live`) an die Hauptkachel senden, keine Wetterabrufe oder Neuinitialisierung von Diagrammen.
+- Voreinstellungen: Leistung min. 5 s / mindestens 50 W oder spaetestens nach 30 s, Tagesertrag 30 s, Gesamtzaehler 60 s, nur bei Aenderung.
+- Webinhalt-Einzelkacheln gedrosselt (ca. 30/60 s) durch Austausch der markierten Zahlen im bestehenden HTML aktualisieren; keine komplette Berechnung.
+- Einmal-Timer ausschliesslich fuer aufgestaute Messwert-Aenderungen, kein staendiges 5-Sekunden-Polling. Einstellbare Intervalle in eigenem Konfigurationsbereich.
+- Kein Eingriff in Standort, PV-Parameter, Prognose, Lernhistorie, bestehende Instanz-/Variablen-IDs und sechs Kacheln. PHP- und JavaScript-Mocktests ergaenzt.
+
 ## 1.1.18 (29.11.2026)
 
 - PV-Ertragsprognose und PV-Leistungsprognose zur einzigen aktiven **PV-Prognose-Kachel** verbunden. Leistungskurve, Live-PV, Stromertrag und 7-Tage-Balken direkt sichtbar; 24-Stunden-Tabelle, Modellvergleich und Automationsqualitaet aufklappbar.

@@ -58,6 +58,9 @@ abstract class IPSModuleStrict
     public int $InstanceID;
     private array $properties=[];
     private array $attributes=[];
+    private array $buffers=[];
+    public array $messages=[];
+    public array $visualizationMessages=[];
     public array $timers=[];
     public array $hooks=[];
     public int $status=0;
@@ -85,6 +88,10 @@ abstract class IPSModuleStrict
     public function RegisterAttributeString(string $key,string $val): void {$this->attributes[$key]=$val;}
     public function RegisterAttributeInteger(string $key,int $val): void {$this->attributes[$key]=$val;}
     public function RegisterAttributeBoolean(string $key,bool $val): void {$this->attributes[$key]=$val;}
+    public function GetBuffer(string $key): string {return (string)($this->buffers[$key] ?? '');}
+    public function SetBuffer(string $key,string $value): void {$this->buffers[$key]=$value;}
+    public function RegisterMessage(int $senderID,int $message): bool {$this->messages[$senderID][$message]=true;return true;}
+    public function UnregisterMessage(int $senderID,int $message): bool {unset($this->messages[$senderID][$message]);if(empty($this->messages[$senderID]))unset($this->messages[$senderID]);return true;}
     public function ReadAttributeString(string $key): string {return $this->attributes[$key];}
     public function ReadAttributeInteger(string $key): int {return $this->attributes[$key];}
     public function ReadAttributeBoolean(string $key): bool {return $this->attributes[$key];}
@@ -96,7 +103,7 @@ abstract class IPSModuleStrict
     public function RegisterHook(string $name): bool {$this->hooks[$name]=true;return true;}
     public function SetSummary(string $summary): void {$this->summary=$summary;}
     public function SetVisualizationType(int $type): bool {$this->visualizationType=$type;return true;}
-    public function UpdateVisualizationValue(mixed $data): bool {$this->lastVisualizationPayload=$data;return true;}
+    public function UpdateVisualizationValue(mixed $data): bool {$this->lastVisualizationPayload=$data;$this->visualizationMessages[]=$data;return true;}
     public function SetStatus(int $status): void {$this->status=$status;}
     public function SendDebug(string $key,mixed $value,int $format): void {}
     public function GetIDForIdent(string $ident): int {return IPS_GetObjectIDByIdent($ident,$this->InstanceID);}

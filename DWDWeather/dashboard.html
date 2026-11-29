@@ -101,6 +101,7 @@ button:focus-visible{outline:2px solid #f3c976;outline-offset:3px}
 /* IP-Symcon HTML-SDK. Keine externen Bibliotheken oder externe Seiteneinbettung. */
 let dashboardState={configured:false,items:[],location:'',updated:'',quality:''};
 let selectedKey=null;
+let pvLiveState={};
 const $=id=>document.getElementById(id);
 const element=(tag,className,text)=>{const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el};
 function graph(values){
@@ -127,10 +128,19 @@ function renderOverview(){
    title.append(icon,element('span','dwm-title',item.title));head.append(title,element('span','dwm-open','Details ↗'));card.appendChild(head);
    const line=element('div','dwm-mainline');line.append(element('span','dwm-metric',item.metric||'–'),element('span','dwm-unit',item.unit||''));card.appendChild(line);
    card.appendChild(element('div','dwm-meta',item.description||''));
+   if(item.key==='reality'){
+     const metric=card.querySelector('.dwm-metric');if(metric){metric.dataset.dwdLive='day_kwh';metric.dataset.dwdDigits='1';}
+     const meta=card.querySelector('.dwm-meta');if(meta){
+       meta.textContent='Aktuell: ';
+       const reading=element('span','', '–');reading.dataset.dwdLive='power_kw';reading.dataset.dwdDigits='2';
+       meta.append(reading,document.createTextNode(' kW'));
+     }
+   }
    const spark=graph(item.spark);if(spark)card.appendChild(spark);
    const foot=element('div','dwm-bottom');foot.append(element('span','',item.footer||'Alle Werte anzeigen'),element('span','dwm-arrow','↗'));card.appendChild(foot);
    card.addEventListener('click',()=>choose(item.key));root.appendChild(card);
  });
+ paintPvLive(root);
 }
 function renderTabs(){
  const root=$('dwm-tabs');root.replaceChildren();dashboardState.items.forEach(item=>{
@@ -145,6 +155,7 @@ function choose(key){
  selectedKey=key;const item=dashboardState.items.find(i=>i.key===key);
  $('dwm-overview').classList.add('hidden');$('dwm-detail').classList.add('active');$('dwm-detailtitle').textContent=item.title;renderTabs();
  const pane=$('dwm-content');if(item.html){pane.innerHTML=item.html;}else{pane.replaceChildren(element('div','dwm-empty','Für diese Kachel sind noch keine Daten verfügbar.'));}
+ paintPvLive(pane);
 }
 // Click/tap on Today switches to the 24-hour view without opening a new tab.
 // Event delegation also covers HTML tiles re-rendered after weather updates.
@@ -167,9 +178,26 @@ function showNotice(text){
  if(noticeTimer!==null)clearTimeout(noticeTimer);
  noticeTimer=setTimeout(()=>box.classList.remove('show'),6500);
 }
+function paintPvLive(container){
+ if(!container)return;
+ container.querySelectorAll('[data-dwd-live]').forEach(node=>{
+   const key=node.dataset.dwdLive;
+   if(!Object.prototype.hasOwnProperty.call(pvLiveState,key))return;
+   const value=pvLiveState[key];
+   const digits=Math.max(0,Math.min(3,Number(node.dataset.dwdDigits)||0));
+   node.textContent=typeof value==='number'&&Number.isFinite(value)
+     ?value.toLocaleString('de-DE',{minimumFractionDigits:digits,maximumFractionDigits:digits}):'–';
+ });
+}
+function updatePvLive(message){
+ if(!message||!message.values||typeof message.values!=='object')return;
+ pvLiveState={...pvLiveState,...message.values};
+ paintPvLive($('dwm-root'));
+}
 function applyDashboardData(data){
  if(typeof data==='string'){try{data=JSON.parse(data)}catch{return}}
  if(!data||typeof data!=='object')return;
+ pvLiveState=data.live&&typeof data.live==='object'?data.live:{};
  dashboardState=data;$('dwm-location').textContent=data.location||'Standort noch nicht gewählt';
  $('dwm-stamp').textContent=data.updated?'Letzte Berechnung: '+data.updated:'Noch keine Berechnung vorhanden';
  $('dwm-quality').textContent=data.quality||'Datenstatus: offen';$('dwm-refresh').disabled=!data.configured;
@@ -198,6 +226,10 @@ function updateOutdoorTemperature(message){
  }
 }
 function handleMessage(message){
+ if(typeof message==='string'){try{message=JSON.parse(message)}catch{return}}
+ if(message&&typeof message==='object'&&message.type==='pv_live'){
+   updatePvLive(message);return;
+ }
  if(message&&typeof message==='object'&&message.type==='outdoor_temperature'){
    updateOutdoorTemperature(message);return;
  }
@@ -209,6 +241,6 @@ $('dwm-refresh').addEventListener('click',()=>{
  requestAction('DashboardRefresh',true);
  showNotice('Aktualisierung wird angefragt …');
 });
-try{applyDashboardData(JSON.parse($('dwm-initial').textContent||'{}'));}catch{applyDashboardData({configured:false,items:[]})}
+try{applyDashboardData(JSON.parse($('dwm-initial').textContent||'{}'));}catch(error){console.error('DWD dashboard init',error);applyDashboardData({configured:false,items:[]})}
 </script>
 </body></html>

@@ -62,7 +62,7 @@ must($setting->invoke($mod,'DW_TAGE')===7,'Ohne Technikvorgabe: Sieben Tage inte
 must($setting->invoke($mod,'DW_PV_MESSINTERVALL_MIN')===5,'Ohne Technikvorgabe: PV-Intervall intern');
 
 must(count($mod->hooks)===1,'Eindeutiger Hook');
-must(count($mod->timers)===6,'Sechs Module-Timer');
+must(count($mod->timers)===7,'Sieben Module-Timer inklusive PV-Live-Einmal-Timer');
 must($mod->GetIDForIdent('DWD_KACHEL_7T')>0,'7-Tage-HTML-Variable erstellt');
 must($mod->GetIDForIdent('DWD_KACHEL_WARN')>0,'Warnungskachel erstellt');
 must(IPS_GetObjectIDByIdent('DWD_KACHEL_PV_LEISTUNG_24H',9001)===false,'Keine doppelte PV-Leistungs-HTML-Kachel in neuen Instanzen');

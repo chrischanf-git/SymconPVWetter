@@ -2,6 +2,48 @@
 
 **GitHub-installierbare Modulbibliothek für IP-Symcon ≥ 8.1**. Überführt das bisherige DWD-MOSMIX/PV-Skript V3.5 in eine Instanz mit konfigurierbaren Eigenschaften, eigenem WebHook, Timersteuerung und von anderen Instanzen getrennten Daten.
 
+## Neu ab 1.1.19: Ressourcenarme PV-Livewerte (ohne Abfragen am Wechselrichter)
+
+Die drei bereits konfigurierten PV-Messvariablen (Leistung, Tagesertrag, Gesamtertrag)
+werden ueber Symcons `RegisterMessage(..., VM_UPDATE)` / `MessageSink` beobachtet.
+Das Modul fragt den Wechselrichter **nicht** zusaetzlich ab. Aenderungen der IDs
+werden beim Uebernehmen der Instanzkonfiguration automatisch umgemeldet.
+
+- **Hauptkachel (HTML-SDK):** Kleine Nachrichten mit reinen Zahlen statt erneutem
+  Rendern von Kacheln und Diagrammen. Die aktuell geoeffnete Ansicht, der
+  Sensordetailbereich und die Diagramme bleiben erhalten. Die PV-/PV-Ist-Werte
+  sind auch nach einem Wechsel der Hauptkachel sofort richtig.
+- **Leistung:** maximal eine Uebertragung pro 5 Sekunden; mindestens 50 W
+  Aenderung fuer die fruehe Uebertragung. Kleinere Aenderungen werden spaetestens
+  nach 30 Sekunden uebertragen, sofern sich der Messwert geaendert hat.
+- **Tagesertrag:** maximal eine Uebertragung alle 30 Sekunden bei Aenderung.
+  **Gesamtertrag:** maximal alle 60 Sekunden bei Aenderung.
+- **Einzelkacheln:** Da diese Webinhalt-Stringvariablen und keine HTML-SDK-Instanz
+  sind, koennen Zahlen darin nicht einzeln uebertragen werden. Stattdessen
+  werden nur markierte Messwertzahlen im bereits vorhandenen HTML ersetzt;
+  das gesamte HTML wird hoechstens etwa alle 30 Sekunden (bzw. 60 Sekunden
+  bei reinem Gesamtertrag) neu geschrieben. Kein neues SVG-Rendering und kein
+  weiterer DWD-/Open-Meteo-Abruf.
+- **Kein Dauerpolling:** Ein Timer wird nur voruebergehend aktiviert, wenn eine
+  Aenderung wegen Mindestabstand oder Mindestdifferenz noch aussteht.
+  Bei unveraenderten Messwerten sind keine periodischen Live-Timer aktiv.
+- **Wertgueltigkeit:** Die vorhandene Plausibilitaets-/Frischepruefung bleibt
+  erhalten (Leistung maximal 20 Min., Zaehler maximal 120 Min. seit letztem
+  Update). Ungueltige Messwerte werden als `–` dargestellt, nicht als echter
+  Nullwert. Die bisherigen PV-Lern- und Prognoseberechnungen laufen unveraendert
+  in ihren bisherigen Intervallen.
+
+Alle Grenzwerte sind im neuen aufklappbaren Instanzbereich
+**PV-Live-Aktualisierung (optional)** anpassbar. Der Wert `0` bedeutet wie bei
+anderen technischen Einstellungen: internen Standard verwenden; neue Instanzen
+haben keine vorgegebenen Messvariablen-IDs. Bereits konfigurierte Instanzen
+behalten alle Einstellungen, IDs, Historien und Automationsfreigaben.
+
+**Hinweis:** `VM_UPDATE` setzt voraus, dass die Quellvariable von ihrem
+jeweiligen Geraetemodul tatsaechlich aktualisiert wird. Daten, die nur einmal
+pro Minute in IP-Symcon ankommen, koennen auch hier nicht sekundenaktuell
+werden. Ein Live-Test in einer echten Symcon-Visualisierung steht aus.
+
 ## Neu ab 1.1.18: PV-Ertrag und PV-Leistung in EINER Kachel
 
 - **Einzelkachel `DWD_KACHEL_PV` = PV-Prognose (Ertrag & Leistung).** Oben: kWh naechste 24 h, Rest heute, morgen, naechste 168 h, prognostizierte Stundenleistung und Einstrahlung. Darunter: **24-h-Leistungsdiagramm in Watt**, gemessene Live-PV-Leistung, aktuell/naechste Stunde und Maximum. Anschliessend die goldene 7-Tage-Ertragsgrafik.

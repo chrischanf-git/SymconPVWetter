@@ -1,3 +1,25 @@
+## Update 1.1.18 -> 1.1.19: PV-Live-Messwerte
+
+Das bestehende GitHub-Repository aktualisieren und im Module Control die
+aktualisierte Bibliothek uebernehmen. Die vorhandene Instanz bleibt bestehen;
+Messvariablen und Einheiten bleiben unveraendert. Die neue Live-Funktion ist
+nach dem Update standardmaessig aktiv, ohne weitere Eingaben. Unter
+**PV-Live-Aktualisierung (optional)** koennen die technischen Schwellen
+angepasst werden; 0 bedeutet jeweils interner Standard.
+
+Die Hauptkachel empfaengt Wert-Aenderungen ueber das HTML-SDK. Einzelne
+HTML-Webinhalt-Variablen werden nur in groesserem Abstand aktualisiert, denn
+es gibt dort keinen HTML-SDK-Teilupdate-Kanal. Die zugrundeliegenden
+PV-Lern-, Tages- und Wetterprognosen werden deswegen nicht neu berechnet.
+
+Zum Testen in IP-Symcon eine der Quellvariablen manuell mit einem Testwert
+aktualisieren (nur wenn dies fuer deine Anlage ungefaehrlich ist), oder auf
+eine regulare Aenderung warten. Fuer Leistungswerte gilt eine Untergrenze
+von 50 W innerhalb von mindestens 5 Sekunden; kleinere Aenderungen werden
+spaetestens nach 30 Sekunden sichtbar. Die Quellvariable muss selbst
+aktualisiert werden, sonst gibt es kein Ereignis. Im Objektbaum bleiben
+alle bereits verwendeten Ident-Bezeichnungen und Freigabevariablen erhalten.
+
 ## Update 1.1.17 -> 1.1.18: Eine statt zwei PV-Prognosekacheln
 
 Die vorhandene `DWD_KACHEL_PV` bleibt **ID-stabil** und erhaelt zusaetzlich die 24-h-Leistungskurve, Live-/Stunden-/Maximalleistung, 24-Stunden-Watt-Tabelle, 3/6/24-h-Ertraege und Lernfaktor. Die Hauptkachel zeigt nur **sechs** Bereiche; "PV-Leistung" gibt es nicht mehr als eigenen Punkt.

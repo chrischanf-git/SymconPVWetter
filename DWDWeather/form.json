@@ -278,6 +278,56 @@
     },
     {
       "type": "ExpansionPanel",
+      "caption": "PV-Live-Aktualisierung (optional)",
+      "items": [
+        {
+          "type": "Label",
+          "caption": "PV-Livewerte: eventgesteuert ueber VM_UPDATE, ohne neue Abfragen am Wechselrichter. Hauptkachel sofort per HTML-SDK, Einzelkacheln gedrosselt ca. alle 30 bis 60 Sekunden. 0 = interner Standard."
+        },
+        {
+          "type": "NumberSpinner",
+          "name": "DW_PV_LIVE_MIN_S",
+          "caption": "Leistung: Mindestabstand (0 = 5 Sekunden)",
+          "minimum": 0,
+          "maximum": 120,
+          "suffix": "s"
+        },
+        {
+          "type": "NumberSpinner",
+          "name": "DW_PV_LIVE_DELTA_W",
+          "caption": "Leistung: Mindestveraenderung (0 = 50 Watt)",
+          "minimum": 0,
+          "maximum": 2000,
+          "suffix": "W"
+        },
+        {
+          "type": "NumberSpinner",
+          "name": "DW_PV_LIVE_FORCE_S",
+          "caption": "Leistung: spaetestens nach Aenderung (0 = 30 Sekunden)",
+          "minimum": 0,
+          "maximum": 600,
+          "suffix": "s"
+        },
+        {
+          "type": "NumberSpinner",
+          "name": "DW_PV_LIVE_DAY_S",
+          "caption": "Tagesertrag: Mindestabstand (0 = 30 Sekunden)",
+          "minimum": 0,
+          "maximum": 600,
+          "suffix": "s"
+        },
+        {
+          "type": "NumberSpinner",
+          "name": "DW_PV_LIVE_TOTAL_S",
+          "caption": "Gesamtertrag: Mindestabstand (0 = 60 Sekunden)",
+          "minimum": 0,
+          "maximum": 600,
+          "suffix": "s"
+        }
+      ]
+    },
+    {
+      "type": "ExpansionPanel",
       "caption": "Modelldaten und Nutzung",
       "items": [
         {
