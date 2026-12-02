@@ -17,6 +17,7 @@ jobs:
       - name: Run Symcon mock tests (without network)
         run: |
           php tests/test_module.php
+          php tests/test_visualization_transport.php
           php tests/test_location.php
           php tests/test_week_layout.php
           php tests/test_hourly_layout.php

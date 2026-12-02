@@ -118,6 +118,8 @@ must(str_contains($weekHtml,'dwd_view=hour&amp;dwd_key='.$hourViewKey),'Heute-Sp
 must(substr_count($weekHtml,'data-dwm-nav="hour"')===1,'Nur heute verlinkt');
 $payload=$mod->lastVisualizationPayload;
 must(is_array($payload),'Dashboard erhielt Symcon-Nachricht nach Messung');
+must(is_string($mod->lastVisualizationWireValue), 'Hauptkachel-SDK empfängt JSON-String statt unzulässigem Array');
+
 must(count($payload['items'])===6,'Hauptkachel hat exakt sechs auswählbare Ansichten');
 foreach ($payload['items'] as $item) {
     must(str_contains($item['html'], 'dwx'), 'Hauptkachel uebernimmt dieselbe vollstaendige Einzelansicht: '.$item['key']);

@@ -150,7 +150,7 @@ class DWDWeather extends IPSModuleStrict
         $this->SetTimerInterval('OutdoorTempTimer', $this->outdoorSensorIds() ? 60 * 1000 : 0);
         $this->SetStatus(102);
         $this->OutdoorTempTick();
-        $this->UpdateVisualizationValue($this->dashboardPayload());
+        $this->dwPushVisualizationPayload($this->dashboardPayload());
     }
 
     /**
@@ -944,7 +944,7 @@ class DWDWeather extends IPSModuleStrict
                     }
                 }
                 // Keine kompletten Kacheln, kein Wetter-Download, keine Lernberechnung.
-                $this->UpdateVisualizationValue(['type'=>'pv_live','values'=>$updates]);
+                $this->dwPushVisualizationPayload(['type'=>'pv_live','values'=>$updates]);
             }
             $state['sent'] = $sent;
             $tile = $state['tile'] ?? [];
@@ -1027,7 +1027,7 @@ class DWDWeather extends IPSModuleStrict
             if ($updated === $html) return;
             $this->dwSetIfDifferent((int)$hourId, $updated);
             // Teilaktualisierung: die ausgewahlte Hauptkachel/aufgeklappte Details bleiben offen.
-            $this->UpdateVisualizationValue(['type' => 'outdoor_temperature', 'fragment' => $newFragment]);
+            $this->dwPushVisualizationPayload(['type' => 'outdoor_temperature', 'fragment' => $newFragment]);
         } finally {
             IPS_SemaphoreLeave($lock);
         }
@@ -1499,7 +1499,7 @@ class DWDWeather extends IPSModuleStrict
             // Ein langer Wetterdownload darf inzwischen geaenderte Live-Messwerte
             // nicht mit dem vorher eingelesenen PV-Wert ueberschreiben.
             $this->dwPvLiveUpdateWebContents($this->dwPvLiveValues());
-            $this->UpdateVisualizationValue($this->dashboardPayload());
+            $this->dwPushVisualizationPayload($this->dashboardPayload());
         } catch (Throwable $e) {
             $this->dwLog('Modul-Laufzeitfehler: ' . $this->dwSafeFetchError($e->getMessage()));
             $this->SendDebug('Fehler', $this->dwSafeFetchError($e->getMessage()), 0);
@@ -1529,6 +1529,20 @@ class DWDWeather extends IPSModuleStrict
         return str_replace('__DWD_DASHBOARD_DATA__', $json, $html);
     }
 
+    /**
+     * Symcon nimmt in UpdateVisualizationValue nur uebertragbare Grundtypen an.
+     * Strukturierte Dashboard-Nachrichten daher JSON-kodiert als String senden.
+     * dashboard.html/handleMessage() dekodiert den JSON-String bereits.
+     * Das vermeidet "Cannot auto-convert value for parameter Value".
+     */
+    private function dwPushVisualizationPayload(array $payload): void
+    {
+        $json = json_encode($payload,
+            JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES |
+            JSON_INVALID_UTF8_SUBSTITUTE | JSON_PRESERVE_ZERO_FRACTION);
+        $this->UpdateVisualizationValue($json);
+    }
+
     /** HTML-SDK-Aktion ist an die Rechte der Symcon-Visualisierung gebunden. */
     public function RequestAction(string $Ident, mixed $Value): void
     {
@@ -1540,7 +1554,7 @@ class DWDWeather extends IPSModuleStrict
         $payload['notice'] = $accepted
             ? 'Datenabruf angefordert. Die Kacheln werden nach Abschluss aktualisiert.'
             : 'Aktualisierung derzeit nicht moeglich: Sperrfrist oder unvollstaendige Konfiguration.';
-        $this->UpdateVisualizationValue($payload);
+        $this->dwPushVisualizationPayload($payload);
     }
 
     private function dashboardValue(string $ident, mixed $fallback = null): mixed

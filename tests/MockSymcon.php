@@ -67,6 +67,7 @@ abstract class IPSModuleStrict
     public string $summary='';
     public int $visualizationType=0;
     public mixed $lastVisualizationPayload=null;
+    public mixed $lastVisualizationWireValue=null;
     public function __construct(int $id) {
         $this->InstanceID=$id;
         $GLOBALS['mockInstances'][$id]=$this;
@@ -103,7 +104,17 @@ abstract class IPSModuleStrict
     public function RegisterHook(string $name): bool {$this->hooks[$name]=true;return true;}
     public function SetSummary(string $summary): void {$this->summary=$summary;}
     public function SetVisualizationType(int $type): bool {$this->visualizationType=$type;return true;}
-    public function UpdateVisualizationValue(mixed $data): bool {$this->lastVisualizationPayload=$data;$this->visualizationMessages[]=$data;return true;}
+    public function UpdateVisualizationValue(mixed $data): bool {
+        // Reproduces Symcon's transport: arrays cannot be auto-converted here.
+        if (!is_scalar($data)) {
+            throw new InvalidArgumentException('Cannot auto-convert value for parameter Value (Type is not supported)');
+        }
+        $this->lastVisualizationWireValue = $data;
+        $decoded = is_string($data) ? json_decode($data, true, 512, JSON_THROW_ON_ERROR) : $data;
+        $this->lastVisualizationPayload = $decoded;
+        $this->visualizationMessages[] = $decoded;
+        return true;
+    }
     public function SetStatus(int $status): void {$this->status=$status;}
     public function SendDebug(string $key,mixed $value,int $format): void {}
     public function GetIDForIdent(string $ident): int {return IPS_GetObjectIDByIdent($ident,$this->InstanceID);}

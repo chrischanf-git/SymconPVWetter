@@ -1,3 +1,11 @@
+## 1.1.20 (02.12.2026) – Fehlerbehebung SDK-Datenuebertragung
+
+- Behebt `Warning: Cannot auto-convert value for parameter Value (Type is not supported)` beim Uebernehmen der Instanzeinstellungen (zuvor Zeilen 153 und 1030 in `DWDWeather/module.php`).
+- Alle strukturierten HTML-SDK-Nachrichten (`ApplyChanges`, Sensortemperatur, PV-Live, Wetterdatenrefresh, manuelles Aktualisieren) werden vor `UpdateVisualizationValue` als JSON-String kodiert, statt PHP-Arrays an den nativen Symcon-Aufruf zu uebergeben.
+- Das bestehende `handleMessage()` im Dashboard dekodiert JSON-Strings bereits; deshalb bleiben Navigation, gezielte Teilaktualisierung und Live-Werte erhalten.
+- Symcon-Mock nun mit strenger Transportpruefung; Regressionstests fuer die SDK-Aufrufe ergaenzt.
+- Keine Aenderung an Modul-GUID, Instanzkonfiguration, Wetter-/PV-Algorithmen, Daten, Timern oder sechs Kacheln.
+
 ## 1.1.19 (29.11.2026)
 
 - PV-Leistung, Tages- und Gesamtzaehler ereignisgesteuert ueber `VM_UPDATE` beobachten; geaenderte Messvariablen-IDs automatisch neu abonnieren.

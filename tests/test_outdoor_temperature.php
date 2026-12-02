@@ -93,6 +93,7 @@ chk(GetValue($mod->GetIDForIdent('DWD_AUSSENTEMP_IST_VALID'))===false,'Keine alt
 chk(GetValue($mod->GetIDForIdent('DWD_AUSSENTEMP_IST_ANZAHL'))===0,'ValidCount wird 0, niemals eine falsche 0-Grad-Messung');
 chk(GetValue($mod->GetIDForIdent('DWD_AUSSENTEMP_IST_C'))===0.0, 'Ohne gueltige Sensoren kein alter Mittelwert in der Automationsvariable');
 chk(is_array($mod->lastVisualizationPayload) && ($mod->lastVisualizationPayload['type']??'')==='outdoor_temperature','Hauptkachel erhält gezielte Teilaktualisierung');
+chk(is_string($mod->lastVisualizationWireValue), 'Sensortemperatur-SDK-Update wird als JSON-String uebertragen');
 chk(str_contains($after,'dwx-hours-chart') && str_contains($after,'DWD MOSMIX_L'),'Forecast-Anzeige bleibt nach Sensorupdate unverändert');
 // Vorschau mit gültigen (und einem veralteten) Werten.
 $GLOBALS['mockObjects'][30101]['VariableUpdated']=time()-120;

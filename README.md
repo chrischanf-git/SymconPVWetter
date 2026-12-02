@@ -2,6 +2,12 @@
 
 **GitHub-installierbare Modulbibliothek für IP-Symcon ≥ 8.1**. Überführt das bisherige DWD-MOSMIX/PV-Skript V3.5 in eine Instanz mit konfigurierbaren Eigenschaften, eigenem WebHook, Timersteuerung und von anderen Instanzen getrennten Daten.
 
+## Update 1.1.20: Symcon-Fehler beim Uebernehmen der Einstellungen korrigiert
+
+**Problem:** `Cannot auto-convert value for parameter Value (Type is not supported)` bei `UpdateVisualizationValue` (zuvor Zeilen 153 und 1030). Der native Symcon-Aufruf kann die PHP-Arrays nicht direkt uebernehmen.
+
+**Loesung:** Modul sendet Dashboard-, Sensortemperatur- und PV-Live-Pakete als JSON-String; `handleMessage` interpretiert die Daten unveraendert. Bestehende Instanzen **nicht loeschen**, nur den Repository-Stand aktualisieren und Instanz-Einstellungen erneut uebernehmen. Konfiguration, Kachelvariablen und PV-Lerndaten bleiben erhalten.
+
 ## Neu ab 1.1.19: Ressourcenarme PV-Livewerte (ohne Abfragen am Wechselrichter)
 
 Die drei bereits konfigurierten PV-Messvariablen (Leistung, Tagesertrag, Gesamtertrag)

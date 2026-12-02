@@ -34,6 +34,7 @@ mustLive(str_contains($baseReality,'data-dwd-live="total_kwh"'),'PV-Ist contains
 $initialMessages=count($m->visualizationMessages);
 $m->MessageSink(time(),$ids['power'],10603,[]);
 mustLive(count($m->visualizationMessages)===$initialMessages+1,'First message sends one small SDK payload');
+mustLive(is_string($m->lastVisualizationWireValue), 'PV-Live-SDK-Update wird als JSON-String uebertragen');
 $first=$m->lastVisualizationPayload;
 mustLive(($first['type']??null)==='pv_live' && ($first['values']['power_w']??0)===3400.0,'Only value data, no heavy html');
 mustLive(!isset($first['items']),'No full dashboard payload in live message');
