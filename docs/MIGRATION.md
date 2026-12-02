@@ -1,3 +1,7 @@
+## Update von 1.1.20 auf 1.1.21
+
+Die bisherige Modulinstanz beibehalten, den Repository-Inhalt mit diesem Paket aktualisieren und die Modulaktualisierung in Symcon anstossen. Die Kachel "Wettermodelle im Vergleich" erhaelt ein neues Layout. Ihre bisherige Variablen-ID, die Datenquellen, der gesicherte manuelle WebHook-Button, die Modellvergleichsberechnungen und saemtliche Automationsvariablen bleiben erhalten. Die Reparatur von UpdateVisualizationValue aus 1.1.20 darf nicht rueckgaengig gemacht werden. Keine Migration von Einstellungen oder Historie notwendig. Vorherigen Repository-Stand ggf. als Git-Tag sichern.
+
 ## Update 1.1.18 -> 1.1.19: PV-Live-Messwerte
 
 Das bestehende GitHub-Repository aktualisieren und im Module Control die

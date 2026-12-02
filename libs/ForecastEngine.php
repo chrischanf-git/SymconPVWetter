@@ -925,6 +925,99 @@ private function dwCSS(): string
 @media(max-width:360px){.dwx-pvf-mini strong{font-size:16px}.dwx-pvf-params{font-size:10px}.dwx-pvf-hero strong{font-size:26px}}
 
 .dwx-stat strong span[data-dwd-live],.dwx-pvcp-metric strong span[data-dwd-live]{font:inherit;color:inherit;letter-spacing:inherit;line-height:inherit}
+
+/* 1.1.21 - unified, reduced model comparison; limited to the comparison tile. */
+.dwx.dwx-mcv2{background:linear-gradient(150deg,#191c20,#14171b);border:1px solid #343940;border-radius:10px;padding:17px 19px 13px;color:#ebedf1}
+.dwx-mc-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:15px}
+.dwx-mc-brand{display:flex;gap:10px;align-items:center;min-width:0}
+.dwx-mc-emblem{height:36px;width:36px;flex:0 0 36px;display:grid;place-items:center;background:#29251d;color:#e5c27e;border:1px solid #554832;border-radius:7px}
+.dwx-mc-emblem svg{height:22px;width:22px}
+.dwx-mc-brandtext{min-width:0}.dwx-mcv2 h2{margin:0;font-size:17px;font-weight:720;letter-spacing:-.03em;line-height:1.3}
+.dwx-mc-brandtext p{margin:4px 0 0;font-size:11px;color:#aab2bd;line-height:1.4}
+.dwx-mc-controls{max-width:100%;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.dwx-mcv2 .dwx-refresh{border:1px solid #745f39;background:#31291e;color:#f0d093;border-radius:6px;padding:9px 13px;font-size:11px;font-weight:700;min-height:36px;white-space:nowrap}
+.dwx-mcv2 .dwx-action-frame{width:242px;height:20px;max-width:100%;font-size:10px}
+.dwx-mc-unavailable{font-size:11px;color:#f6cb86}
+.dwx-mc-overview{display:grid;grid-template-columns:minmax(210px,1.05fr) minmax(0,1.5fr);gap:10px;border:1px solid #373c43;border-radius:8px;background:#1f2227;min-width:0}
+.dwx-mc-agreement{display:flex;flex-direction:column;justify-content:center;gap:5px;border-right:1px solid #383e45;padding:13px 15px;min-width:0}
+.dwx-mc-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:750;color:#a9b5bf}
+.dwx-mc-agreement strong{font-size:19px;letter-spacing:-.03em;line-height:1.3;font-weight:720;color:#e9d096}
+.dwx-mc-agreement.is-high strong{color:#abd9b9}
+.dwx-mc-agreement.is-low strong{color:#f2b38b}
+.dwx-mc-agreement.is-unknown strong{color:#b4bdc8}
+.dwx-mc-hint{font-size:10px;color:#98a3ae;line-height:1.4}
+.dwx-mc-differences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;align-items:center}
+.dwx-mc-difference{min-width:0;padding:12px 13px;border-right:1px solid #343940}
+.dwx-mc-difference:last-child{border-right:none}
+.dwx-mc-difference>span{display:block;color:#a9b3be;font-size:10px;line-height:1.3;min-height:26px}
+.dwx-mc-difference>strong{display:block;margin-top:8px;font-size:22px;letter-spacing:-.04em;font-weight:720;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dwx-mc-difference small{font-size:10px;color:#aeb8c2;font-weight:450;letter-spacing:0}
+.dwx-mc-sectionheading{display:flex;align-items:baseline;justify-content:space-between;gap:9px;flex-wrap:wrap;margin:17px 0 9px}
+.dwx-mc-sectionheading h3{margin:0;font-size:13px;font-weight:720;color:#e8ebee}
+.dwx-mc-sectionheading>span{font-size:10px;color:#8f9daa}
+.dwx-mc-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dwx-mc-source{min-width:0;display:flex;flex-direction:column;gap:0;background:#1c2024;border:1px solid #383d43;border-radius:7px;overflow:hidden}
+.dwx-mc-state-cached_after_failure{border-color:#9c7948}.dwx-mc-state-expired,.dwx-mc-state-unavailable{border-color:#8f544e}
+.dwx-mc-sourcehead{padding:12px 12px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.dwx-mc-tag{color:#98a2ad;font-size:9px;font-weight:780;letter-spacing:.08em;text-transform:uppercase}
+.dwx-mc-sourcehead h4{margin:1px 0 0;font-size:14px;font-weight:750;line-height:1.3;letter-spacing:-.025em}
+.dwx-mc-status{display:inline-flex;align-items:center;border:1px solid #547461;background:#22382b;color:#b1dac0;white-space:nowrap;font-size:9px;border-radius:4px;padding:4px 6px;font-weight:650;line-height:1.2;flex:0 0 auto}
+.dwx-mc-state-cached_after_failure .dwx-mc-status{background:#403223;color:#f0c98e;border-color:#967344}
+.dwx-mc-state-disabled .dwx-mc-status,.dwx-mc-state-expired .dwx-mc-status,.dwx-mc-state-unavailable .dwx-mc-status{background:#3b2929;color:#f0b0a7;border-color:#845451}
+.dwx-mc-state-disabled .dwx-mc-status{background:#2e3135;color:#abb4bd;border-color:#555a63}
+.dwx-mc-caption{padding:0 12px;min-height:31px;color:#9daab5;font-size:10px;line-height:1.5;margin:6px 0 0}
+.dwx-mc-primary{padding:10px 12px 11px;border-bottom:1px solid #363b41;display:flex;flex-direction:column;gap:3px}
+.dwx-mc-primary>span{font-size:10px;color:#a2abb5}.dwx-mc-primary strong{font-size:25px;line-height:1.18;font-weight:735;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dwx-mc-primary small{font-size:10px;font-weight:460;color:#a7b3bd;letter-spacing:0}
+.dwx-mc-sourcefacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 10px 10px;gap:6px;min-width:0}
+.dwx-mc-sourcefacts>div{min-width:0}.dwx-mc-sourcefacts span{display:block;color:#9ca8b3;font-size:9px;line-height:1.5;min-height:26px}
+.dwx-mc-sourcefacts strong{display:block;font-size:15px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.4}
+.dwx-mc-sourcefacts small{font-weight:450;font-size:9px;color:#a4aeb9;letter-spacing:0}
+.dwx-mc-sourcefoot{margin-top:auto;border-top:1px solid #31373d;padding:8px 11px;color:#9faab5;font-size:10px;line-height:1.4}
+.dwx-mc-sourcefoot span{color:#7e8993}
+.dwx-mc-diagnostics{border-top:1px solid #343a40;background:#1b1e22}
+.dwx-mc-diagnostics>summary,.dwx-mc-method>summary{list-style:none;padding:8px 11px;cursor:pointer;font-size:10px;color:#aab5bf;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:35px}
+.dwx-mc-diagnostics summary::-webkit-details-marker,.dwx-mc-method summary::-webkit-details-marker{display:none}
+.dwx-mc-diagnostics summary:focus-visible,.dwx-mc-method summary:focus-visible{outline:2px solid #efce84;outline-offset:-3px}
+.dwx-mc-diagnostics[open] summary span,.dwx-mc-method[open] summary span{transform:rotate(180deg)}
+.dwx-mc-diagnostics>div{padding:0 11px 10px;font-size:10px;line-height:1.55;color:#aeb8c3}
+.dwx-mc-diagnostics>div strong{color:#d4d9dd;font-weight:610}
+.dwx-mc-diagnostics>div p{margin:5px 0 0;font-size:10px;line-height:1.5;color:inherit}
+.dwx-mc-diagnostics .dwx-mc-diagnostic-error{color:#e9b38e;overflow-wrap:anywhere}
+.dwx-mc-stale-note{border:1px solid #986d4b;border-radius:6px;background:#31271f;color:#e8c19a;padding:9px 11px;font-size:11px;line-height:1.55;margin-top:10px}.dwx-mc-stale-note strong{color:#f4d0a6}
+.dwx-mc-graphheading{margin-top:17px}
+.dwx-mc-legend{display:flex;gap:7px 15px;flex-wrap:wrap;font-size:10px;color:#b2bbc4;margin-bottom:9px}
+.dwx-mc-legend span{display:inline-flex;gap:6px;align-items:center}
+.dwx-mc-legend i{width:10px;height:4px;border-radius:3px;display:inline-block}
+.dwx-mc-charts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.dwx-mc-chart{min-width:0;border:1px solid #353b42;border-radius:7px;background:#171b1f;padding:11px 12px 8px}
+.dwx-mc-chart header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:7px;flex-wrap:wrap}
+.dwx-mc-chart h4{font-size:12px;font-weight:710;margin:0}.dwx-mc-chart header>span{font-size:10px;color:#929ca7}
+.dwx-mc-scroll{overflow-x:auto;scrollbar-color:#4b505b #20242a;scrollbar-width:thin}
+.dwx-mc-scroll svg{display:block;width:100%;min-width:620px;height:auto}
+.dwx-mc-method{margin-top:11px;border:1px solid #343a41;border-radius:6px;background:#1c2024;overflow:hidden}
+.dwx-mc-method>summary{font-size:11px;padding:10px 12px}
+.dwx-mc-method>div{padding:0 12px 11px;color:#adb6c0;font-size:11px;line-height:1.6}
+.dwx-mc-method p{margin:0 0 7px}.dwx-mc-method p:last-child{margin-bottom:0}.dwx-mc-method strong{color:#e2e5e9}
+.dwx-mcv2>.dwx-footer{font-size:10px;color:#8e9ba8;border-top:1px solid #323840;padding-top:10px;margin-top:13px}
+@media(min-width:1460px){.dwx-mc-charts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.dwx-mc-sources{grid-template-columns:1fr}.dwx-mc-sourcefacts{grid-template-columns:repeat(3,minmax(0,1fr))}.dwx-mc-caption{min-height:0}.dwx-mc-overview{grid-template-columns:1fr}.dwx-mc-agreement{border-right:0;border-bottom:1px solid #383e45}.dwx-mc-difference>span{min-height:0}}
+@media(max-width:540px){
+ .dwx.dwx-mcv2{padding:12px 11px 10px}
+ .dwx-mc-header{gap:9px;margin-bottom:11px}
+ .dwx-mc-brand{gap:8px}.dwx-mc-emblem{width:31px;height:31px;flex-basis:31px}
+ .dwx-mcv2 h2{font-size:15px}.dwx-mc-brandtext p{font-size:10px}
+ .dwx-mc-controls{width:100%;align-items:flex-start}
+ .dwx-mcv2 .dwx-refresh{padding:7px 11px;min-height:33px}
+ .dwx-mc-agreement{padding:10px 11px}.dwx-mc-agreement strong{font-size:17px}
+ .dwx-mc-difference{padding:9px 8px}.dwx-mc-difference>span{font-size:9px;min-height:24px}
+ .dwx-mc-difference>strong{font-size:18px;margin-top:2px}.dwx-mc-difference small{font-size:9px}
+ .dwx-mc-sourcehead{padding:10px 10px 0}
+ .dwx-mc-caption{padding:0 10px}.dwx-mc-primary{padding:8px 10px}
+ .dwx-mc-sourcefacts{padding:10px}.dwx-mc-sourcefoot{padding:8px 10px}
+ .dwx-mc-chart{padding:10px 7px 7px}
+}
+@media(max-width:360px){.dwx-mc-differences{grid-template-columns:1fr}.dwx-mc-difference{display:flex;justify-content:space-between;align-items:center;gap:8px;border-right:0;border-bottom:1px solid #343940}.dwx-mc-difference:last-child{border-bottom:0}.dwx-mc-difference>span{min-height:0}.dwx-mc-difference>strong{margin:0}}
 </style>
 CSS;
 }
@@ -2109,41 +2202,132 @@ private function dwCompareHtml(array $joined, array $pvRows, array $warnings, bo
     string $stationName, string $stationId, int $forecastStamp, array $info, array $cmp,
     string $hook, string $token, bool $hookReady, int $scriptId): string
 {
-    $form = $hookReady
-        ? $this->dwHookForm('refresh', '↻ Wetterdaten jetzt abrufen', $hook, $token,
+    // Same forecast/source-quality logic as before. Only the HTML is redesigned.
+    $refresh = $hookReady
+        ? $this->dwHookForm('refresh', 'Wetterdaten jetzt abrufen', $hook, $token,
             'dwx_manual_' . $scriptId, 'dwx-refresh', true)
-        : '<span class="dwx-small">Manueller Abruf nicht verfügbar · WebHook Control prüfen</span>';
-    $html=$this->dwCSS().'<div class="dwx"><div class="dwx-head"><div><h2>🧭 Wettermodelle im Vergleich · '.$this->dwEsc($this->setting('DW_ORT')).'</h2>' .
-        '<div class="dwx-sub">DWD MOSMIX_L · DWD ICON-D2 · ECMWF IFS · nächste 24 Stunden</div></div>'.
-        '<div class="dwx-tools">'.$form.'</div></div>';
-    $html.='<div class="dwx-stats"><div class="dwx-stat"><label>Übereinstimmung ICON ↔ ECMWF</label><strong style="font-size:16px">'.$this->dwEsc($cmp['label']).'</strong></div>' .
-        '<div class="dwx-stat"><label>Mittlere Temperaturdifferenz</label><strong>'.$this->dwFmt($cmp['temp_mae_c'],1).' <small>°C</small></strong></div>' .
-        '<div class="dwx-stat"><label>Abweichung Niederschlag</label><strong>'.$this->dwFmt($cmp['rain_diff_mm'],1).' <small>mm/24 h</small></strong></div>' .
-        '<div class="dwx-stat"><label>Abweichung PV-Ertrag</label><strong>'.$this->dwFmt($cmp['pv_diff_kwh'],1).' <small>kWh/24 h</small></strong></div></div>';
-    $models=['mos'=>['name'=>'DWD MOSMIX_L','caption'=>'Statistisch optimierte DWD-Prognose'],
-        'icon'=>['name'=>'DWD ICON-D2','caption'=>'Hochauflösend · ungefähr 2 km · bis 48 h'],
-        'ecmwf'=>['name'=>'ECMWF IFS','caption'=>'Mittelfristig · ungefähr 9 km · bis 15 Tage']];
-    $html.='<div class="dwx-models">';
-    foreach ($models as $code=>$model) {
-        $summary=$this->dwMiniSummary($joined,$code);
-        $status=$info[$code];
-        $stamp=$status['ts'] ? date('d.m. H:i',$status['ts']) : 'noch nie';
-        $html.='<div class="dwx-model"><h3>'.$this->dwEsc($model['name']).' '.($status['fresh'] && !$status['cached_after_error']?'✓':'⚠️').'</h3>' .
-            '<small>'.$this->dwEsc($model['caption']).'</small><div class="dwx-num">'.$this->dwFmt($summary['rain'],1).' <small>mm Regen</small></div>' .
-            '<p>Ø Temperatur: <b>'.$this->dwFmt($summary['tempAvg'],1).' °C</b><br>' .
-            'Globalstrahlung: <b>'.$this->dwFmt($summary['ghi_kwhm2'],2).' kWh/m²</b><br>' .
-            'Sonne: <b>'.$this->dwFmt($summary['sun'],1).' h</b></p>' .
-            '<small>'.$this->dwEsc($status['label']).'<br>Letzter erfolgreicher Abruf: '.$stamp.' Uhr'.
-($status['age_min']!==null?' ('.(int)$status['age_min'].' min alt)':'').'</small>' .
-            ($status['error']!==''?'<p>⚠️ '.$this->dwEsc($status['error']).'</p>':'') . '</div>';
-    }
-    $html.='</div>'.$this->dwLegend();
-    $html.=$this->dwChartBlock($joined,'temp','🌡️ Temperatur – Modellvergleich','3 Vorhersagen für die nächsten 24 h');
-    $html.=$this->dwChartBlock($joined,'rain','🌧️ Niederschlag – Modellvergleich','Stundenmengen');
-    $html.='<div class="dwx-tiny">„Übereinstimmung“ ist nur eine heuristische Einordnung der Unterschiede zwischen ICON-D2 und ECMWF (Temperatur, Regen, PV). Sie ist <strong>keine gemessene Prognosegüte oder Eintrittswahrscheinlichkeit</strong>. MOSMIX verarbeitet u. a. ICON- und IFS-Ergebnisse und ist daher keine völlig unabhängige dritte Vorhersage.</div>';
-    return $html.$this->dwFooter($stationName,$stationId,$forecastStamp,$warnStamp,$warnOK,true).'</div>';
-}
+        : '<span class="dwx-mc-unavailable">Manueller Abruf nicht verf&uuml;gbar. WebHook Control pr&uuml;fen.</span>';
+    $models = [
+        'mos' => ['name'=>'DWD MOSMIX_L', 'tag'=>'DWD',
+            'caption'=>'Statistisch optimierte Standortprognose'],
+        'icon' => ['name'=>'ICON-D2', 'tag'=>'DWD',
+            'caption'=>'Hochaufl&ouml;sendes Kurzfristmodell, ca. 2 km, bis 48 h'],
+        'ecmwf' => ['name'=>'ECMWF IFS', 'tag'=>'ECMWF',
+            'caption'=>'Gro&szlig;r&auml;umiges Modell, ca. 9 km, bis 15 Tage'],
+    ];
+    $isComparable = !empty($info['icon']['fresh']) && !empty($info['ecmwf']['fresh']) &&
+        (int)($cmp['measurements'] ?? 0) >= 2;
+    $agree = $isComparable ? (string)($cmp['label'] ?? 'Nicht bewertbar') : 'Nicht bewertbar';
+    $stateLabel = [
+        'downloaded'=>'Neu geladen', 'cached'=>'Cache g&uuml;ltig',
+        'cached_after_failure'=>'Cache nach Fehler', 'expired'=>'Veraltet',
+        'unavailable'=>'Keine Daten', 'disabled'=>'Deaktiviert'
+    ];
+    $place = $this->dwEsc(trim((string)$this->setting('DW_ORT')));
+    $html = $this->dwCSS() . '<section class="dwx dwx-mcv2" aria-label="Wettermodelle im Vergleich">' .
+        '<header class="dwx-mc-header"><div class="dwx-mc-brand">' .
+        '<div class="dwx-mc-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 23l7-7 6 4 6-10 7 3"/><path d="M3 12l7 3 6-8 6 4 7-5"/></svg></div>' .
+        '<div class="dwx-mc-brandtext"><h2>Wettermodelle im Vergleich</h2>' .
+        '<p>'.$place.' <span aria-hidden="true">&middot;</span> n&auml;chste 24 Stunden</p></div></div>' .
+        '<div class="dwx-mc-controls">'.$refresh.'</div></header>';
 
+    $agreementClass = !$isComparable ? 'is-unknown' :
+        (str_contains($agree, 'Hohe') ? 'is-high' :
+        (str_contains($agree, 'Mittlere') ? 'is-medium' : 'is-low'));
+    $html .= '<section class="dwx-mc-overview" aria-label="Abweichungen der Wettermodelle">' .
+        '<div class="dwx-mc-agreement '.$agreementClass.'">' .
+        '<span class="dwx-mc-eyebrow">ICON-D2 <span aria-hidden="true">&harr;</span> ECMWF</span>' .
+        '<strong>'.$this->dwEsc($agree).'</strong>' .
+        '<span class="dwx-mc-hint">Modell&uuml;bereinstimmung, keine Vorhersagegenauigkeit</span></div>' .
+        '<div class="dwx-mc-differences">';
+    foreach ([
+        ['label'=>'Temperaturdifferenz', 'key'=>'temp_mae_c', 'digits'=>1, 'unit'=>'&deg;C'],
+        ['label'=>'Niederschlagsdifferenz', 'key'=>'rain_diff_mm', 'digits'=>1, 'unit'=>'mm'],
+        ['label'=>'PV-Ertragsdifferenz', 'key'=>'pv_diff_kwh', 'digits'=>1, 'unit'=>'kWh']
+    ] as $datum) {
+        $value = $isComparable ? ($cmp[$datum['key']] ?? null) : null;
+        $html .= '<div class="dwx-mc-difference"><span>'.$datum['label'].'</span><strong>' .
+            $this->dwFmt($value, $datum['digits']).' <small>'.$datum['unit'].'</small></strong></div>';
+    }
+    $html .= '</div></section>' .
+        '<div class="dwx-mc-sectionheading"><h3>Prognosewerte je Modell</h3>' .
+        '<span>24-Stunden-Vergleich &middot; Datenstand pro Quelle</span></div>' .
+        '<section class="dwx-mc-sources" aria-label="Modellwerte">';
+
+    foreach ($models as $code=>$model) {
+        $summary = $this->dwMiniSummary($joined, $code);
+        $status = is_array($info[$code] ?? null) ? $info[$code] : [];
+        $state = (string)($status['state'] ?? 'unavailable');
+        if (!isset($stateLabel[$state])) $state = 'unavailable';
+        $fresh = (bool)($status['fresh'] ?? false);
+        $age = $status['age_min'] ?? null;
+        $successfulAt = (int)($status['ts'] ?? 0);
+        $lastAttempt = (int)($status['last_attempt_ts'] ?? 0);
+        $sourceError = trim((string)($status['error'] ?? ''));
+        $stampText = $successfulAt > 0 ? date('d.m. H:i', $successfulAt).' Uhr' : 'noch nie';
+        $ageText = $age === null ? '' : ' &middot; '.$this->dwFmt($age,0).' min alt';
+        $html .= '<article class="dwx-mc-source dwx-mc-state-'.$state.'" data-model="'.$code.'">' .
+            '<div class="dwx-mc-sourcehead"><div><div class="dwx-mc-tag">'.$model['tag'].'</div>' .
+            '<h4>'.$model['name'].'</h4></div><span class="dwx-mc-status">'.$stateLabel[$state].'</span></div>' .
+            '<p class="dwx-mc-caption">'.$model['caption'].'</p>' .
+            '<div class="dwx-mc-primary"><span>Niederschlag</span><strong>' .
+            $this->dwFmt($summary['rain'],1).' <small>mm / 24 h</small></strong></div>' .
+            '<div class="dwx-mc-sourcefacts">';
+        foreach ([
+            ['name'=>'&Oslash; Temperatur', 'val'=>$summary['tempAvg'], 'unit'=>'&deg;C', 'digits'=>1],
+            ['name'=>'Sonnenschein', 'val'=>$summary['sun'], 'unit'=>'h', 'digits'=>1],
+            ['name'=>'Globalstrahlung', 'val'=>$summary['ghi_kwhm2'], 'unit'=>'kWh/m&sup2;', 'digits'=>2],
+        ] as $fact) {
+            $html .= '<div><span>'.$fact['name'].'</span><strong>'.$this->dwFmt($fact['val'],$fact['digits']) .
+                ' <small>'.$fact['unit'].'</small></strong></div>';
+        }
+        $html .= '</div>' .
+            '<div class="dwx-mc-sourcefoot"><span>Letzter Erfolg:</span> ' .
+            $this->dwEsc($stampText).$ageText.'</div>';
+        // Native details keep diagnostic information accessible without overwhelming the card.
+        $html .= '<details class="dwx-mc-diagnostics"><summary>Datenstatus &amp; Hinweise <span aria-hidden="true">&#8964;</span></summary>' .
+            '<div><strong>'.$this->dwEsc((string)($status['label'] ?? 'Status unbekannt')).'</strong>' .
+            '<p>Letzter erfolgreicher Abruf: '.$this->dwEsc($stampText).'.</p>' .
+            ($lastAttempt > 0 ? '<p>Letzter Abrufversuch: '.date('d.m. H:i',$lastAttempt).' Uhr &middot; ' .
+                (($status['last_attempt_result'] ?? '') === 'ok' ? 'erfolgreich' : 'fehlgeschlagen').'.</p>' : '') .
+            ($sourceError !== '' ? '<p class="dwx-mc-diagnostic-error">Fehler: '.$this->dwEsc($sourceError).'</p>' : '') .
+            (!$fresh ? '<p>Dieser Datensatz ist derzeit nicht f&uuml;r Automationen freigegeben.</p>' : '') .
+            '</div></details></article>';
+    }
+    $html .= '</section>';
+    if (empty($info['mos']['fresh']) ||
+        (!empty($info['icon']['state']) && $info['icon']['state'] !== 'disabled' && empty($info['icon']['fresh'])) ||
+        (!empty($info['ecmwf']['state']) && $info['ecmwf']['state'] !== 'disabled' && empty($info['ecmwf']['fresh']))) {
+        $html .= '<div class="dwx-mc-stale-note" role="status">' .
+            '<strong>Einzelne Quellen sind nicht aktuell.</strong> Die Diagramme k&ouml;nnen gespeicherte ' .
+            'Vorhersagen enthalten und sind kein Nachweis f&uuml;r aktuelle Automationsdaten. ' .
+            'Der Status jeder Quelle steht direkt in ihrer Karte.</div>';
+    }
+
+    // Recolor only this tile; other charts and tile styles are not changed.
+    $paletteFrom = ['#47d3b7','#88aaff'];
+    $paletteTo = ['#e8c176','#98c5aa'];
+    $temperatureChart = str_replace($paletteFrom,$paletteTo,$this->dwChartCompareSvg($joined, 'temp'));
+    $rainChart = str_replace($paletteFrom,$paletteTo,$this->dwChartCompareSvg($joined, 'rain'));
+    $html .= '<div class="dwx-mc-sectionheading dwx-mc-graphheading"><h3>Stundenverlauf</h3>' .
+        '<span>Ausgew&auml;hlte Wettermodelle &middot; je Stunde</span></div>' .
+        '<div class="dwx-mc-legend"><span><i style="background:#e1e4e9"></i>MOSMIX</span>' .
+        '<span><i style="background:#e8c176"></i>ICON-D2</span>' .
+        '<span><i style="background:#98c5aa"></i>ECMWF</span></div>' .
+        '<div class="dwx-mc-charts">' .
+        '<section class="dwx-mc-chart"><header><h4>Temperatur</h4><span>&deg;C &middot; Prognose</span></header>' .
+        '<div class="dwx-mc-scroll">'.$temperatureChart.'</div></section>' .
+        '<section class="dwx-mc-chart"><header><h4>Niederschlag</h4><span>mm je Stunde</span></header>' .
+        '<div class="dwx-mc-scroll">'.$rainChart.'</div></section>' .
+        '</div>' .
+        '<details class="dwx-mc-method"><summary>Datenquellen &amp; Methodik <span aria-hidden="true">&#8964;</span></summary>' .
+        '<div><p>Die &Uuml;bereinstimmung ist ein heuristischer Vergleich von ICON-D2 und ECMWF anhand von Temperatur, ' .
+        'Niederschlagsmenge und gesch&auml;tztem PV-Ertrag. Sie sagt <strong>nicht</strong> aus, welches Modell zutrifft ' .
+        'oder wie wahrscheinlich eine Vorhersage ist.</p><p>DWD MOSMIX_L ist statistisch optimiert und verarbeitet ' .
+        'unter anderem ICON- und IFS-Ergebnisse; die drei Quellen sind daher nicht unabh&auml;ngig. ' .
+        'Die angezeigten Modellwerte sind Vorhersagen, keine Messwerte. Fehlende Werte bleiben als Strich sichtbar.</p></div></details>';
+    return $html.$this->dwFooter($stationName,$stationId,$forecastStamp,$warnStamp,$warnOK,true).'</section>';
+}
 
 private function dwWarningHtml(array $warnings, bool $warnOK, int $warnStamp): string
 {

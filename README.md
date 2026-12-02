@@ -1,3 +1,7 @@
+## Update 1.1.21: Wettermodelle im Vergleich
+
+Die Modellvergleichskachel zeigt jetzt einen kompakten Vergleich mit Uebereinstimmung, mittlerer Temperaturdifferenz, Niederschlagsdifferenz und PV-Ertragsdifferenz. Der Datenstatus je Quelle ist auf einen Blick sichtbar. Die bisherigen Werte, Fehlerdetails, Temperatur-/Niederschlagsverlauf, Quellenangaben und die manuelle Aktualisierung bleiben erhalten. Die aufklappbaren Diagnosedetails enthalten exakte Zeitstempel und Fehlertexte. Die neue Ansicht erscheint in der Einzelkachel und in der Hauptkachel. Vorhandene Instanzen, Instanzeinstellungen und Automationsvariablen bleiben erhalten.
+
 # DWD Weather PV – IP-Symcon Modul
 
 **GitHub-installierbare Modulbibliothek für IP-Symcon ≥ 8.1**. Überführt das bisherige DWD-MOSMIX/PV-Skript V3.5 in eine Instanz mit konfigurierbaren Eigenschaften, eigenem WebHook, Timersteuerung und von anderen Instanzen getrennten Daten.

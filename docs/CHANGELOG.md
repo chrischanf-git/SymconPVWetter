@@ -1,3 +1,13 @@
+## 1.1.21 (02.12.2026) - Modellvergleich modernisiert
+
+- Kachel 5 in den einheitlichen dunklen, reduzierten Stil ueberfuehrt.
+- Modelluebereinstimmung und Abweichungen fuer Temperatur, Niederschlag und PV-Ertrag oben zusammengefasst.
+- Je Wettermodell kompakte 24h-Kennwerte mit Status: neuer Abruf, gueltiger Cache, Cache nach Fehler, veraltet, deaktiviert oder fehlend.
+- Abrufstatus, Zeitstempel und Fehlermeldungen bleiben in aufklappbaren Diagnosedetails erhalten; eine stoerungsbedingte Cache-Nutzung wird nicht als neuer Abruf ausgewiesen.
+- Temperatur- und Niederschlagsdiagramm vollstaendig erhalten, aber mit einheitlichen Symbolfarben Weiss/Gold/Salbeigruen in dieser Kachel.
+- Geschuetzten manuellen WebHook-Abruf und sein Feedback unveraendert uebernommen; funktioniert in Einzelkachel und Hauptkachel.
+- Nur Darstellung veraendert, keine Aenderungen an Modell-Daten, PV-Berechnung, sechs Kachel-IDs, gespeicherten Werten oder Symcon SDK-Transportfix v1.1.20.
+
 ## 1.1.20 (02.12.2026) – Fehlerbehebung SDK-Datenuebertragung
 
 - Behebt `Warning: Cannot auto-convert value for parameter Value (Type is not supported)` beim Uebernehmen der Instanzeinstellungen (zuvor Zeilen 153 und 1030 in `DWDWeather/module.php`).
