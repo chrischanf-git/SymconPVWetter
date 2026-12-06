@@ -79,18 +79,113 @@ button:focus-visible{outline:2px solid #f3c976;outline-offset:3px}
 @media(max-width:950px){.dwm-card[data-key]{grid-column:span 6}.dwm-card{min-height:175px}.dwm{padding:14px}}
 @media(max-width:560px){.dwm{padding:10px}.dwm-head{align-items:flex-start;flex-direction:column}.dwm-heading{font-size:24px}.dwm-topright{justify-content:flex-start}.dwm-overview{grid-template-columns:1fr;gap:9px}.dwm-card[data-key]{grid-column:span 1}.dwm-card{min-height:145px;padding:13px;gap:8px}.dwm-metric{font-size:25px}.dwm-description{font-size:11px}.dwm-content>.dwx{padding:2px 0}}
 @media(prefers-reduced-motion:reduce){.dwm-card{transition:none}.dwm-card:hover{transform:none}}
+
+/* DWD-UI-FIX-V124 */
+/* DWD UI 1.1.24: compact, responsive SDK dashboard. Keep chart/forecast renderers. */
+.dwm{padding:9px 11px 14px;min-height:0}
+.dwm-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;margin:0 0 9px}
+.dwm-head>div:first-child{min-width:0}
+.dwm-brand{display:none!important}
+.dwm-heading{font-size:clamp(17px,2.1vw,22px);line-height:1.15;letter-spacing:-.02em;margin:0 0 2px}
+.dwm-description{font-size:10px;line-height:1.3;color:#98a3b0}
+.dwm-topright{gap:5px;flex-wrap:nowrap;align-items:center;justify-content:flex-end}
+.dwm-badge,.dwm-action{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;min-width:29px;min-height:29px;padding:0;border-radius:6px;line-height:1;font-size:17px;font-weight:720;letter-spacing:0;white-space:nowrap;overflow:hidden}
+.dwm-badge{color:#a7dfb4;border-color:#41644b;background:#203126;cursor:pointer}
+.dwm-badge[data-status="warning"]{color:#f2ca8b;border-color:#80683b;background:#383020}
+.dwm-badge[data-status="error"]{color:#efb3a5;border-color:#89524c;background:#3a2727}
+.dwm-action{color:#f0d093;border-color:#6a5734;background:#30291e;cursor:pointer}
+.dwm-action:disabled{opacity:.5}
+.dwm-alert{margin:0 0 8px;padding:7px 10px;font-size:11px}
+.dwm-overview{gap:8px;min-width:0}
+.dwm-card{min-height:124px;padding:12px 13px 10px;gap:7px}
+.dwm-cardhead{gap:5px}
+.dwm-symbol{flex-basis:26px;width:26px;height:26px;font-size:14px}
+.dwm-cardtitle{gap:7px;min-width:0}
+.dwm-title{font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+.dwm-open{font-size:10px}
+.dwm-mainline{gap:5px}
+.dwm-metric{font-size:clamp(20px,2.5vw,25px)}
+.dwm-meta{font-size:11px;line-height:1.35}
+.dwm-bottom{padding-top:6px;font-size:9px}
+.dwm-spark{height:42px;margin:0 0 -3px}
+.dwm-week-feature{min-width:0}
+.dwm-detail{min-width:0}
+.dwm-detailnav{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:nowrap;margin:0 0 5px}
+.dwm-back{flex:0 0 auto;min-width:29px;min-height:29px;padding:3px 8px;font-size:16px;line-height:1;border-radius:5px}
+.dwm-detailtitle{min-width:0;font-size:15px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dwm-tabs{display:flex;gap:4px;flex-wrap:wrap;margin:5px 0 9px;align-items:center}
+.dwm-tab{min-width:0;min-height:27px;padding:4px 7px;border-radius:5px;font-size:10px;line-height:1.2;white-space:nowrap}
+.dwm-content{min-width:0;max-width:100%;overflow-x:visible}
+.dwm-content>.dwx{max-width:100%;min-width:0;padding:2px 0 8px}
+.dwm-foot{margin-top:11px;font-size:9px;gap:7px}
+/* The 7-day feature was spanning 12 implicit columns even on the single-column mobile grid. */
+@media(max-width:950px){.dwm-card{min-height:125px}}
+@media(max-width:600px){
+ .dwm{padding:8px 8px 12px}
+ .dwm-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-bottom:8px}
+ .dwm-topright{justify-content:flex-end}
+ .dwm-heading{font-size:18px}
+ .dwm-description{font-size:10px}
+ .dwm-overview{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;align-content:start}
+ .dwm-overview.hidden{display:none!important}
+ .dwm-overview>.dwm-week-feature,.dwm-overview>.dwm-card,.dwm-card[data-key],.dwm-week-feature{grid-column:1 / -1!important;grid-row:auto!important;width:100%!important;max-width:100%!important;min-width:0!important}
+ .dwm-card{display:flex!important;flex-direction:column!important;min-height:104px!important;height:auto!important;padding:10px 12px!important;gap:6px!important}
+ .dwm-card.dwm-warning-card{min-height:94px!important}
+ .dwm-spark{height:34px}
+ .dwm-week-feature .dwm-week-open{right:7px;top:7px;padding:5px 7px;font-size:10px}
+ .dwm-week-feature .dwx-week-header{padding-right:70px}
+ .dwm-detailnav{margin:1px 0 5px;gap:7px}
+ .dwm-detailtitle{font-size:14px}
+ .dwm-tabs{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;overscroll-behavior-x:contain;margin:4px 0 7px;padding-bottom:3px}
+ .dwm-tab{flex:0 0 auto;padding:5px 7px;font-size:10px;min-height:26px}
+ .dwm-content{overflow-x:visible!important}
+ .dwm-foot{display:none}
+}
+@media(max-width:360px){.dwm-tab{padding:4px 6px}.dwm-card{padding:9px 10px!important}}
+@media(prefers-reduced-motion:reduce){.dwm-card,.dwm-tab{transition:none!important}}
+
+
+/* DWD-v1.1.25 desktop cards restore */
+/* V1.1.25: restore v1.1.23 desktop card geometry, retain v1.1.24 mobile fix. */
+@media (min-width:951px) {
+  .dwm-overview{gap:12px}
+  .dwm-card{min-height:188px;padding:18px 18px 15px;gap:11px}
+  .dwm-cardhead{gap:8px}
+  .dwm-symbol{flex-basis:32px;width:32px;height:32px;font-size:16px}
+  .dwm-cardtitle{gap:9px}
+  .dwm-title{font-size:13px}
+  .dwm-open{font-size:11px}
+  .dwm-mainline{gap:7px}
+  .dwm-metric{font-size:28px}
+  .dwm-meta{font-size:12px;line-height:1.45}
+  .dwm-bottom{padding-top:8px;font-size:10px}
+  .dwm-spark{height:60px;margin:0}
+  .dwm-card[data-key="week"]{grid-column:span 12}
+  .dwm-card[data-key="hour"]{grid-column:span 5}
+  .dwm-card[data-key="warnings"]{grid-column:span 3}
+  .dwm-card[data-key="pv"]{grid-column:span 4}
+  .dwm-card[data-key="models"]{grid-column:span 5}
+  .dwm-card[data-key="reality"]{grid-column:span 7}
+}
+@media (max-width:600px) {
+  .dwm-overview{grid-template-columns:minmax(0,1fr)!important}
+  .dwm-overview>.dwm-week-feature,.dwm-overview>.dwm-card{
+     grid-column:1 / -1!important;grid-row:auto!important;width:100%!important;max-width:100%!important;min-width:0!important
+  }
+}
+
 </style>
 </head>
 <body>
 <main class="dwm" id="dwm-root">
   <div class="dwm-head">
-    <div><div class="dwm-brand">DWD &nbsp;•&nbsp; Wetter und PV</div><div class="dwm-heading" id="dwm-location">Wetterstandort</div><div class="dwm-description" id="dwm-stamp">Noch keine Wetterdaten geladen</div></div>
-    <div class="dwm-topright"><span class="dwm-badge" id="dwm-quality">Datenstatus: offen</span><button type="button" class="dwm-action" id="dwm-refresh">↻ Aktualisieren</button></div>
+    <div><div class="dwm-heading" id="dwm-location">Wetterstandort</div><div class="dwm-description" id="dwm-stamp">Noch keine Wetterdaten geladen</div></div>
+    <div class="dwm-topright"><span class="dwm-badge" id="dwm-quality">Datenstatus: offen</span><button type="button" class="dwm-action" id="dwm-refresh" title="Wetterdaten aktualisieren" aria-label="Wetterdaten aktualisieren">↻</button></div>
   </div>
   <div class="dwm-alert" id="dwm-alert" role="status"></div>
   <section id="dwm-overview" class="dwm-overview" aria-label="Übersicht der Wetterkacheln"></section>
   <section id="dwm-detail" class="dwm-detail" aria-label="Ausgewählte Wetterkachel">
-    <div class="dwm-detailnav"><button class="dwm-back" id="dwm-back" type="button">← Übersicht</button><span class="dwm-detailtitle" id="dwm-detailtitle"></span></div>
+    <div class="dwm-detailnav"><button class="dwm-back" id="dwm-back" type="button" title="Zur Übersicht" aria-label="Zur Übersicht">←</button><span class="dwm-detailtitle" id="dwm-detailtitle"></span></div>
     <nav class="dwm-tabs" id="dwm-tabs" aria-label="Kachel wechseln"></nav>
     <div class="dwm-content" id="dwm-content"></div>
   </section>
@@ -200,7 +295,7 @@ function applyDashboardData(data){
  pvLiveState=data.live&&typeof data.live==='object'?data.live:{};
  dashboardState=data;$('dwm-location').textContent=data.location||'Standort noch nicht gewählt';
  $('dwm-stamp').textContent=data.updated?'Letzte Berechnung: '+data.updated:'Noch keine Berechnung vorhanden';
- $('dwm-quality').textContent=data.quality||'Datenstatus: offen';$('dwm-refresh').disabled=!data.configured;
+ dwmSetQuality(data.quality||'Datenstatus: offen');$('dwm-refresh').disabled=!data.configured;
  if(data.notice)showNotice(String(data.notice));
  renderOverview();if(selectedKey!==null)choose(selectedKey);
 }
@@ -241,6 +336,215 @@ $('dwm-refresh').addEventListener('click',()=>{
  requestAction('DashboardRefresh',true);
  showNotice('Aktualisierung wird angefragt …');
 });
+/* DWD dashboard UI v1.1.24; uses the existing choose(), showNotice() and update payload. */
+function dwmSetQuality(text) {
+  const badge=$('dwm-quality');
+  const value=String(text||'Datenstatus offen');
+  badge.title=value;
+  badge.setAttribute('aria-label','Datenstatus: '+value);
+  const error=/fehlt|fehler|veraltet|ungueltig|ungültig|nicht verfügbar/i.test(value);
+  const warning=!error&&/eingeschr|teilweise|warn/i.test(value);
+  badge.dataset.status=error?'error':(warning?'warning':'ready');
+  badge.textContent=error?'!':(warning?'⚠':'✓');
+}
+function dwmOpenWarnings(event){
+  const target=event.target&&event.target.closest ? event.target.closest('a[href*="dwd_view=warnings"], [data-dwm-nav="warnings"]') : null;
+  if(!target||!dashboardState.items.some(i=>i.key==='warnings'))return;
+  // Prevent a separate webHook page with no way back to the main tile.
+  event.preventDefault();
+  event.stopPropagation();
+  if(typeof event.stopImmediatePropagation==='function')event.stopImmediatePropagation();
+  choose('warnings');
+}
+$('dwm-root').addEventListener('click',dwmOpenWarnings,true);
+$('dwm-quality').setAttribute('tabindex','0');
+$('dwm-quality').setAttribute('role','button');
+$('dwm-quality').addEventListener('click',()=>showNotice($('dwm-quality').title));
+$('dwm-quality').addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();showNotice($('dwm-quality').title)}
+});
+
+/* DWD sticky Y scales v1.1.24 - works with original inline SVGs and no network calls.
+   Applies to weather, PV watt and PV measured/history chart scroll regions.
+   Only scroll areas with a true Y axis are touched; 24h slot diagram and
+   7-day calendar bars (no Y axis) are intentionally left alone. */
+(function () {
+  'use strict';
+  if (window.__dwdStickyAxesV124) return;
+  window.__dwdStickyAxesV124 = true;
+  const SELECTOR = '.dwx-chart-scroll, .dwx-mc-scroll';
+  const STYLE_MARKER = 'dwd-v124-axis-style';
+  const style = document.createElement('style');
+  style.id = STYLE_MARKER;
+  style.textContent = '.dwd-axis-fixed{position:absolute;z-index:9;pointer-events:none;overflow:hidden;border-right:1px solid #434951;box-sizing:border-box}.dwd-axis-fixed svg{display:block;position:absolute;left:0;top:0;max-width:none!important;min-width:0!important;transform:none!important}.dwd-axis-fixed text{pointer-events:none}';
+  (document.head || document.documentElement).appendChild(style);
+  let requested = false;
+  let axisCounter = 0;
+  function update() {
+    requested = false;
+    document.querySelectorAll(SELECTOR).forEach(function (scroll) {
+      if (!scroll.isConnected || scroll.clientWidth < 60) return;
+      const svg = scroll.querySelector('svg[viewBox]');
+      const parent = scroll.parentElement;
+      if (!svg || !parent) return;
+      const existing = parent.querySelector(':scope > .dwd-axis-fixed[data-axis-for="'+(scroll.dataset.dwdAxisId || '')+'"]');
+      if (scroll.scrollWidth <= scroll.clientWidth + 6) {
+        if (existing) existing.remove();
+        return;
+      }
+      const bbox = svg.getBoundingClientRect();
+      if (bbox.width < 80 || bbox.height < 30) return;
+      // All SVG renderers use a 48-51-unit left gutter for their Y tick values.
+      const vb = svg.viewBox && svg.viewBox.baseVal;
+      const logicalScale = vb && vb.width > 0 ? (bbox.width / vb.width) : 1;
+      const scaleWidth = Math.max(43, Math.min(64, Math.ceil(58 * logicalScale)));
+      if (!scroll.dataset.dwdAxisId) scroll.dataset.dwdAxisId = 'dwdaxis'+(++axisCounter);
+      const axisId = scroll.dataset.dwdAxisId;
+      let overlay = [...parent.children].find(el => el.classList && el.classList.contains('dwd-axis-fixed') && el.dataset.axisFor === axisId);
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.className = 'dwd-axis-fixed';
+        overlay.dataset.axisFor = axisId;
+        overlay.setAttribute('aria-hidden', 'true');
+        const clone = svg.cloneNode(true);
+        clone.classList.add('dwd-axis-clone');
+        clone.removeAttribute('role');
+        clone.removeAttribute('aria-label');
+        overlay.appendChild(clone);
+        const ps = getComputedStyle(parent);
+        if (ps.position === 'static') parent.style.position = 'relative';
+        parent.appendChild(overlay);
+      }
+      const clone = overlay.firstElementChild;
+      const css = getComputedStyle(scroll);
+      const scrollBox = scroll.getBoundingClientRect();
+      const parentBox = parent.getBoundingClientRect();
+      overlay.style.left = (scrollBox.left - parentBox.left + parseFloat(css.borderLeftWidth || 0) + parseFloat(css.paddingLeft || 0)) + 'px';
+      overlay.style.top = (scrollBox.top - parentBox.top + parseFloat(css.borderTopWidth || 0) + parseFloat(css.paddingTop || 0)) + 'px';
+      overlay.style.height = bbox.height + 'px';
+      overlay.style.width = scaleWidth + 'px';
+      overlay.style.background = 'rgb(18,20,24)';
+      clone.style.width = bbox.width + 'px';
+      clone.style.height = bbox.height + 'px';
+    });
+  }
+  function schedule() {
+    if (requested) return;
+    requested = true;
+    requestAnimationFrame(update);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule, {once:true});
+  else schedule();
+  document.addEventListener('toggle', schedule, true); // opening model/PV chart details
+  window.addEventListener('resize', schedule);
+  if ('ResizeObserver' in window) {
+    const resizeObserver = new ResizeObserver(schedule);
+    const observeSections = () => document.querySelectorAll('.dwm-content, .dwm-overview, .dwx-chart-block, .dwx-mc-charts, .dwx-pvr-chart').forEach(el => {
+      if (!el.dataset.dwdAxisObserve) {el.dataset.dwdAxisObserve='1';resizeObserver.observe(el)}
+    });
+    observeSections();
+    const mutationObserver = new MutationObserver(mutations => {
+      // Clone additions are already tagged; avoid repeated rendering loops.
+      const interesting = mutations.some(m => [...m.addedNodes].some(n => n.nodeType===1 && !n.classList?.contains('dwd-axis-fixed')));
+      if (interesting) {observeSections();schedule()}
+    });
+    mutationObserver.observe(document.body || document.documentElement,{subtree:true,childList:true});
+  }
+  window.DWDRefreshStickyAxes = schedule;
+})();
+
+/* DWDWeather 1.1.25 - chart enlargement, delegated for HTML SDK and HTMLBox. */
+(function(){
+ 'use strict';
+ if(window.__dwdChartZoom125)return;
+ window.__dwdChartZoom125=true;
+ const sourceSelector='.dwx-chart-scroll,.dwx-mc-scroll,.dwx-hours-canvas,.dwx-pvf-bars';
+ const activateSelector='.dwx-chart-scroll svg[viewBox],.dwx-mc-scroll svg[viewBox],.dwx-hours-canvas svg[viewBox],.dwx-pvf-bars';
+ let down=null,dialog=null;
+ const css=document.createElement('style');css.id='dwd-chart-zoom-style';
+ css.textContent=`
+ .dwx-chart-scroll,.dwx-mc-scroll,.dwx-hours-canvas,.dwx-pvf-bars{cursor:zoom-in}
+ .dwx-chart-scroll:focus-visible,.dwx-mc-scroll:focus-visible,.dwx-hours-canvas:focus-visible,.dwx-pvf-bars:focus-visible{outline:2px solid #f0c77e;outline-offset:3px}
+ .dwd-zoom{border:1px solid #555c65;border-radius:12px;background:#12161a;color:#eff1f5;padding:0;width:min(96vw,1600px);max-width:96vw;max-height:92vh;box-shadow:0 20px 70px #000b}
+ .dwd-zoom::backdrop{background:rgba(0,0,0,.84)}
+ .dwd-zoom-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:3;background:#191e23;border-bottom:1px solid #3c4650;padding:11px 15px}
+ .dwd-zoom-title{font:650 16px/1.3 system-ui,sans-serif;overflow-wrap:anywhere;min-width:0}
+ .dwd-zoom-close{background:#30271b;color:#f0d093;border:1px solid #8e7547;border-radius:7px;min-width:40px;min-height:40px;font:700 19px/1 system-ui,sans-serif;cursor:pointer}
+ .dwd-zoom-scroller{overflow:auto;max-height:calc(92vh - 75px);padding:17px 18px 24px;overscroll-behavior:contain}
+ .dwd-zoom-chart{width:max(1050px,100%);min-height:310px;display:block;position:relative}
+ .dwd-zoom-chart>svg{display:block;width:100%!important;min-width:1050px!important;height:auto!important;max-width:none!important}
+ .dwd-zoom-chart .dwx-hours-canvas{width:100%;min-width:1050px}
+ .dwd-zoom-chart .dwx-pvf-bars{min-width:1050px;gap:12px}
+ .dwd-zoom-chart .dwx-pvf-plot{height:210px}
+ .dwd-zoom-help{color:#aab4bf;font:11px/1.5 system-ui,sans-serif;margin:8px 0 0}
+ @media(max-width:600px){.dwd-zoom{max-width:100vw;width:100vw;max-height:94vh;border-radius:7px}.dwd-zoom-scroller{max-height:calc(94vh - 62px);padding:9px}.dwd-zoom-chart{min-width:1040px}}
+ `;
+ document.head.append(css);
+ function getWrap(el){
+   if(!(el instanceof Element))return null;
+   const wrap=el.closest(sourceSelector);
+   if(!wrap||wrap.closest('.dwd-zoom'))return null;
+   if(wrap.classList.contains('dwx-pvf-bars'))return wrap;
+   if(wrap.querySelector(activateSelector))return wrap;
+   return null;
+ }
+ function getTitle(wrap){
+   const parent=wrap.closest('.dwx-mc-chart,.dwx-chart-block,.dwx-pvr-chart,.dwx-pvcp-chart,.dwx-hours-section,.dwx-pvf-days')||wrap.parentElement;
+   const title=parent?.querySelector('.dwx-chart-head h3,.dwx-chart-head h4,header h4,.dwx-pvf-sectionhead h3,h3,h4');
+   return title?.textContent?.trim()||'Diagramm';
+ }
+ function ensureDialog(){
+   if(dialog?.isConnected)return dialog;
+   dialog=document.createElement('dialog');dialog.className='dwd-zoom';dialog.setAttribute('aria-label','Vergrößertes Wetterdiagramm');
+   dialog.innerHTML='<div class="dwd-zoom-head"><div class="dwd-zoom-title" id="dwd-zoom-title"></div><button type="button" class="dwd-zoom-close" aria-label="Diagramm schließen" title="Schließen">×</button></div><div class="dwd-zoom-scroller"><div class="dwd-zoom-chart"></div><p class="dwd-zoom-help">Für weitere Zeiträume horizontal scrollen. Schließen mit × oder Esc.</p></div>';
+   dialog.querySelector('.dwd-zoom-close').addEventListener('click',()=>dialog.close());
+   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+   document.body.append(dialog);return dialog;
+ }
+ function show(wrap){
+   const zoom=ensureDialog(),box=zoom.querySelector('.dwd-zoom-chart');
+   zoom.querySelector('.dwd-zoom-title').textContent=getTitle(wrap);
+   box.replaceChildren();
+   // Clone the original graphical content; never clone the fixed-axis overlay.
+   const source=wrap.matches('.dwx-pvf-bars')?wrap:wrap.querySelector('svg[viewBox]:not(.dwd-axis-clone)');
+   if(!source)return;
+   const clone=source.cloneNode(true);
+   clone.removeAttribute('tabindex');clone.removeAttribute('role');
+   clone.style.cursor='default';
+   box.append(clone);
+   if(!zoom.open){if(typeof zoom.showModal==='function')zoom.showModal();else zoom.setAttribute('open','');}
+   zoom.querySelector('.dwd-zoom-scroller').scrollLeft=0;
+   zoom.querySelector('.dwd-zoom-close').focus({preventScroll:true});
+ }
+ document.addEventListener('pointerdown',e=>{if(e.isPrimary){const w=getWrap(e.target);down=w?{x:e.clientX,y:e.clientY,wrap:w}:null}},true);
+ document.addEventListener('click',e=>{
+   if(e.target.closest?.('.dwd-zoom'))return;
+   const wrap=getWrap(e.target);
+   if(!wrap||e.target.closest?.('button,a,input,summary'))return;
+   if(down&&down.wrap===wrap&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>12)return;
+   // No navigation is performed, chart zoom is purely a local visual action.
+   show(wrap);
+ },true);
+ document.addEventListener('keydown',e=>{
+   if(e.key!=='Enter'&&e.key!==' ')return;
+   const wrap=getWrap(e.target);
+   if(!wrap||e.target!==wrap)return;
+   e.preventDefault();show(wrap);
+ },true);
+ // Make all chart regions keyboard accessible (including dynamically inserted ones).
+ function mark(){document.querySelectorAll(sourceSelector).forEach(w=>{
+   if(w.dataset.dwdZoomReady)return;
+   if(w.matches('.dwx-pvf-bars')||w.querySelector(activateSelector)){
+     w.dataset.dwdZoomReady='1';w.tabIndex=0;w.setAttribute('role','button');
+     w.setAttribute('aria-label',getTitle(w)+' vergrößern');
+     w.title='Diagramm vergrößern';
+   }
+ })}
+ const observer=new MutationObserver(()=>{if(!document.body)return;queueMicrotask(mark)});
+ function init(){mark();observer.observe(document.body,{subtree:true,childList:true})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
 try{applyDashboardData(JSON.parse($('dwm-initial').textContent||'{}'));}catch(error){console.error('DWD dashboard init',error);applyDashboardData({configured:false,items:[]})}
 </script>
 </body></html>

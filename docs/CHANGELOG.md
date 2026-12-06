@@ -1,3 +1,20 @@
+## 1.1.25 – Original-Desktop-Layout, Diagramm-Zoom, Wetter-Archiv (06.12.2026)
+
+- Desktop-Übersichtskarten ab 951 px wie in v1.1.23 (Abstände/Breite/Kartenhöhe); Mobilkorrekturen aus v1.1.24 bleiben erhalten.
+- Klick/Tipp auf Diagramme öffnet eine große, scrollbar lesbare Ansicht mit ×-Schließen und Esc-Taste. Funktioniert in HTML-SDK-Hauptkachel und eigenständigen HTMLBoxen.
+- In der Instanz neuer Bereich „Wetter-Archiv“ mit optionaler Auswahl einer Archive-Control-Instanz und einzelner Wetterwerte.
+- Gewählte Werte werden als numerische Variablen in einer „Wetter-Archiv“-Kategorie unter der Wetterinstanz angelegt und optional über Archive Control geloggt. Forecast-Snapshots stündlich, Ist-Außentemperatur bei gültigen Sensorupdates; unplausible/alte Werte nicht erfassen.
+- Vorhandene Variablen, Logging-Historien, PV-Lerndaten, sechs Kacheln, Live-Update, DWD-Abrufe und SDK-JSON-Transport unverändert.
+
+## 1.1.24 – Dashboard smartphone and navigation fixes (06.12.2026)
+
+- Removed redundant DWD Wetter und PV heading; status/refresh are compact accessible icons.
+- Smaller page buttons and back icon, compact header.
+- Fixed responsive CSS grid: the 7-day feature can no longer force 12 implicit columns on mobile.
+- Click on warnings from any embedded forecast opens the internal warnings page; hook fallback includes back/close button.
+- Scrolling SVG chart axes remain visible by a small pinned copy of the Y-axis gutter; no model data or SVG computation changed.
+- IP-Symcon variables, PV-learning history, 6 tiles, HTML SDK JSON strings, live updates and existing IDs unchanged.
+
 ## 1.1.23 (06.12.2026) – PV-Prognose und Ist-Vergleich modernisiert
 
 - Sechste Kachel optisch an die anderen Wetter-/PV-Kacheln angepasst; vier obere Hauptwerte und vier kompakte Zusatzwerte, mobil in zwei Spalten.

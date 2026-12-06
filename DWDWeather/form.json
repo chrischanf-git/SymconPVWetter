@@ -404,6 +404,71 @@
           "caption": "Alte DWD-Kategorie (für einmaligen Import)"
         }
       ]
+    },
+    {
+      "type": "ExpansionPanel",
+      "caption": "Wetter-Archiv (Symcon Archive Control)",
+      "items": [
+        {
+          "type": "Label",
+          "caption": "Optional: Wetterwerte als numerische Historienvariablen unter der Instanz in \"Wetter-Archiv\" anlegen. Nur ausgewaehlte Werte werden im gewaehlten Symcon Archive Control protokolliert."
+        },
+        {
+          "type": "CheckBox",
+          "name": "DW_ARCHIVE_ENABLED",
+          "caption": "Wetter-Archiv aktivieren"
+        },
+        {
+          "type": "SelectModule",
+          "name": "DW_ARCHIVE_ID",
+          "caption": "Archive Control waehlen",
+          "moduleID": "{43192F0B-135B-4CE7-A0A7-1475603F3060}"
+        },
+        {
+          "type": "Label",
+          "caption": "Wichtig: DWD/MOSMIX-Werte sind Prognosen fuer die naechste Stunde, keine gemessenen Ist-Werte. Die Prognose wird im Archiv hoechstens einmal je Stunde erfasst; die Sensor-Aussentemperatur bei gueltigen Messwert-Aenderungen. Fehlende/unplausible Werte werden ignoriert. Daten bleiben beim Deaktivieren erhalten."
+        },
+        {
+          "type": "CheckBox",
+          "name": "DW_ARCHIVE_TEMP_IST",
+          "caption": "Aktuelle Außentemperatur (Mittelwert der gültigen Sensoren)"
+        },
+        {
+          "type": "CheckBox",
+          "name": "DW_ARCHIVE_TEMP_PROGNOSE",
+          "caption": "MOSMIX Temperatur nächste Stunde (°C)"
+        },
+        {
+          "type": "CheckBox",
+          "name": "DW_ARCHIVE_REGEN",
+          "caption": "MOSMIX Niederschlag nächste Stunde (mm)"
+        },
+        {
+          "type": "CheckBox",
+          "name": "DW_ARCHIVE_REGEN_PROB",
+          "caption": "MOSMIX Regenrisiko nächste Stunde (%)"
+        },
+        {
+          "type": "CheckBox",
+          "name": "DW_ARCHIVE_SONNEN_MIN",
+          "caption": "MOSMIX Sonnenschein nächste Stunde (min)"
+        },
+        {
+          "type": "CheckBox",
+          "name": "DW_ARCHIVE_WIND",
+          "caption": "MOSMIX Wind nächste Stunde (km/h)"
+        },
+        {
+          "type": "CheckBox",
+          "name": "DW_ARCHIVE_WOLKEN",
+          "caption": "MOSMIX Bewölkung nächste Stunde (%)"
+        },
+        {
+          "type": "CheckBox",
+          "name": "DW_ARCHIVE_GHI",
+          "caption": "MOSMIX Globalstrahlung nächste Stunde (W/m²)"
+        }
+      ]
     }
   ],
   "actions": [

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../libs/ForecastEngine.php';
+require_once __DIR__ . '/WeatherArchive.php';
 
 /**
  * Instanzfähiges DWD MOSMIX / ICON-D2 / ECMWF Wetter- und PV-Modul.
@@ -11,10 +12,11 @@ require_once __DIR__ . '/../libs/ForecastEngine.php';
 class DWDWeather extends IPSModuleStrict
 {
     use DWDWeatherEngine;
+    use DWDWeatherArchive; // DWD-WEATHER-ARCHIVE-125
 
     private const PREFIX = 'DWDW';
 
-    private const PROPERTY_TYPES = ['DW_MAP_LOCATION'=>'String', 'DW_ORT'=>'String', 'DW_LAT'=>'Float', 'DW_LON'=>'Float', 'DW_HOEHE_M'=>'Integer', 'DW_WARNCELL_ID'=>'String', 'DW_WARNGEBIET_NAME'=>'String', 'DW_STATION_MANUELL'=>'String', 'DW_FALLBACK_STATION'=>'String', 'DW_FALLBACK_NAME'=>'String', 'DW_TAGE'=>'Integer', 'DW_STUNDEN'=>'Integer', 'DW_PV_KWP'=>'Float', 'DW_PV_TILT'=>'Integer', 'DW_PV_AZIMUTH'=>'Integer', 'DW_PV_PR'=>'Float', 'DW_PV_AC_LIMIT_W'=>'Integer', 'DW_VISU_ID'=>'Integer', 'DW_MANUELL_MIN_ABSTAND_S'=>'Integer', 'DW_HTTP_TIMEOUT_S'=>'Integer', 'DW_HTTP_RETRY_PAUSE_MS'=>'Integer', 'DW_OM_ENABLE'=>'Boolean', 'DW_OM_API_KEY'=>'String', 'DW_OM_PRIVATE_USE_ONLY'=>'Boolean', 'DW_PV_ID_TAGESERTRAG'=>'Integer', 'DW_PV_ID_GESAMTERTRAG'=>'Integer', 'DW_PV_ID_LEISTUNG'=>'Integer', 'DW_PV_UNIT_TAGESERTRAG'=>'String', 'DW_PV_UNIT_GESAMTERTRAG'=>'String', 'DW_PV_UNIT_LEISTUNG'=>'String', 'DW_PV_LERN_MIN_TAGE'=>'Integer', 'DW_PV_HISTORIE_TAGE'=>'Integer', 'DW_PV_MESSINTERVALL_MIN'=>'Integer', 'DW_AUSSENTEMP_SENSOREN'=>'String', 'DW_PV_LIVE_MIN_S'=>'Integer', 'DW_PV_LIVE_DELTA_W'=>'Integer', 'DW_PV_LIVE_FORCE_S'=>'Integer', 'DW_PV_LIVE_DAY_S'=>'Integer', 'DW_PV_LIVE_TOTAL_S'=>'Integer'];
+    private const PROPERTY_TYPES = ['DW_MAP_LOCATION'=>'String', 'DW_ORT'=>'String', 'DW_LAT'=>'Float', 'DW_LON'=>'Float', 'DW_HOEHE_M'=>'Integer', 'DW_WARNCELL_ID'=>'String', 'DW_WARNGEBIET_NAME'=>'String', 'DW_STATION_MANUELL'=>'String', 'DW_FALLBACK_STATION'=>'String', 'DW_FALLBACK_NAME'=>'String', 'DW_TAGE'=>'Integer', 'DW_STUNDEN'=>'Integer', 'DW_PV_KWP'=>'Float', 'DW_PV_TILT'=>'Integer', 'DW_PV_AZIMUTH'=>'Integer', 'DW_PV_PR'=>'Float', 'DW_PV_AC_LIMIT_W'=>'Integer', 'DW_VISU_ID'=>'Integer', 'DW_MANUELL_MIN_ABSTAND_S'=>'Integer', 'DW_HTTP_TIMEOUT_S'=>'Integer', 'DW_HTTP_RETRY_PAUSE_MS'=>'Integer', 'DW_OM_ENABLE'=>'Boolean', 'DW_OM_API_KEY'=>'String', 'DW_OM_PRIVATE_USE_ONLY'=>'Boolean', 'DW_PV_ID_TAGESERTRAG'=>'Integer', 'DW_PV_ID_GESAMTERTRAG'=>'Integer', 'DW_PV_ID_LEISTUNG'=>'Integer', 'DW_PV_UNIT_TAGESERTRAG'=>'String', 'DW_PV_UNIT_GESAMTERTRAG'=>'String', 'DW_PV_UNIT_LEISTUNG'=>'String', 'DW_PV_LERN_MIN_TAGE'=>'Integer', 'DW_PV_HISTORIE_TAGE'=>'Integer', 'DW_PV_MESSINTERVALL_MIN'=>'Integer', 'DW_AUSSENTEMP_SENSOREN'=>'String', 'DW_PV_LIVE_MIN_S'=>'Integer', 'DW_PV_LIVE_DELTA_W'=>'Integer', 'DW_PV_LIVE_FORCE_S'=>'Integer', 'DW_PV_LIVE_DAY_S'=>'Integer', 'DW_PV_LIVE_TOTAL_S'=>'Integer', 'DW_ARCHIVE_ENABLED'=>'Boolean', 'DW_ARCHIVE_ID'=>'Integer', 'DW_ARCHIVE_TEMP_IST'=>'Boolean', 'DW_ARCHIVE_TEMP_PROGNOSE'=>'Boolean', 'DW_ARCHIVE_REGEN'=>'Boolean', 'DW_ARCHIVE_REGEN_PROB'=>'Boolean', 'DW_ARCHIVE_SONNEN_MIN'=>'Boolean', 'DW_ARCHIVE_WIND'=>'Boolean', 'DW_ARCHIVE_WOLKEN'=>'Boolean', 'DW_ARCHIVE_GHI'=>'Boolean'];
     // 0 in den erweiterten Feldern bedeutet: keine individuelle Vorgabe.
     // Die Betriebswerte gelten intern, ohne die Instanzkonfiguration vorzubelegen.
     private const INTERNAL_DEFAULTS = [
@@ -84,6 +86,17 @@ class DWDWeather extends IPSModuleStrict
         $this->RegisterPropertyInteger('DW_PV_LIVE_FORCE_S', 0);
         $this->RegisterPropertyInteger('DW_PV_LIVE_DAY_S', 0);
         $this->RegisterPropertyInteger('DW_PV_LIVE_TOTAL_S', 0);
+        // Wetter-Archiv: opt-in, kein Logging ohne Benutzerauswahl.
+        $this->RegisterPropertyBoolean('DW_ARCHIVE_ENABLED', false);
+        $this->RegisterPropertyInteger('DW_ARCHIVE_ID', 0);
+        $this->RegisterPropertyBoolean('DW_ARCHIVE_TEMP_IST', false);
+        $this->RegisterPropertyBoolean('DW_ARCHIVE_TEMP_PROGNOSE', false);
+        $this->RegisterPropertyBoolean('DW_ARCHIVE_REGEN', false);
+        $this->RegisterPropertyBoolean('DW_ARCHIVE_REGEN_PROB', false);
+        $this->RegisterPropertyBoolean('DW_ARCHIVE_SONNEN_MIN', false);
+        $this->RegisterPropertyBoolean('DW_ARCHIVE_WIND', false);
+        $this->RegisterPropertyBoolean('DW_ARCHIVE_WOLKEN', false);
+        $this->RegisterPropertyBoolean('DW_ARCHIVE_GHI', false);
         $this->RegisterPropertyInteger('LegacyCategoryID', 0);
         $this->RegisterAttributeString('ControlToken', '');
         $this->RegisterAttributeInteger('LastManual', 0);
@@ -92,6 +105,8 @@ class DWDWeather extends IPSModuleStrict
         $this->RegisterAttributeString('ResolvedMapLocation', '');
         $this->RegisterAttributeString('ResolvedLocationSummary', '');
         $this->RegisterAttributeString('PvLiveSubscriptions', '[]');
+        $this->RegisterAttributeString('WeatherArchiveManaged', '{}');
+        $this->RegisterAttributeInteger('WeatherArchiveSnapshotHour', 0);
 
         $this->RegisterTimer('ForecastTimer', 0, 'DWDW_ForecastTick($_IPS[\'TARGET\']);');
         $this->RegisterTimer('WarningTimer', 0, 'DWDW_WarningTick($_IPS[\'TARGET\']);');
@@ -107,6 +122,7 @@ class DWDWeather extends IPSModuleStrict
     public function ApplyChanges(): void
     {
         parent::ApplyChanges();
+        $this->dwWeatherArchiveConfigure();
         if (!$this->configurationValid()) {
             foreach (['ForecastTimer', 'WarningTimer', 'MeasureTimer', 'OutdoorTempTimer', 'PvLiveTimer', 'BootstrapTimer', 'ManualTimer'] as $timer) {
                 $this->SetTimerInterval($timer, 0);
@@ -1015,6 +1031,7 @@ class DWDWeather extends IPSModuleStrict
         try {
             $reading = $this->dwOutdoorTemperatureData();
             $this->dwPublishOutdoorTempVariables($reading);
+            $this->dwWeatherArchiveCaptureActual($reading);
             $newFragment = self::OUTDOOR_BEGIN . $this->dwOutdoorTemperatureHtml($reading) . self::OUTDOOR_END;
             $hourId = @IPS_GetObjectIDByIdent('DWD_KACHEL_24H', $this->InstanceID);
             if ($hourId === false) return;
@@ -1290,6 +1307,7 @@ class DWDWeather extends IPSModuleStrict
                 $info['ecmwf']['fresh'] ? $ecmwf : [],168);
             $pvRows=$this->dwFuturePV($joined);
             $mosHours=$this->dw24hours($info['mos']['fresh'] ? $mos : []);
+            $this->dwWeatherArchiveCaptureMOS($mosHours[0] ?? null, (bool)$info['mos']['fresh']);
             $rain24=0.0;$rainSeen=false;$sun24=0.0;$sunSeen=false;$probMax=null;$gh24=0.0;$ghiSeen=false;
             foreach ($mosHours as $h) {
                 if ($h['rain']!==null) { $rain24+=$h['rain']; $rainSeen=true; }
@@ -1678,7 +1696,11 @@ class DWDWeather extends IPSModuleStrict
             echo '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' .
                 '<title>DWD Warnungen ' . $this->dwEsc($this->setting('DW_ORT')) . '</title>' .
                 '<style>html,body{margin:0;background:#0b0d10}body{padding:12px;max-width:1080px;margin:auto}</style>' .
-                '</head><body>' . $this->dwWarningHtml($warnings, $valid, $stamp) . '</body></html>';
+                '</head><body><nav style="margin:0 0 8px">' .
+                '<button type="button" style="font:12px system-ui;color:#e3c88a;background:#20242a;border:1px solid #444a50;padding:7px 10px;border-radius:6px;cursor:pointer" ' .
+                'onclick="if(window.opener){window.close()}else{history.back()}" ' .
+                'aria-label="Zurück zur vorherigen Ansicht">&larr; Zurück</button></nav>' .
+                $this->dwWarningHtml($warnings, $valid, $stamp) . '</body></html>';
             return;
         }
         // Hourly forecast read-only endpoint: only the holder of the instance-

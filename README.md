@@ -1,3 +1,18 @@
+# DWD Wetter & PV - vollstaendiges GitHub-Modul 1.1.25
+
+**Dieses Download-ZIP enthaelt den gesamten Quellcode der IP-Symcon-Modulbibliothek, keinen Patchgenerator.**
+Es basiert auf dem bestehenden Modul 1.1.23 und integriert alle Aenderungen von 1.1.24 und 1.1.25.
+Die Datei `library.json` liegt direkt im ZIP-Stamm; die Installation erfolgt durch
+Ersetzen der Dateien im bisherigen GitHub-Repository und ein Modulupdate in IP-Symcon.
+Einzelheiten: [docs/INSTALLATION_GITHUB_v1.1.25.md](docs/INSTALLATION_GITHUB_v1.1.25.md).
+Bestehende Instanzen nicht neu anlegen oder loeschen.
+
+## Update 1.1.25 (optional): Wetter-Archiv, Diagramm-Zoom und Desktop-Karten
+
+Die bisherige Desktop-Kartengröße ist wiederhergestellt; die mobile einspaltige Ansicht bleibt korrigiert. Bei Klick auf ein Wetter-/PV-Diagramm öffnet sich ein großes Dialogfenster mit Schließen-Schaltfläche und Esc-Unterstützung.
+
+Im Instanzformular unter „Wetter-Archiv (Symcon Archive Control)“ kann das Logging ausdrücklich aktiviert werden. Wähle eine vorhandene Archive-Control-Instanz und die gewünschten Werte. Unter der DWDWeather-Instanz entsteht eine Kategorie „Wetter-Archiv“ mit einzelnen numerischen Variablen, deren Historie durch Symcon verwaltet wird. DWD-Prognosen sind keine gemessenen Ist-Werte; die Sensor-Außentemperatur ist der einzige echte Messwert in dieser Auswahl. Beim Ausschalten wird die Historie nicht gelöscht. Logging ist zunächst ausgeschaltet und zusätzliche Wetterabrufe werden nicht ausgelöst.
+
 ## Update 1.1.23: PV-Prognose & Ist-Vergleich kompakter und klarer
 
 - Kachel 6 im einheitlichen dunkelgrau/goldenen Stil modernisiert: Tages-Ist,

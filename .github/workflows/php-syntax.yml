@@ -11,6 +11,7 @@ jobs:
         run: |
           php -l DWDWeather/module.php
           php -l libs/ForecastEngine.php
+          php -l DWDWeather/WeatherArchive.php
       - name: Validate metadata
         run: |
           php -r 'foreach (["library.json", "DWDWeather/module.json", "DWDWeather/form.json"] as $file) { json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR); }'
@@ -28,6 +29,7 @@ jobs:
           php tests/test_weather_icons.php
           php tests/test_model_compare_layout.php
           php tests/test_pv_reality_layout.php
+          php tests/test_weather_archive.php
       - name: Test dashboard navigation (without a browser or Internet)
         run: |
           node --check tests/test_dashboard_ui.js

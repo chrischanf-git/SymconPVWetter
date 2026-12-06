@@ -3,6 +3,13 @@ const fs=require('fs');const path=require('path');const vm=require('vm');const a
 const html=fs.readFileSync(path.join(__dirname,'../DWDWeather/dashboard.html'),'utf8');
 const match=html.match(/<script>\s*([\s\S]*?)<\/script>/);
 assert(match,'dashboard JS missing');
+// These two browser-only helpers are tested in the Playwright integration QA.
+// This small VM unit test isolates the dashboard controller and its actions.
+let controller=match[1];
+assert(controller.includes('DWD sticky Y scales v1.1.24') && controller.includes('DWDWeather 1.1.25'),
+  'chart zoom and sticky scales must remain included in the shipped dashboard');
+controller=controller.replace(/\/\* DWD sticky Y scales v1\.1\.24[\s\S]*?(?=\/\* DWDWeather 1\.1\.25)/,'');
+controller=controller.replace(/\/\* DWDWeather 1\.1\.25[\s\S]*?(?=try\{applyDashboardData)/,'');
 class Element {
  constructor(tag='div'){this.tagName=tag;this.children=[];this.textContent='';this.innerHTML='';this.dataset={};this.events={};this.attrs={};this.classes=new Set();if(tag==='template'){this.content={querySelector:()=>new Element('details')};}this.classList={add:x=>this.classes.add(x),remove:x=>this.classes.delete(x),contains:x=>this.classes.has(x)};}
  append(...nodes){this.children.push(...nodes)}
@@ -19,7 +26,7 @@ class Element {
   return walk(this);
  }
  setAttribute(k,v){this.attrs[k]=v}
- addEventListener(k,fn){this.events[k]=fn}
+ addEventListener(k,fn){const old=this.events[k];this.events[k]=old?(...args)=>{old(...args);fn(...args)}:fn}
  click(){assert(this.events.click,'event handler missing');this.events.click()}
 }
 const dom=new Map();for(const id of ['dwm-root','dwm-location','dwm-stamp','dwm-quality','dwm-refresh','dwm-alert','dwm-overview','dwm-detail','dwm-back','dwm-detailtitle','dwm-tabs','dwm-content','dwm-initial'])dom.set(id,new Element(id));
@@ -31,7 +38,7 @@ const context=vm.createContext({
  document:{getElementById:id=>dom.get(id),createElement:tag=>new Element(tag),createTextNode:text=>new Element('text'),createElementNS:(_,tag)=>new Element(tag)},
  requestAction:(ident,value)=>invoked.push([ident,value]),console,JSON,Math,Number,Array,String,setTimeout:()=>1,clearTimeout:()=>{},
 });
-vm.runInContext(match[1],context);
+vm.runInContext(controller,context);
 assert.strictEqual(dom.get('dwm-overview').children.length,6,'six cards');
 assert(dom.get('dwm-overview').children[0].className.includes('dwm-week-feature'),'week as full-width featured day strip');
 assert(dom.get('dwm-overview').children[0].children[0].innerHTML.includes('dwx-weekgrid'),'week card embeds actual single-tile renderer');
@@ -53,6 +60,12 @@ dom.get('dwm-root').events.click({
 assert.strictEqual(prevented,1,'click prevents default new-tab navigation in master tile');
 assert.strictEqual(dom.get('dwm-detailtitle').textContent,'Kachel 2','today immediately switches to 24 hours');
 assert(dom.get('dwm-content').innerHTML.includes('Original hour'),'24 hour details are shown');
+let warningPrevented=0;
+dom.get('dwm-root').events.click({target:{closest:selector=>selector.includes('dwd_view=warnings')?{tagName:'A'}:null},preventDefault:()=>{warningPrevented++},stopPropagation:()=>{},stopImmediatePropagation:()=>{}});
+assert.strictEqual(warningPrevented,1,'warning link is intercepted inside the main dashboard');
+assert.strictEqual(dom.get('dwm-detailtitle').textContent,'Kachel 3','warning link opens the internal warnings tile');
+vm.runInContext("choose('hour')",context);
+
 // Any future re-render uses delegated listener, not one bound to stale day nodes.
 dom.get('dwm-root').events.click({target:{closest:()=>null},preventDefault:()=>{throw new Error('other day unexpectedly clickable')}});
 assert.strictEqual(dom.get('dwm-detailtitle').textContent,'Kachel 2','other day does not navigate');
