@@ -1,3 +1,9 @@
+## Fehlerkorrektur 1.1.29: „Ungültiges Module tools (module.json fehlt)“
+
+Die Version 1.1.28 enthielt irrtümlich einen Repository-Hauptordner `tools/`, den IP-Symcon als eigenständiges Modul einliest. Für solche Ordner verlangt Symcon eine `module.json`; laut [offizieller SDK-Strukturdokumentation](https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/struktur/) sind nur `libs/`, `docs/`, `imgs/`, `tests/`, `actions/` und Punkt-Ordner wie `.github/` ohne Modul-Deskriptor erlaubt.
+
+In 1.1.29 wurde das Entwickler-Hilfsprogramm nach `tests/generate_light_theme.py` verschoben. **Bei Updates bestehender GitHub-Repositories muss die bisherige Datei `tools/generate_light_theme.py` ausdrücklich auf GitHub entfernt werden** – das reine Hochladen neuer Dateien reicht nicht, da alte Dateien sonst bestehen bleiben. Im Repository-Hauptverzeichnis darf danach kein `tools/`-Ordner mehr existieren. Nicht die Symcon-Modulinstanz löschen. Alle bisher konfigurierten Variablen, Designs und PV-Lerndaten bleiben unverändert.
+
 # DWD Wetter & PV - vollstaendiges GitHub-Modul 1.1.26
 
 **Dieses Download-ZIP enthaelt den gesamten Quellcode der IP-Symcon-Modulbibliothek, keinen Patchgenerator.**

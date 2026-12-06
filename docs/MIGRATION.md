@@ -1,3 +1,14 @@
+## Update von 1.1.28 auf 1.1.29: Modulstruktur repariert
+
+Fehler: „Modul SymconPVWetter beinhaltet ungültiges Module tools (module.json fehlt)“.
+
+1. Den Inhalt des vollständigen ZIP-Pakets V1.1.29 im vorhandenen GitHub-Repository einspielen.
+2. **Die alte Datei `tools/generate_light_theme.py` auf GitHub löschen**. Bei Nutzung von Git lokal: `git rm -r tools`. Bei GitHub-Weboberfläche die Datei im Ordner `tools` über das Dateimenü löschen und den Commit speichern. Damit verschwindet auch der Ordner.
+3. Verifizieren, dass im Repo-Stamm `DWDWeather/`, `libs/`, `docs/`, `tests/`, `library.json` und **kein `tools/`** stehen. Das Hilfsskript liegt nun unter `tests/generate_light_theme.py`.
+4. Commit/Push und in IP-Symcon die vorhandene Bibliothek über Modules aktualisieren. Die bisherige Wetter-Instanz beibehalten, nicht entfernen.
+
+Es ist keine Änderung der Modul-/Library-GUID oder der gespeicherten Wetter- und PV-Konfiguration erforderlich.
+
 ## Update 1.1.27 → 1.1.28: Farbeinstellungen
 
 Nur die Modulbibliothek im bestehenden GitHub-Repository aktualisieren. In **derselben** Instanz erscheint oben die Gruppe „Design: Dark / Light Mode und Akzentfarbe“. Der bisherige Dark Mode mit Gold bleibt als Default bestehen. Für Light Mode im Auswahlfeld „Farbschema“ auf Light stellen; Wunschfarbe mit „Akzentfarbe“ auswählen, danach „Änderungen übernehmen“.

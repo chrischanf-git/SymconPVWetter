@@ -1,3 +1,12 @@
+## 1.1.29 – GitHub-Modulstruktur korrigiert (06.12.2026)
+
+- Den in V1.1.28 versehentlich neu angelegten Top-Level-Ordner `tools/` entfernt. IP-Symcon interpretierte ihn als eigenständiges, ungültiges Modul ohne `module.json`.
+- Das optionale Entwickler-Hilfsskript `generate_light_theme.py` nach `tests/` verschoben. Keine Änderung der Dark-/Light-Mode-Funktion oder der Akzentfarbe.
+- Strukturlinter für die offizielle Symcon-Modulstruktur ergänzt und in die GitHub-Actions-Prüfung aufgenommen.
+- Bestehende Bibliotheks- und Modul-GUID, PV-Funktionen, Wetterarchiv, sechs Kacheln und Live-Aktualisierung unverändert.
+
+**Wichtig bei der Migration:** `tools/generate_light_theme.py` aus dem GitHub-Repository **löschen** (z. B. `git rm -r tools`) und den Ordner `tools/` vollständig entfernen. Das Ersetzen der Dateien allein entfernt diesen alten Ordner nicht.
+
 ## 1.1.28 (06.12.2026) – Dark / Light Mode und Akzentfarbe
 
 - Neue Instanzeigenschaften `DW_UI_THEME` (`dark`/`light`) und `DW_UI_ACCENT` (Symcon SelectColor, HTML-Hex-String), voreingestellt auf dunkel und Gold.

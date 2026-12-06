@@ -16,6 +16,9 @@ jobs:
       - name: Validate metadata
         run: |
           php -r 'foreach (["library.json", "DWDWeather/module.json", "DWDWeather/form.json"] as $file) { json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR); }'
+      - name: Validate IP-Symcon repository folder structure
+        run: |
+          python3 tests/test_repository_structure.py
       - name: Run Symcon mock tests (without network)
         run: |
           php tests/test_module.php
