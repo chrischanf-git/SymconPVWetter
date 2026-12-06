@@ -26,6 +26,7 @@ jobs:
           php tests/test_outdoor_temperature.php
           php tests/test_pv_live.php
           php tests/test_weather_icons.php
+          php tests/test_model_compare_layout.php
       - name: Test dashboard navigation (without a browser or Internet)
         run: |
           node --check tests/test_dashboard_ui.js

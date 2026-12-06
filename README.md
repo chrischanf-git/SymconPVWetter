@@ -1,3 +1,7 @@
+## Update 1.1.22: Platzsparendere Informationskarten (ohne kleinere Schrift)
+
+Die drei Modellkarten zeigen Niederschlag, Temperatur, Sonnenschein und Globalstrahlung nun in einer zweispaltigen, kompakten Messwertübersicht. Unnötige Innenabstände, leere Reservehöhen und Zwischenräume wurden reduziert, ebenso der Platzbedarf der oberen Modell-Abweichungsübersicht. **Sämtliche Schriftgrößen der Vergleichskachel sind identisch mit 1.1.21.** Datenstatus, erfolgreiche Abrufzeit, ausklappbare Detailinformationen, Diagramme und manueller Abruf sind erhalten. Die Einzelkachel und der entsprechende Bereich der Hauptkachel verwenden dasselbe Layout. Wetter- und PV-Berechnungen sowie die JSON-String-Korrektur für `UpdateVisualizationValue()` aus 1.1.20 sind unverändert.
+
 ## Update 1.1.21: Wettermodelle im Vergleich
 
 Die Modellvergleichskachel zeigt jetzt einen kompakten Vergleich mit Uebereinstimmung, mittlerer Temperaturdifferenz, Niederschlagsdifferenz und PV-Ertragsdifferenz. Der Datenstatus je Quelle ist auf einen Blick sichtbar. Die bisherigen Werte, Fehlerdetails, Temperatur-/Niederschlagsverlauf, Quellenangaben und die manuelle Aktualisierung bleiben erhalten. Die aufklappbaren Diagnosedetails enthalten exakte Zeitstempel und Fehlertexte. Die neue Ansicht erscheint in der Einzelkachel und in der Hauptkachel. Vorhandene Instanzen, Instanzeinstellungen und Automationsvariablen bleiben erhalten.

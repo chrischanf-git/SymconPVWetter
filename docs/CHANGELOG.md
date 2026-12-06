@@ -1,3 +1,10 @@
+## 1.1.22 (06.12.2026) - Infokarten Modellvergleich verdichtet
+
+- Vier Kennzahlen je Wettermodell in einer 2x2-Messwertmatrix (statt separatem großen Niederschlagsbereich und nachfolgender 3er-Reihe).
+- Reduzierte Abstände und Reservehöhen in Modellkarten und oberer Abweichungsübersicht; auf 320-px-Ansichten bleiben die drei Abweichungen nebeneinander statt in drei Zusatzzeilen.
+- Keine Verkleinerung der Schriften; Datenstatus, Zeitstempel, Detailtexte und alle Diagramme bleiben sichtbar bzw. aufklappbar.
+- Wetter-/PV-Logik, manuelle Abrufe, GitHub-Instanzkonfiguration und Live-Updates bleiben unverändert.
+
 ## 1.1.21 (02.12.2026) - Modellvergleich modernisiert
 
 - Kachel 5 in den einheitlichen dunklen, reduzierten Stil ueberfuehrt.

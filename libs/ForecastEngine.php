@@ -926,9 +926,9 @@ private function dwCSS(): string
 
 .dwx-stat strong span[data-dwd-live],.dwx-pvcp-metric strong span[data-dwd-live]{font:inherit;color:inherit;letter-spacing:inherit;line-height:inherit}
 
-/* 1.1.21 - unified, reduced model comparison; limited to the comparison tile. */
+/* 1.1.22 - denser model information cards; preserve existing font sizes. */
 .dwx.dwx-mcv2{background:linear-gradient(150deg,#191c20,#14171b);border:1px solid #343940;border-radius:10px;padding:17px 19px 13px;color:#ebedf1}
-.dwx-mc-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:15px}
+.dwx-mc-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 .dwx-mc-brand{display:flex;gap:10px;align-items:center;min-width:0}
 .dwx-mc-emblem{height:36px;width:36px;flex:0 0 36px;display:grid;place-items:center;background:#29251d;color:#e5c27e;border:1px solid #554832;border-radius:7px}
 .dwx-mc-emblem svg{height:22px;width:22px}
@@ -938,45 +938,51 @@ private function dwCSS(): string
 .dwx-mcv2 .dwx-refresh{border:1px solid #745f39;background:#31291e;color:#f0d093;border-radius:6px;padding:9px 13px;font-size:11px;font-weight:700;min-height:36px;white-space:nowrap}
 .dwx-mcv2 .dwx-action-frame{width:242px;height:20px;max-width:100%;font-size:10px}
 .dwx-mc-unavailable{font-size:11px;color:#f6cb86}
-.dwx-mc-overview{display:grid;grid-template-columns:minmax(210px,1.05fr) minmax(0,1.5fr);gap:10px;border:1px solid #373c43;border-radius:8px;background:#1f2227;min-width:0}
-.dwx-mc-agreement{display:flex;flex-direction:column;justify-content:center;gap:5px;border-right:1px solid #383e45;padding:13px 15px;min-width:0}
+.dwx-mc-overview{display:grid;grid-template-columns:minmax(210px,1.05fr) minmax(0,1.5fr);gap:0;border:1px solid #373c43;border-radius:8px;background:#1f2227;min-width:0}
+.dwx-mc-agreement{display:flex;flex-direction:column;justify-content:center;gap:3px;border-right:1px solid #383e45;padding:10px 12px;min-width:0}
 .dwx-mc-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:750;color:#a9b5bf}
 .dwx-mc-agreement strong{font-size:19px;letter-spacing:-.03em;line-height:1.3;font-weight:720;color:#e9d096}
 .dwx-mc-agreement.is-high strong{color:#abd9b9}
 .dwx-mc-agreement.is-low strong{color:#f2b38b}
 .dwx-mc-agreement.is-unknown strong{color:#b4bdc8}
 .dwx-mc-hint{font-size:10px;color:#98a3ae;line-height:1.4}
-.dwx-mc-differences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;align-items:center}
-.dwx-mc-difference{min-width:0;padding:12px 13px;border-right:1px solid #343940}
+.dwx-mc-differences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;align-items:stretch}
+.dwx-mc-difference{min-width:0;padding:8px 11px;display:flex;flex-direction:column;justify-content:center;gap:4px;border-right:1px solid #343940}
 .dwx-mc-difference:last-child{border-right:none}
-.dwx-mc-difference>span{display:block;color:#a9b3be;font-size:10px;line-height:1.3;min-height:26px}
-.dwx-mc-difference>strong{display:block;margin-top:8px;font-size:22px;letter-spacing:-.04em;font-weight:720;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dwx-mc-diff-short{display:none}
+.dwx-mc-difference>span{display:block;color:#a9b3be;font-size:10px;line-height:1.3;min-height:0}
+.dwx-mc-difference>strong{display:block;margin-top:0;font-size:22px;letter-spacing:-.04em;font-weight:720;white-space:nowrap;font-variant-numeric:tabular-nums}
 .dwx-mc-difference small{font-size:10px;color:#aeb8c2;font-weight:450;letter-spacing:0}
-.dwx-mc-sectionheading{display:flex;align-items:baseline;justify-content:space-between;gap:9px;flex-wrap:wrap;margin:17px 0 9px}
+.dwx-mc-sectionheading{display:flex;align-items:baseline;justify-content:space-between;gap:9px;flex-wrap:wrap;margin:13px 0 7px}
 .dwx-mc-sectionheading h3{margin:0;font-size:13px;font-weight:720;color:#e8ebee}
 .dwx-mc-sectionheading>span{font-size:10px;color:#8f9daa}
 .dwx-mc-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .dwx-mc-source{min-width:0;display:flex;flex-direction:column;gap:0;background:#1c2024;border:1px solid #383d43;border-radius:7px;overflow:hidden}
 .dwx-mc-state-cached_after_failure{border-color:#9c7948}.dwx-mc-state-expired,.dwx-mc-state-unavailable{border-color:#8f544e}
-.dwx-mc-sourcehead{padding:12px 12px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.dwx-mc-sourcehead{padding:9px 10px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
 .dwx-mc-tag{color:#98a2ad;font-size:9px;font-weight:780;letter-spacing:.08em;text-transform:uppercase}
 .dwx-mc-sourcehead h4{margin:1px 0 0;font-size:14px;font-weight:750;line-height:1.3;letter-spacing:-.025em}
 .dwx-mc-status{display:inline-flex;align-items:center;border:1px solid #547461;background:#22382b;color:#b1dac0;white-space:nowrap;font-size:9px;border-radius:4px;padding:4px 6px;font-weight:650;line-height:1.2;flex:0 0 auto}
 .dwx-mc-state-cached_after_failure .dwx-mc-status{background:#403223;color:#f0c98e;border-color:#967344}
 .dwx-mc-state-disabled .dwx-mc-status,.dwx-mc-state-expired .dwx-mc-status,.dwx-mc-state-unavailable .dwx-mc-status{background:#3b2929;color:#f0b0a7;border-color:#845451}
 .dwx-mc-state-disabled .dwx-mc-status{background:#2e3135;color:#abb4bd;border-color:#555a63}
-.dwx-mc-caption{padding:0 12px;min-height:31px;color:#9daab5;font-size:10px;line-height:1.5;margin:6px 0 0}
-.dwx-mc-primary{padding:10px 12px 11px;border-bottom:1px solid #363b41;display:flex;flex-direction:column;gap:3px}
+.dwx-mc-caption{padding:0 10px;min-height:0;color:#9daab5;font-size:10px;line-height:1.45;margin:3px 0 0}
+/* Four metrics in a compact 2x2 grid. Display:contents keeps the semantic value grouping. */
+.dwx-mc-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:7px;min-width:0;border-top:1px solid #363b41;border-bottom:1px solid #363b41}
+.dwx-mc-primary{padding:7px 10px 6px;border-right:1px solid #363b41;border-bottom:1px solid #363b41;display:flex;flex-direction:column;gap:2px;min-width:0}
 .dwx-mc-primary>span{font-size:10px;color:#a2abb5}.dwx-mc-primary strong{font-size:25px;line-height:1.18;font-weight:735;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .dwx-mc-primary small{font-size:10px;font-weight:460;color:#a7b3bd;letter-spacing:0}
-.dwx-mc-sourcefacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 10px 10px;gap:6px;min-width:0}
-.dwx-mc-sourcefacts>div{min-width:0}.dwx-mc-sourcefacts span{display:block;color:#9ca8b3;font-size:9px;line-height:1.5;min-height:26px}
+.dwx-mc-sourcefacts{display:contents}
+.dwx-mc-sourcefacts>div{min-width:0;padding:7px 10px 6px}
+.dwx-mc-sourcefacts>div:first-child{border-bottom:1px solid #363b41}
+.dwx-mc-sourcefacts>div:nth-child(2){border-right:1px solid #363b41}
+.dwx-mc-sourcefacts span{display:block;color:#9ca8b3;font-size:9px;line-height:1.5;min-height:0}
 .dwx-mc-sourcefacts strong{display:block;font-size:15px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.4}
 .dwx-mc-sourcefacts small{font-weight:450;font-size:9px;color:#a4aeb9;letter-spacing:0}
-.dwx-mc-sourcefoot{margin-top:auto;border-top:1px solid #31373d;padding:8px 11px;color:#9faab5;font-size:10px;line-height:1.4}
+.dwx-mc-sourcefoot{margin-top:auto;padding:5px 10px;color:#9faab5;font-size:10px;line-height:1.4}
 .dwx-mc-sourcefoot span{color:#7e8993}
 .dwx-mc-diagnostics{border-top:1px solid #343a40;background:#1b1e22}
-.dwx-mc-diagnostics>summary,.dwx-mc-method>summary{list-style:none;padding:8px 11px;cursor:pointer;font-size:10px;color:#aab5bf;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:35px}
+.dwx-mc-diagnostics>summary,.dwx-mc-method>summary{list-style:none;padding:7px 10px;cursor:pointer;font-size:10px;color:#aab5bf;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:34px}
 .dwx-mc-diagnostics summary::-webkit-details-marker,.dwx-mc-method summary::-webkit-details-marker{display:none}
 .dwx-mc-diagnostics summary:focus-visible,.dwx-mc-method summary:focus-visible{outline:2px solid #efce84;outline-offset:-3px}
 .dwx-mc-diagnostics[open] summary span,.dwx-mc-method[open] summary span{transform:rotate(180deg)}
@@ -985,7 +991,7 @@ private function dwCSS(): string
 .dwx-mc-diagnostics>div p{margin:5px 0 0;font-size:10px;line-height:1.5;color:inherit}
 .dwx-mc-diagnostics .dwx-mc-diagnostic-error{color:#e9b38e;overflow-wrap:anywhere}
 .dwx-mc-stale-note{border:1px solid #986d4b;border-radius:6px;background:#31271f;color:#e8c19a;padding:9px 11px;font-size:11px;line-height:1.55;margin-top:10px}.dwx-mc-stale-note strong{color:#f4d0a6}
-.dwx-mc-graphheading{margin-top:17px}
+.dwx-mc-graphheading{margin-top:13px}
 .dwx-mc-legend{display:flex;gap:7px 15px;flex-wrap:wrap;font-size:10px;color:#b2bbc4;margin-bottom:9px}
 .dwx-mc-legend span{display:inline-flex;gap:6px;align-items:center}
 .dwx-mc-legend i{width:10px;height:4px;border-radius:3px;display:inline-block}
@@ -1001,23 +1007,23 @@ private function dwCSS(): string
 .dwx-mc-method p{margin:0 0 7px}.dwx-mc-method p:last-child{margin-bottom:0}.dwx-mc-method strong{color:#e2e5e9}
 .dwx-mcv2>.dwx-footer{font-size:10px;color:#8e9ba8;border-top:1px solid #323840;padding-top:10px;margin-top:13px}
 @media(min-width:1460px){.dwx-mc-charts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:850px){.dwx-mc-sources{grid-template-columns:1fr}.dwx-mc-sourcefacts{grid-template-columns:repeat(3,minmax(0,1fr))}.dwx-mc-caption{min-height:0}.dwx-mc-overview{grid-template-columns:1fr}.dwx-mc-agreement{border-right:0;border-bottom:1px solid #383e45}.dwx-mc-difference>span{min-height:0}}
+@media(max-width:850px){.dwx-mc-sources{grid-template-columns:1fr}.dwx-mc-overview{grid-template-columns:1fr}.dwx-mc-agreement{border-right:0;border-bottom:1px solid #383e45}}
 @media(max-width:540px){
  .dwx.dwx-mcv2{padding:12px 11px 10px}
- .dwx-mc-header{gap:9px;margin-bottom:11px}
+ .dwx-mc-header{gap:9px;margin-bottom:9px}
  .dwx-mc-brand{gap:8px}.dwx-mc-emblem{width:31px;height:31px;flex-basis:31px}
  .dwx-mcv2 h2{font-size:15px}.dwx-mc-brandtext p{font-size:10px}
  .dwx-mc-controls{width:100%;align-items:flex-start}
  .dwx-mcv2 .dwx-refresh{padding:7px 11px;min-height:33px}
- .dwx-mc-agreement{padding:10px 11px}.dwx-mc-agreement strong{font-size:17px}
- .dwx-mc-difference{padding:9px 8px}.dwx-mc-difference>span{font-size:9px;min-height:24px}
- .dwx-mc-difference>strong{font-size:18px;margin-top:2px}.dwx-mc-difference small{font-size:9px}
- .dwx-mc-sourcehead{padding:10px 10px 0}
- .dwx-mc-caption{padding:0 10px}.dwx-mc-primary{padding:8px 10px}
- .dwx-mc-sourcefacts{padding:10px}.dwx-mc-sourcefoot{padding:8px 10px}
+ .dwx-mc-agreement{padding:8px 10px}.dwx-mc-agreement strong{font-size:17px}
+ .dwx-mc-difference{padding:7px 7px;gap:3px}.dwx-mc-difference>span{font-size:9px;min-height:0}
+ .dwx-mc-difference>strong{font-size:18px;margin-top:0}.dwx-mc-difference small{font-size:9px}
+ .dwx-mc-sourcehead{padding:9px 10px 0}
  .dwx-mc-chart{padding:10px 7px 7px}
 }
-@media(max-width:360px){.dwx-mc-differences{grid-template-columns:1fr}.dwx-mc-difference{display:flex;justify-content:space-between;align-items:center;gap:8px;border-right:0;border-bottom:1px solid #343940}.dwx-mc-difference:last-child{border-bottom:0}.dwx-mc-difference>span{min-height:0}.dwx-mc-difference>strong{margin:0}}
+@media(max-width:360px){
+ .dwx-mc-diff-full{display:none}.dwx-mc-diff-short{display:inline}
+}
 </style>
 CSS;
 }
@@ -2241,12 +2247,14 @@ private function dwCompareHtml(array $joined, array $pvRows, array $warnings, bo
         '<span class="dwx-mc-hint">Modell&uuml;bereinstimmung, keine Vorhersagegenauigkeit</span></div>' .
         '<div class="dwx-mc-differences">';
     foreach ([
-        ['label'=>'Temperaturdifferenz', 'key'=>'temp_mae_c', 'digits'=>1, 'unit'=>'&deg;C'],
-        ['label'=>'Niederschlagsdifferenz', 'key'=>'rain_diff_mm', 'digits'=>1, 'unit'=>'mm'],
-        ['label'=>'PV-Ertragsdifferenz', 'key'=>'pv_diff_kwh', 'digits'=>1, 'unit'=>'kWh']
+        ['label'=>'Temperaturdifferenz', 'short'=>'Temp.-Diff.', 'key'=>'temp_mae_c', 'digits'=>1, 'unit'=>'&deg;C'],
+        ['label'=>'Niederschlagsdifferenz', 'short'=>'Regen-Diff.', 'key'=>'rain_diff_mm', 'digits'=>1, 'unit'=>'mm'],
+        ['label'=>'PV-Ertragsdifferenz', 'short'=>'PV-Diff.', 'key'=>'pv_diff_kwh', 'digits'=>1, 'unit'=>'kWh']
     ] as $datum) {
         $value = $isComparable ? ($cmp[$datum['key']] ?? null) : null;
-        $html .= '<div class="dwx-mc-difference"><span>'.$datum['label'].'</span><strong>' .
+        $html .= '<div class="dwx-mc-difference"><span aria-label="'.$datum['label'].'">' .
+            '<span class="dwx-mc-diff-full" aria-hidden="true">'.$datum['label'].'</span>' .
+            '<span class="dwx-mc-diff-short" aria-hidden="true">'.$datum['short'].'</span></span><strong>' .
             $this->dwFmt($value, $datum['digits']).' <small>'.$datum['unit'].'</small></strong></div>';
     }
     $html .= '</div></section>' .
@@ -2270,7 +2278,7 @@ private function dwCompareHtml(array $joined, array $pvRows, array $warnings, bo
             '<div class="dwx-mc-sourcehead"><div><div class="dwx-mc-tag">'.$model['tag'].'</div>' .
             '<h4>'.$model['name'].'</h4></div><span class="dwx-mc-status">'.$stateLabel[$state].'</span></div>' .
             '<p class="dwx-mc-caption">'.$model['caption'].'</p>' .
-            '<div class="dwx-mc-primary"><span>Niederschlag</span><strong>' .
+            '<div class="dwx-mc-metrics"><div class="dwx-mc-primary"><span>Niederschlag</span><strong>' .
             $this->dwFmt($summary['rain'],1).' <small>mm / 24 h</small></strong></div>' .
             '<div class="dwx-mc-sourcefacts">';
         foreach ([
@@ -2281,7 +2289,7 @@ private function dwCompareHtml(array $joined, array $pvRows, array $warnings, bo
             $html .= '<div><span>'.$fact['name'].'</span><strong>'.$this->dwFmt($fact['val'],$fact['digits']) .
                 ' <small>'.$fact['unit'].'</small></strong></div>';
         }
-        $html .= '</div>' .
+        $html .= '</div></div>' .
             '<div class="dwx-mc-sourcefoot"><span>Letzter Erfolg:</span> ' .
             $this->dwEsc($stampText).$ageText.'</div>';
         // Native details keep diagnostic information accessible without overwhelming the card.

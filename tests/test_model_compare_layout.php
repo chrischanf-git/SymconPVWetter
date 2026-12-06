@@ -13,6 +13,8 @@ checkModel(str_contains($html,'dwx-mcv2'),'Vergleichskachel im neuen Layout');
 checkModel(substr_count($html,'class="dwx-mc-source ')===3,'Drei Quellen einzeln dargestellt');
 checkModel(str_contains($html,'data-model="mos"')&&str_contains($html,'data-model="icon"')&&str_contains($html,'data-model="ecmwf"'),'Drei Modelle vorhanden');
 checkModel(str_contains($html,'dwx-mc-differences'),'Drei Abweichungen sichtbar');
+checkModel(substr_count($html,'class="dwx-mc-metrics"')===3,'Drei kompakte Messwertmatrizen statt separater hoher Bereiche');
+checkModel(substr_count($html,'class="dwx-mc-primary"')===3,'Niederschlag bleibt gross und sichtbar');
 checkModel(str_contains($html,'Temperaturdifferenz')&&str_contains($html,'Niederschlagsdifferenz')&&str_contains($html,'PV-Ertragsdifferenz'),'Temperatur, Niederschlag und PV');
 checkModel(str_contains($html,'Datenstatus &amp; Hinweise'),'Abrufdiagnose aufklappbar');
 checkModel(str_contains($html,'Wetterdaten jetzt abrufen')&&str_contains($html,'name="dwd_token"'),'Gesicherter manueller Abruf erhalten');
