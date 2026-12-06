@@ -1,3 +1,19 @@
+## 1.1.28 (06.12.2026) – Dark / Light Mode und Akzentfarbe
+
+- Neue Instanzeigenschaften `DW_UI_THEME` (`dark`/`light`) und `DW_UI_ACCENT` (Symcon SelectColor, HTML-Hex-String), voreingestellt auf dunkel und Gold.
+- Zentrales Farbschema in `libs/Theme.php` und neutrales Light-Stylesheet `libs/LightTheme.css`. Alle sechs HTML-Kacheln, die Hauptkachel, die Details und der Diagramm-Zoom übernehmen das gewählte Instanzdesign; Warnstufen behalten ihre eigenen Signalfarben.
+- Nach Konfigurationsänderung werden zwischengespeicherte WebContent-HTML-Werte gezielt umgestylt. Keine zusätzliche Wetterabfrage und kein Zurücksetzen des PV-Lernspeichers.
+- Akzentkontrast wird abhängig von Hintergrund und Akzentfarbe verbessert. Ungültige Farbstrings werden nicht als CSS ausgegeben.
+- Veraltete Formularttexte zu „sieben Kacheln“ auf sechs aktive Ansichten berichtigt.
+- Browser- und Symcon-Mocktests für Dark, Light, Akzentwechsel, bestehende Kachel-IDs und Warnungsfarben hinzugefügt.
+
+## 1.1.27 – Diagramm-Zoom ohne Datentabelle, besser lesbare Punktwerte und saubere Y-Achsen (06.12.2026)
+
+- In der 24-Stunden-Prognose wird beim Antippen nur die Temperatur-/Niederschlagsgrafik als SVG groß angezeigt. Die darunterliegenden Zeitfenster und weiteren Wetterwerte bleiben ausschließlich in der normalen 24-Stunden-Kachel.
+- Ausgewählte Messpunktwerte werden im Zoom in hervorgehobenen Zahlen (ca. 25–27 px) mit kleineren Einheiten und getrennten Beschriftungen dargestellt. Bei mehreren Reihen stehen die Werte desselben Zeitpunkts nebeneinander oder untereinander, je nach Displaybreite.
+- Die feststehende linke Diagrammskala beginnt exakt an der sichtbaren Scrollkante und überdeckt nun auch Scroll-Padding und Randpixel. Links der Skala blitzt beim Verschieben kein bewegtes Diagramm mehr durch.
+- Keine Veränderungen an Diagrammquellen, Tages-/PV-Prognosen, Archiven, gespeicherten Werten, Live-Updates oder Modul-IDs; die bisherige 6-Kachel-Aufteilung bleibt unverändert.
+
 ## 1.1.26 – Große Diagramme: feste linke Skala und Werteanzeige (06.12.2026)
 
 - Y-Achsen der vergrößerten SVG-Diagramme bleiben beim horizontalen Scrollen links sichtbar (Wetter- und PV-Diagramme mit Skalenwerten); der Scrollmechanismus der Einzel- und Hauptkachel bleibt unverändert.

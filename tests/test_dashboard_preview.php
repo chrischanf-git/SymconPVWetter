@@ -18,4 +18,4 @@ $mod->SetTestProperty('DW_AUSSENTEMP_SENSOREN', json_encode([
 $mod->ApplyChanges();
 $mod->MeasureTick();
 file_put_contents(__DIR__ . '/../dashboard_preview_demo.html', $mod->GetVisualizationTile());
-echo "Dashboard preview 1.1.26 with interactive chart points and fixed large-chart axes created\n";
+echo "Dashboard preview 1.1.27 with graph-only hourly zoom, prominent selected values and full axis mask created\n";

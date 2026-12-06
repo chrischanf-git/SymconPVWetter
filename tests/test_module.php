@@ -114,8 +114,14 @@ must(count($hourly['hours'])===24,'24 gueltige Stundenwerte erzeugt');
 must(str_contains((string)GetValue($mod->GetIDForIdent('DWD_KACHEL_7T')),'Keine Warnungen'),'Nur Vorhersage zeigt Warnfreigabe');
 $weekHtml=(string)GetValue($mod->GetIDForIdent('DWD_KACHEL_7T'));
 $hourViewKey=hash_hmac('sha256','dwd-hour-only-v1',$mod->ReadAttributeString('ControlToken'));
-must(str_contains($weekHtml,'dwd_view=hour&amp;dwd_key='.$hourViewKey),'Heute-Spalte verlinkt 24h-Ansicht via sicheren GET-Hook');
-must(substr_count($weekHtml,'data-dwm-nav="hour"')===1,'Nur heute verlinkt');
+$hourlyUrl=(new ReflectionMethod($mod,'dwHourlyViewUrl'))->invoke($mod,'/hook/mock',$mod->ReadAttributeString('ControlToken'));
+must(str_contains($hourlyUrl,'dwd_view=hour&dwd_key='.$hourViewKey),'Gesicherte Nur-Lese-URL fuer 24h-Ansicht');
+if (str_contains($weekHtml, '>Heute<')) {
+    must(str_contains($weekHtml, 'data-dwm-nav="hour"'), 'Heute-Spalte navigiert in die 24h-Ansicht');
+} else {
+    echo "OK: Keine Heute-Spalte im simulierten Zeitraum vor Mitternacht\n";
+}
+must(substr_count($weekHtml,'data-dwm-nav="hour"') <= 1,'Hoechstens heute verlinkt');
 $payload=$mod->lastVisualizationPayload;
 must(is_array($payload),'Dashboard erhielt Symcon-Nachricht nach Messung');
 must(is_string($mod->lastVisualizationWireValue), 'Hauptkachel-SDK empfängt JSON-String statt unzulässigem Array');

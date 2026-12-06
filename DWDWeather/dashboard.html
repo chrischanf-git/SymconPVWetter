@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <style>
 :root {color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
@@ -175,6 +175,7 @@ button:focus-visible{outline:2px solid #f3c976;outline-offset:3px}
 }
 
 </style>
+<style id="dwm-instance-theme">__DWD_THEME_CSS__</style>
 </head>
 <body>
 <main class="dwm" id="dwm-root">
@@ -206,7 +207,7 @@ function graph(values){
   const min=Math.min(...nums),max=Math.max(...nums),span=Math.max(max-min,.1);
   const coords=nums.map((v,i)=>[i*360/(nums.length-1),46-(v-min)*40/span]);
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 360 55');svg.setAttribute('aria-hidden','true');svg.classList.add('dwm-spark');
-  const pl=document.createElementNS('http://www.w3.org/2000/svg','polyline');pl.setAttribute('points',coords.map(p=>p.join(',')).join(' '));pl.setAttribute('fill','none');pl.setAttribute('stroke','#e3bb75');pl.setAttribute('stroke-width','2.5');pl.setAttribute('stroke-linecap','round');pl.setAttribute('stroke-linejoin','round');svg.appendChild(pl);return svg;
+  const pl=document.createElementNS('http://www.w3.org/2000/svg','polyline');pl.setAttribute('points',coords.map(p=>p.join(',')).join(' '));pl.setAttribute('fill','none');pl.setAttribute('stroke','var(--dwd-accent-ink, #e3bb75)');pl.setAttribute('stroke-width','2.5');pl.setAttribute('stroke-linecap','round');pl.setAttribute('stroke-linejoin','round');svg.appendChild(pl);return svg;
 }
 function renderOverview(){
  const root=$('dwm-overview');root.replaceChildren();
@@ -289,10 +290,16 @@ function updatePvLive(message){
  pvLiveState={...pvLiveState,...message.values};
  paintPvLive($('dwm-root'));
 }
+function applyAppearance(data){
+ if(!data || typeof data.appearance_css !== 'string') return;
+ const style = document.getElementById('dwm-instance-theme');
+ if(style && style.textContent !== data.appearance_css) style.textContent = data.appearance_css;
+}
 function applyDashboardData(data){
  if(typeof data==='string'){try{data=JSON.parse(data)}catch{return}}
  if(!data||typeof data!=='object')return;
  pvLiveState=data.live&&typeof data.live==='object'?data.live:{};
+ applyAppearance(data);
  dashboardState=data;$('dwm-location').textContent=data.location||'Standort noch nicht gewählt';
  $('dwm-stamp').textContent=data.updated?'Letzte Berechnung: '+data.updated:'Noch keine Berechnung vorhanden';
  dwmSetQuality(data.quality||'Datenstatus: offen');$('dwm-refresh').disabled=!data.configured;
@@ -419,15 +426,22 @@ $('dwm-quality').addEventListener('keydown',e=>{
       const css = getComputedStyle(scroll);
       const scrollBox = scroll.getBoundingClientRect();
       const parentBox = parent.getBoundingClientRect();
-      overlay.style.left = (scrollBox.left - parentBox.left + parseFloat(css.borderLeftWidth || 0) + parseFloat(css.paddingLeft || 0)) + 'px';
-      overlay.style.top = (scrollBox.top - parentBox.top + parseFloat(css.borderTopWidth || 0) + parseFloat(css.paddingTop || 0)) + 'px';
-      overlay.style.height = bbox.height + 'px';
-      overlay.style.width = scaleWidth + 'px';
-      overlay.style.background = 'rgb(18,20,24)';
-      // In the modal, vertical movement of the chart still moves its axis labels.
-      if (scroll.classList.contains('dwd-zoom-scroller')) {
-        overlay.style.transform = 'translateY('+(-scroll.scrollTop)+'px)';
-      }
+      // Start the opaque mask at the *viewport* edge, not at the SVG's
+      // padded content edge. Otherwise 1px (normal) or 9-18px (zoom)
+      // of the scrolling chart are visible to the left of the fixed scale.
+      const contentInsetX = (parseFloat(css.borderLeftWidth) || 0) + (parseFloat(css.paddingLeft) || 0);
+      const contentInsetY = (parseFloat(css.borderTopWidth) || 0) + (parseFloat(css.paddingTop) || 0);
+      const parentCSS = getComputedStyle(parent);
+      overlay.style.left = (scrollBox.left - parentBox.left - (parseFloat(parentCSS.borderLeftWidth) || 0)) + 'px';
+      overlay.style.top = (scrollBox.top - parentBox.top - (parseFloat(parentCSS.borderTopWidth) || 0)) + 'px';
+      overlay.style.width = Math.ceil(contentInsetX + scaleWidth + 2) + 'px';
+      overlay.style.height = Math.min(scroll.clientHeight, Math.ceil(contentInsetY + bbox.height + 1)) + 'px';
+      overlay.style.background = getComputedStyle(scroll).getPropertyValue('--dwd-axis-bg').trim() || 'rgb(18,20,24)';
+      overlay.style.transform = 'none';
+      // Preserve label alignment with the original SVG within any padding.
+      // Only the *clone contents* move vertically when the modal scrolls.
+      clone.style.left = contentInsetX + 'px';
+      clone.style.top = (contentInsetY - (scroll.classList.contains('dwd-zoom-scroller') ? scroll.scrollTop : 0)) + 'px';
       clone.style.width = bbox.width + 'px';
       clone.style.height = bbox.height + 'px';
     });
@@ -459,7 +473,8 @@ $('dwm-quality').addEventListener('keydown',e=>{
 })();
 
 /* DWDWeather 1.1.25 - chart enlargement, delegated for HTML SDK and HTMLBox.
-   1.1.26: pinned Y scale in enlarged charts and touch/clickable data points. */
+   1.1.26: pinned Y scale in enlarged charts and touch/clickable data points.
+   1.1.27: graph-only hourly zoom, prominent selected values and full-width axis mask. */
 (function(){
  'use strict';
  if(window.__dwdChartZoom125)return;
@@ -476,10 +491,15 @@ $('dwm-quality').addEventListener('keydown',e=>{
  .dwd-zoom-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:11;background:#191e23;border-bottom:1px solid #3c4650;padding:11px 15px}
  .dwd-zoom-title{font:650 16px/1.3 system-ui,sans-serif;overflow-wrap:anywhere;min-width:0}
  .dwd-zoom-close{background:#30271b;color:#f0d093;border:1px solid #8e7547;border-radius:7px;min-width:40px;min-height:40px;font:700 19px/1 system-ui,sans-serif;cursor:pointer}
- .dwd-zoom-reading{display:flex;flex-direction:column;gap:5px;border-bottom:1px solid #343c46;padding:9px 16px;min-height:47px;max-height:120px;overflow-y:auto;background:#20262c;color:#c5d0dc;font:12px/1.45 system-ui,sans-serif}
+ .dwd-zoom-reading{display:flex;flex-direction:column;gap:8px;border-bottom:1px solid #343c46;padding:11px 16px;min-height:55px;max-height:min(35vh,250px);overflow-y:auto;background:#20262c;color:#c5d0dc;font:12px/1.45 system-ui,sans-serif}
  .dwd-zoom-reading b{font-weight:750;color:#f4cf90;font-size:13px}
- .dwd-zoom-reading-values{display:flex;gap:5px 15px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
- .dwd-zoom-reading-value{color:#e5e9ef}
+ .dwd-zoom-reading-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:7px 10px;font-variant-numeric:tabular-nums}
+ .dwd-zoom-reading-value{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:7px 10px;border:1px solid #45505a;border-radius:6px;background:#1a2026;color:#e5e9ef}
+ .dwd-zoom-reading-label{font-size:11px;line-height:1.35;color:#aab8c7;overflow-wrap:anywhere}
+ .dwd-zoom-reading-amount{display:flex;align-items:baseline;gap:6px;min-height:32px;margin-top:3px;white-space:nowrap}
+ .dwd-zoom-reading-number{font-size:27px;font-weight:780;line-height:1.06;letter-spacing:-.03em;color:#f5d192;font-variant-numeric:tabular-nums}
+ .dwd-zoom-reading-unit{font-size:12px;font-weight:590;color:#b9c9d8}
+ .dwd-zoom-reading-fallback{font-size:13px;line-height:1.4;color:#e4ebf3}
  .dwd-zoom-scrollarea{position:relative;max-height:calc(92vh - 138px)}
  .dwd-zoom-scroller{width:100%;max-width:100%;overflow:auto;max-height:calc(92vh - 138px);padding:16px 18px 22px;overscroll-behavior:contain;box-sizing:border-box}
  .dwd-zoom-chart{width:max(1050px,100%);min-height:310px;display:block;position:relative}
@@ -575,9 +595,37 @@ $('dwm-quality').addEventListener('keydown',e=>{
        : key;
    }else label.textContent='Ausgewählter Datenpunkt';
    const values=document.createElement('div');values.className='dwd-zoom-reading-values';
+   // Extract numbers from the existing SVG titles; never recalculate data.
+   // Supports different models, 24h temp/rain and PV units in one popup.
+   const numberWithUnit=/([+\-\u2212]?\d[\d.,]*|[–—])\s*(kWh\/m²|W\/m²|km\/h|°C|kWh|kW|mm|W|h|%)(?=$|[\s·,;])/giu;
+   const metricName={'°C':'Temperatur','mm':'Niederschlag','kWh':'PV-Ertrag',
+       'W':'Leistung','kW':'Leistung','W/m²':'Globalstrahlung',
+       'kWh/m²':'Einstrahlung','km/h':'Wind','%':'Anteil','h':'Sonnenschein'};
    entries.forEach(str=>{
-     const entry=document.createElement('span');entry.className='dwd-zoom-reading-value';entry.textContent=str;
-     values.append(entry);
+     const sections=str.split(/\s*·\s*/).filter(Boolean);
+     let matched=false;
+     const model=sections.find(part=>/^(?:DWD |MOSMIX|ICON|ECMWF)/i.test(part))||'';
+     sections.forEach(section=>{
+       numberWithUnit.lastIndex=0;
+       for(const found of section.matchAll(numberWithUnit)){
+         matched=true;
+         const card=document.createElement('div');card.className='dwd-zoom-reading-value';
+         card.title=str; // the original source text remains fully available
+         const name=document.createElement('span');name.className='dwd-zoom-reading-label';
+         const before=section.slice(0,found.index).replace(/[\s:·–-]+$/g,'').trim();
+         name.textContent=before || (model || metricName[found[2]] || 'Wert');
+         const amount=document.createElement('div');amount.className='dwd-zoom-reading-amount';
+         const number=document.createElement('span');number.className='dwd-zoom-reading-number';
+         number.textContent=found[1];
+         const unit=document.createElement('span');unit.className='dwd-zoom-reading-unit';unit.textContent=found[2];
+         amount.append(number,unit);card.append(name,amount);values.append(card);
+       }
+     });
+     if(!matched){
+       const card=document.createElement('div');card.className='dwd-zoom-reading-value';
+       const fallback=document.createElement('span');fallback.className='dwd-zoom-reading-fallback';
+       fallback.textContent=str;card.append(fallback);values.append(card);
+     }
    });
    output.append(label,values);
    if(typeof window.DWDRefreshStickyAxes==='function')window.DWDRefreshStickyAxes();
@@ -586,9 +634,12 @@ $('dwm-quality').addEventListener('keydown',e=>{
    const zoom=ensureDialog(),box=zoom.querySelector('.dwd-zoom-chart');
    zoom.querySelector('.dwd-zoom-title').textContent=getTitle(wrap);
    box.replaceChildren();
-   // Clone the original graphical content; never clone the fixed-axis overlay.
-   // The hourly chart includes time columns outside the SVG: retain those too.
-   const source=wrap.matches('.dwx-pvf-bars,.dwx-hours-canvas')?wrap:wrap.querySelector('svg[viewBox]:not(.dwd-axis-clone)');
+   // Clone only the graphical part; never clone the fixed-axis overlay.
+   // In the 24-hour view the .dwx-hours-grid below the SVG remains OUTSIDE
+   // the enlarged dialog (but its values remain in the original tile).
+   const source=wrap.matches('.dwx-pvf-bars')?wrap:
+     wrap.matches('.dwx-hours-canvas')?wrap.querySelector(':scope > svg[viewBox]'):
+     wrap.querySelector('svg[viewBox]:not(.dwd-axis-clone)');
    if(!source)return;
    const clone=source.cloneNode(true);
    clone.removeAttribute('tabindex');clone.removeAttribute('role');clone.style.cursor='default';

@@ -1,0 +1,277 @@
+/* Generated neutral color overrides for Light Mode. */
+.dwx{color:#243245;background:linear-gradient(145deg,#F7F9FC,#F7F9FC 78%);border:1px solid #D5DEE8;}
+.dwx-sub{color:#586778;}
+.dwx-muted{color:#586778;}
+.dwx-small{color:#47596C;}
+.dwx-strong{color:#243245;}
+.dwx-muted b{color:#243245;}
+.dwx-pill{background:#FFFFFF;}
+.dwx-pill.dwx-quiet{background:#FFFFFF;color:#47596C;border-color:#D5DEE8;}
+.dwx-day{background:#FFFFFF;border:1px solid #D5DEE8;}
+.dwx-desc{color:#47596C;}
+.dwx-temp small{color:#47596C;}
+.dwx-meta{color:#47596C;}
+.dwx-notice{background:#EDF2F7;}
+.dwx-errorbox{color:#243245;}
+.dwx-ok{background:#FFFFFF;}
+.dwx-stat{background:#FFFFFF;border:1px solid #D5DEE8;}
+.dwx-stat label{color:#586778;}
+.dwx-stat strong small{color:#47596C;}
+.dwx-stat .dwx-detail{color:#47596C;}
+.dwx-chart-head span{color:#47596C;}
+.dwx-chart-scroll{background:#F7F9FC;border:1px solid #D5DEE8;}
+.dwx-tiny{color:#586778;}
+.dwx-key{color:#47596C;}
+.dwx-model{background:#FFFFFF;border:1px solid #D5DEE8;}
+.dwx-model p{color:#47596C;}
+.dwx-model small{color:#47596C;}
+.dwx-pvday{background:#FFFFFF;border:1px solid #D5DEE8;}
+.dwx-pvday .dwx-dlabel{color:#47596C;}
+.dwx-pvday .dwx-subline{color:#47596C;}
+.dwx-footer{color:#586778;}
+.dwx-hourtable{background:#F7F9FC;border:1px solid #D5DEE8;}
+.dwx-hourtable th{background:#FFFFFF;color:#47596C;border-bottom:1px solid #D5DEE8;}
+.dwx-hourtable td{border-bottom:1px solid #D5DEE8;color:#243245;}
+.dwx-hourtable tr:nth-child(2n) td{background:#FFFFFF;}
+.dwx-hourtable .dwx-source{color:#47596C;}
+.dwx-legend{color:#47596C;}
+.dwx-refresh{background:#FFFFFF;}
+.dwx-action-frame{color:#47596C;}
+.dwx-twohour-grid td:nth-child(2){color:#47596C;}
+.dwx.dwx-warnings-v2{background:linear-gradient(150deg,#FFFFFF,#F7F9FC);border:1px solid #D5DEE8;color:#243245;}
+.dwx-warnings-emblem{border:1px solid #D5DEE8;background:#FFFFFF;}
+.dwx-warnings-location{color:#586778;}
+.dwx-warnings-checked{color:#47596C;}
+.dwx-warnings-checked span{color:#586778;}
+.dwx-warnings-state{background:#FFFFFF;border:1px solid #D5DEE8;}
+.dwx-warnings-eyebrow{color:#586778;}
+.dwx-warnings-state-body p{color:#47596C;}
+.dwx-warnings-list-title{color:#243245;}
+.dwx-warnings-list-count{color:#586778;}
+.dwx-warnings-entry{background:#FFFFFF;border:1px solid #D5DEE8;}
+.dwx-warnings-phase{color:#47596C;}
+.dwx-warnings-entry h3{color:#243245;}
+.dwx-warnings-dates small{color:#586778;}
+.dwx-warnings-dates strong{color:#243245;}
+.dwx-warnings-entry-context{color:#586778;}
+.dwx-warnings-more{border-top:1px solid #D5DEE8;}
+.dwx-warnings-more summary{color:#47596C;}
+.dwx-warnings-more summary span{color:#47596C;}
+.dwx-warnings-copylabel{color:#47596C;}
+.dwx-warnings-copy p{color:#243245;}
+.dwx-warnings-advice{border:1px solid #D5DEE8;background:#FFFFFF;}
+.dwx-warnings-footer{color:#586778;border-top:1px solid #D5DEE8;}
+.dwx-warnings-footer a{color:#47596C;}
+.dwx.dwx-seven{background:linear-gradient(160deg,#FFFFFF,#F7F9FC);border:1px solid #D5DEE8;}
+.dwx-seven .dwx-week-emblem{border:1px solid #D5DEE8;background:#FFFFFF;}
+.dwx-seven h2{color:#243245;}
+.dwx-seven .dwx-week-sub{color:#586778;}
+.dwx-seven .dwx-week-topinfo{color:#586778;}
+.dwx-seven .dwx-week-topinfo b{color:#47596C;}
+.dwx-week-scroll{scrollbar-color:#D5DEE8 #D5DEE8;}
+.dwx-weekday{border-right:1px solid #D5DEE8;color:#243245;}
+.dwx-week-high,.dwx-week-low{color:#243245;}
+.dwx-week-low{color:#47596C;}
+.dwx-week-missing{color:#586778;}
+.dwx-week-unit{color:#586778;}
+.dwx-week-rainamount{color:#47596C;}
+.dwx-week-icon.is-rain svg,.dwx-week-icon.is-showers svg,.dwx-week-icon.is-snow svg,.dwx-week-icon.is-snow-showers svg,.dwx-week-icon.is-sleet svg{stroke:#47596C;}
+.dwx-week-icon.is-fog svg,.dwx-week-icon.is-cloud svg{stroke:#47596C;}
+.dwx-week-value{color:#47596C;}
+.dwx-week-windarrow{color:#47596C;}
+.dwx-week-direction{color:#586778;}
+.dwx-week-ghi{color:#586778;}
+.dwx-week-date{border-top:1px solid #D5DEE8;}
+.dwx-week-date strong{color:#243245;}
+.dwx-week-date small{color:#586778;}
+.dwx-week-footer{border-top:1px solid #D5DEE8;}
+.dwx-week-footer .dwx-week-source{color:#586778;}
+.dwx-seven .dwx-week-explain{color:#586778;}
+.dwx-seven .dwx-week-extra{color:#586778;}
+.dwx-seven .dwx-week-extra summary{color:#586778;}
+.dwx-week-mobilecue{color:#586778;}
+.dwx.dwx-hourly{background:linear-gradient(160deg,#FFFFFF,#F7F9FC);border:1px solid #D5DEE8;}
+.dwx-hourly .dwx-hours-emblem{background:#FFFFFF;border:1px solid #D5DEE8;}
+.dwx-hourly .dwx-hours-sub{color:#586778;}
+.dwx-hourly .dwx-hours-range{color:#586778;}
+.dwx-outdoor-live>summary{background:#FFFFFF;border:1px solid #D5DEE8;color:#243245;}
+.dwx-outdoor-live>summary:hover{background:#EDF2F7;border-color:#D5DEE8;}
+.dwx-outdoor-live[open]>summary{background:#FFFFFF;}
+.dwx-outdoor-caption{color:#47596C;}
+.dwx-outdoor-reading{color:#243245;}
+.dwx-outdoor-reading small{color:#47596C;}
+.dwx-outdoor-values{background:#FFFFFF;border:1px solid #D5DEE8;}
+.dwx-outdoor-values-head{border-bottom:1px solid #D5DEE8;color:#243245;}
+.dwx-outdoor-values-head span{color:#586778;}
+.dwx-outdoor-sensor{border-bottom:1px solid #D5DEE8;}
+.dwx-outdoor-sensorname b{color:#243245;}
+.dwx-outdoor-sensorname small{color:#586778;}
+.dwx-outdoor-sensor>strong{color:#243245;}
+.dwx-outdoor-total{color:#47596C;}
+.dwx-outdoor-empty{color:#47596C;}
+.dwx-hours-extremes{background:#FFFFFF;border:1px solid #D5DEE8;}
+.dwx-hours-daygroup+.dwx-hours-daygroup{border-left:1px solid #D5DEE8;}
+.dwx-hours-dayhead strong{color:#243245;}
+.dwx-hours-dayhead small{color:#586778;}
+.dwx-hour-extreme+.dwx-hour-extreme{border-left:1px solid #D5DEE8;}
+.dwx-hour-extreme .kind{color:#47596C;}
+.dwx-hour-extreme.is-min .value{color:#243245;}
+.dwx-hour-extreme .value small{color:#47596C;}
+.dwx-hour-extreme .clock{color:#586778;}
+.dwx-hour-extreme .clock time{color:#47596C;}
+.dwx-hours-summarylabel{color:#47596C;}
+.dwx-hours-kpis{border:1px solid #D5DEE8;background:#F7F9FC;}
+.dwx-hour-kpi+.dwx-hour-kpi{border-left:1px solid #D5DEE8;}
+.dwx-hour-kpi label{color:#47596C;}
+.dwx-hour-kpi strong{color:#243245;}
+.dwx-hour-kpi strong small{color:#586778;}
+.dwx-hours-section{background:#F7F9FC;border:1px solid #D5DEE8;}
+.dwx-hours-sectionhead h3{color:#243245;}
+.dwx-hours-sectionhead span{color:#586778;}
+.dwx-hours-scroll{scrollbar-color:#D5DEE8 #D5DEE8;}
+.dwx-hours-slot{border-right:1px solid #D5DEE8;}
+.dwx-hours-time{color:#243245;}
+.dwx-hours-time small{color:#586778;}
+.dwx-hours-metric strong{color:#243245;}
+.dwx-hours-metric small{color:#586778;}
+.dwx-hours-metric .hint{color:#586778;}
+.dwx-hours-metric .dwx-hours-dir{color:#586778;}
+.dwx-hours-slot .dwx-hours-solar{border-top:1px solid #D5DEE8;}
+.dwx-hours-legend{color:#586778;}
+.dwx-hours-legend b{color:#243245;}
+.dwx-hours-mobilecue{color:#586778;}
+.dwx-hours-footer{border-top:1px solid #D5DEE8;}
+.dwx-hours-source{color:#586778;}
+@media (max-width:700px){.dwx-hours-daygroup+.dwx-hours-daygroup{border-top:1px solid #D5DEE8;}
+.dwx-hour-kpi:nth-child(3){border-top:1px solid #D5DEE8;}
+.dwx-hour-kpi:nth-child(4){border-top:1px solid #D5DEE8;}}
+@media (max-width:560px){.dwx-hourly .dwx-hours-daygroup+.dwx-hours-daygroup{border-left:1px solid #D5DEE8;}
+.dwx-hourly .dwx-hour-extreme+.dwx-hour-extreme{border-top:1px solid #D5DEE8;}}
+.dwx.dwx-pvf{background:linear-gradient(160deg,#FFFFFF,#F7F9FC);border:1px solid #D5DEE8;}
+.dwx-pvf-icon{background:#FFFFFF;border:1px solid #D5DEE8;}
+.dwx-pvf-sub{color:#586778;}
+.dwx-pvf-badge{background:#FFFFFF;}
+.dwx-pvf-badge.is-cache{background:#FFFFFF;}
+.dwx-pvf-badge.is-missing{background:#EDF2F7;}
+.dwx-pvf-metrics{border:1px solid #D5DEE8;background:#FFFFFF;}
+.dwx-pvf-hero{background:linear-gradient(130deg,#FFFFFF,#FFFFFF);border-right:1px solid #D5DEE8;}
+.dwx-pvf-hint{color:#586778;}
+.dwx-pvf-mini+.dwx-pvf-mini{border-left:1px solid #D5DEE8;}
+.dwx-pvf-mini>span{color:#586778;}
+.dwx-pvf-mini strong{color:#243245;}
+.dwx-pvf-mini strong small{color:#47596C;}
+.dwx-pvf-facts>div{background:#FFFFFF;border:1px solid #D5DEE8;}
+.dwx-pvf-facts span{color:#47596C;}
+.dwx-pvf-facts strong{color:#243245;}
+.dwx-pvf-facts strong small{color:#47596C;}
+.dwx-pvf-sectionhead{border-bottom:1px solid #D5DEE8;}
+.dwx-pvf-sectionhead h3{color:#243245;}
+.dwx-pvf-sectionhead span{color:#586778;}
+.dwx-pvf-scroll{scrollbar-color:#D5DEE8 #D5DEE8;}
+.dwx-pvf-day{border-right:1px solid #D5DEE8;}
+.dwx-pvf-dayvalue{color:#243245;}
+.dwx-pvf-dayvalue small{color:#47596C;}
+.dwx-pvf-gridline{background:#E6EBF1;}
+.dwx-pvf-day.is-missing .dwx-pvf-dayvalue{color:#586778;}
+.dwx-pvf-dayname{color:#243245;}
+.dwx-pvf-date{color:#586778;}
+.dwx-pvf-daynote{color:#586778;}
+.dwx-pvf-details{border:1px solid #D5DEE8;background:#FFFFFF;}
+.dwx-pvf-details summary{color:#47596C;}
+.dwx-pvf-details[open] summary{color:#243245;border-bottom:1px solid #D5DEE8;}
+.dwx-pvf-table th,.dwx-pvf-table td{border-bottom:1px solid #D5DEE8;}
+.dwx-pvf-table thead th{color:#47596C;background:#FFFFFF;}
+.dwx-pvf-table tbody th{color:#243245;}
+.dwx-pvf-table tbody td{color:#47596C;}
+.dwx-pvf-method{color:#586778;}
+.dwx-pvf-method strong{color:#243245;}
+.dwx-pvf .dwx-footer{border-top:1px solid #D5DEE8;}
+.dwx-pvcp-quality{border:1px solid #D5DEE8;background:#FFFFFF;color:#47596C;}
+.dwx-pvcp-quality.is-ok{background:#FFFFFF;}
+.dwx-pvcp-quality.is-cache{background:#FFFFFF;}
+.dwx-pvcp-quality.is-invalid{background:#EDF2F7;}
+.dwx-pvcp-metric{background:#FFFFFF;border:1px solid #D5DEE8;}
+.dwx-pvcp-metric span{color:#47596C;}
+.dwx-pvcp-metric strong{color:#243245;}
+.dwx-pvcp-metric strong small{color:#47596C;}
+@media (max-width:580px){.dwx-pvf-hero{border-bottom:1px solid #D5DEE8;}}
+.dwx.dwx-mcv2{background:linear-gradient(150deg,#FFFFFF,#F7F9FC);border:1px solid #D5DEE8;color:#243245;}
+.dwx-mc-emblem{background:#FFFFFF;border:1px solid #D5DEE8;}
+.dwx-mc-brandtext p{color:#47596C;}
+.dwx-mcv2 .dwx-refresh{background:#FFFFFF;}
+.dwx-mc-overview{border:1px solid #D5DEE8;background:#FFFFFF;}
+.dwx-mc-agreement{border-right:1px solid #D5DEE8;}
+.dwx-mc-eyebrow{color:#47596C;}
+.dwx-mc-agreement.is-unknown strong{color:#47596C;}
+.dwx-mc-hint{color:#586778;}
+.dwx-mc-difference{border-right:1px solid #D5DEE8;}
+.dwx-mc-difference>span{color:#47596C;}
+.dwx-mc-difference small{color:#47596C;}
+.dwx-mc-sectionheading h3{color:#243245;}
+.dwx-mc-sectionheading>span{color:#586778;}
+.dwx-mc-source{background:#FFFFFF;border:1px solid #D5DEE8;}
+.dwx-mc-tag{color:#586778;}
+.dwx-mc-status{border:1px solid #D5DEE8;background:#EDF2F7;}
+.dwx-mc-caption{color:#586778;}
+.dwx-mc-metrics{border-top:1px solid #D5DEE8;border-bottom:1px solid #D5DEE8;}
+.dwx-mc-primary{border-right:1px solid #D5DEE8;border-bottom:1px solid #D5DEE8;}
+.dwx-mc-primary>span{color:#586778;}
+.dwx-mc-primary small{color:#47596C;}
+.dwx-mc-sourcefacts>div:first-child{border-bottom:1px solid #D5DEE8;}
+.dwx-mc-sourcefacts>div:nth-child(2){border-right:1px solid #D5DEE8;}
+.dwx-mc-sourcefacts span{color:#586778;}
+.dwx-mc-sourcefacts small{color:#47596C;}
+.dwx-mc-sourcefoot{color:#586778;}
+.dwx-mc-sourcefoot span{color:#586778;}
+.dwx-mc-diagnostics{border-top:1px solid #D5DEE8;background:#FFFFFF;}
+.dwx-mc-diagnostics>summary,.dwx-mc-method>summary{color:#47596C;}
+.dwx-mc-diagnostics>div{color:#47596C;}
+.dwx-mc-diagnostics>div strong{color:#47596C;}
+.dwx-mc-stale-note{background:#FFFFFF;}
+.dwx-mc-legend{color:#47596C;}
+.dwx-mc-chart{border:1px solid #D5DEE8;background:#F7F9FC;}
+.dwx-mc-chart header>span{color:#586778;}
+.dwx-mc-scroll{scrollbar-color:#D5DEE8 #D5DEE8;}
+.dwx-mc-method{border:1px solid #D5DEE8;background:#FFFFFF;}
+.dwx-mc-method>div{color:#47596C;}
+.dwx-mc-method strong{color:#243245;}
+.dwx-mcv2>.dwx-footer{color:#586778;border-top:1px solid #D5DEE8;}
+@media (max-width:850px){.dwx-mc-agreement{border-bottom:1px solid #D5DEE8;}}
+.dwx.dwx-pvrv2{background:linear-gradient(145deg,#FFFFFF,#F7F9FC);border:1px solid #D5DEE8;color:#243245;}
+.dwx-pvr-emblem{background:#FFFFFF;}
+.dwx-pvr-heading p{color:#47596C;}
+.dwx-pvr-status{background:#FFFFFF;}
+.dwx-pvr-status.is-partial{background:#EDF2F7;}
+.dwx-pvr-sectionheading span{color:#586778;}
+.dwx-pvr-primary{border:1px solid #D5DEE8;background:#FFFFFF;}
+.dwx-pvr-primary.is-main{background:linear-gradient(155deg,#FFFFFF,#FFFFFF);}
+.dwx-pvr-primary.is-ahead{background:#FFFFFF;}
+.dwx-pvr-primary.is-behind{background:#FFFFFF;}
+.dwx-pvr-primary>span{color:#47596C;}
+.dwx-pvr-primary strong{color:#243245;}
+.dwx-pvr-primary strong small{color:#47596C;}
+.dwx-pvr-primary p{color:#586778;}
+.dwx-pvr-quickmetrics{background:#EDF2F7;border:1px solid #D5DEE8;}
+.dwx-pvr-quick{background:#FFFFFF;}
+.dwx-pvr-quick>span{color:#47596C;}
+.dwx-pvr-quick strong{color:#243245;}
+.dwx-pvr-quick small{color:#47596C;}
+.dwx-pvr-meterstate{color:#586778;}
+.dwx-pvr-meterstate b{color:#47596C;}
+.dwx-pvr-chart .dwx-chart-scroll{border:1px solid #D5DEE8;background:#F7F9FC;}
+.dwx-pvr-key{color:#47596C;}
+.dwx-pvr-details{border:1px solid #D5DEE8;background:#FFFFFF;}
+.dwx-pvr-details summary{color:#243245;}
+.dwx-pvr-details summary:hover{background:#EDF2F7;}
+.dwx-pvr-detailbody{border-top:1px solid #D5DEE8;}
+.dwx-pvr-diagnostic{border:1px solid #D5DEE8;background:#FFFFFF;}
+.dwx-pvr-diagnostic span{color:#47596C;}
+.dwx-pvr-diagnostic strong{color:#243245;}
+.dwx-pvr-diagnostic small{color:#47596C;}
+.dwx-pvr-detailnote{color:#47596C;}
+.dwx-pvr-explain{color:#47596C;}
+.dwx-pvr-banner{background:#FFFFFF;}
+.dwx-pvr-banner.is-error{background:#EDF2F7;}
+.dwx-pvr-setup{background:#FFFFFF;}
+.dwx-pvr-setup p{color:#47596C;}
+.dwx-pvr-footer{color:#586778;}

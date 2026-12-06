@@ -1,3 +1,15 @@
+## Update 1.1.27 → 1.1.28: Farbeinstellungen
+
+Nur die Modulbibliothek im bestehenden GitHub-Repository aktualisieren. In **derselben** Instanz erscheint oben die Gruppe „Design: Dark / Light Mode und Akzentfarbe“. Der bisherige Dark Mode mit Gold bleibt als Default bestehen. Für Light Mode im Auswahlfeld „Farbschema“ auf Light stellen; Wunschfarbe mit „Akzentfarbe“ auswählen, danach „Änderungen übernehmen“.
+
+Die Modulinstanz selbst, sechs HTML-Einzelkacheln, numerische Messvariablen und Objekt-IDs werden nicht ausgetauscht. Auch PV-Lernhistorie, Wetter-Archiv und Modell-Caches bleiben erhalten. Zum Umfärben der gespeicherten HTML-Strings ist kein erneuter DWD-Abruf nötig. Das HTML-SDK erhält das neue CSS als Nutzdaten im bestehenden JSON-String-Kanal; die Korrektur aus 1.1.20 bleibt somit bestehen.
+
+**Hinweis:** Die Akzentfarbe betrifft Bedienelemente und optische Hervorhebungen, nicht die amtlichen DWD-Warnfarben oder die farbliche Unterscheidung der Wettermodelle.
+
+## Update von 1.1.26 auf 1.1.27
+
+Reines Frontend-Update der Diagramminteraktion und fixierten Achsen. Bestehende GitHub-Modulinstanz beibehalten, Repository-Inhalt ersetzen, Modulbibliothek aktualisieren und ggf. die Visualisierung neu laden. Keine neuen Variablen oder Archiveinstellungen. Bestehende Daten und Verlauf bleiben erhalten.
+
 ## Update 1.1.25 → 1.1.26 (Diagramm-Werte und feste Achsen)
 
 **Nur UI-Update:** Bestehende Modulinstanz nicht löschen oder neu anlegen. Im

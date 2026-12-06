@@ -6,15 +6,50 @@
     },
     {
       "type": "ExpansionPanel",
+      "caption": "Design: Dark / Light Mode und Akzentfarbe",
+      "items": [
+        {
+          "type": "Label",
+          "caption": "Das Design gilt fuer die Hauptkachel und alle sechs Einzelkacheln. Die DWD-Warnfarben bleiben erhalten. Nur die Darstellung wird geaendert, keine Prognosedaten."
+        },
+        {
+          "type": "Select",
+          "name": "DW_UI_THEME",
+          "caption": "Farbschema",
+          "options": [
+            {
+              "caption": "Dark Mode (dunkel)",
+              "value": "dark"
+            },
+            {
+              "caption": "Light Mode (hell)",
+              "value": "light"
+            }
+          ]
+        },
+        {
+          "type": "SelectColor",
+          "name": "DW_UI_ACCENT",
+          "caption": "Akzentfarbe fuer Navigation und Hervorhebungen",
+          "allowTransparent": false
+        },
+        {
+          "type": "Label",
+          "caption": "Standard: Dark Mode mit goldener Akzentfarbe. Sehr helle oder dunkle Farben werden fuer Beschriftungen automatisch kontrastreich angepasst."
+        }
+      ]
+    },
+    {
+      "type": "ExpansionPanel",
       "caption": "Visualisierung: Hauptkachel und Einzelkacheln",
       "items": [
         {
           "type": "Label",
-          "caption": "Hauptkachel: Die Modulinstanz selbst als Kachel in der Symcon-Kachelvisualisierung anzeigen. Sie enthält sieben kompakte Karten, aus denen jede vollständige Einzelansicht geöffnet werden kann."
+          "caption": "Hauptkachel: Die Modulinstanz selbst als Kachel in der Symcon-Kachelvisualisierung anzeigen. Sie enthält sechs auswählbare Ansichten, aus denen jede vollständige Einzelansicht geöffnet werden kann."
         },
         {
           "type": "Label",
-          "caption": "Einzelkacheln: Die sieben HTML-Webinhalt-Variablen unter der Instanz können unabhängig voneinander als eigene Kacheln angezeigt oder über Verknüpfungen in eine andere Kategorie eingebunden werden."
+          "caption": "Einzelkacheln: Die sechs aktiven HTML-Webinhalt-Variablen unter der Instanz können unabhängig voneinander als eigene Kacheln angezeigt oder über Verknüpfungen in eine andere Kategorie eingebunden werden."
         },
         {
           "type": "Label",

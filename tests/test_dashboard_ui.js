@@ -6,6 +6,8 @@ assert(match,'dashboard JS missing');
 // These two browser-only helpers are tested in the Playwright integration QA.
 // This small VM unit test isolates the dashboard controller and its actions.
 let controller=match[1];
+assert(controller.includes("wrap.matches('.dwx-hours-canvas')") && controller.includes('dwd-zoom-reading-number') && controller.includes("wrap.querySelector(':scope > svg[viewBox]')") && controller.includes('const contentInsetX') && controller.includes('parentCSS.borderLeftWidth'),
+  'v1.1.27: only hourly SVG zoomed, numeric values emphasized, fixed axis masks scroll padding');
 assert(controller.includes('DWD sticky Y scales v1.1.24') && controller.includes('DWDWeather 1.1.25') && controller.includes('dwd-zoom-scroller[data-dwd-axis') && controller.includes('function nearestPoint') && controller.includes('dwd-zoom-reading'),
   'chart zoom and sticky scales must remain included in the shipped dashboard');
 controller=controller.replace(/\/\* DWD sticky Y scales v1\.1\.24[\s\S]*?(?=\/\* DWDWeather 1\.1\.25)/,'');
@@ -29,9 +31,9 @@ class Element {
  addEventListener(k,fn){const old=this.events[k];this.events[k]=old?(...args)=>{old(...args);fn(...args)}:fn}
  click(){assert(this.events.click,'event handler missing');this.events.click()}
 }
-const dom=new Map();for(const id of ['dwm-root','dwm-location','dwm-stamp','dwm-quality','dwm-refresh','dwm-alert','dwm-overview','dwm-detail','dwm-back','dwm-detailtitle','dwm-tabs','dwm-content','dwm-initial'])dom.set(id,new Element(id));
+const dom=new Map();for(const id of ['dwm-root','dwm-location','dwm-stamp','dwm-quality','dwm-refresh','dwm-alert','dwm-overview','dwm-detail','dwm-back','dwm-detailtitle','dwm-tabs','dwm-content','dwm-initial','dwm-instance-theme'])dom.set(id,new Element(id));
 const items=['week','hour','warnings','pv','models','reality'].map((key,i)=>({key,title:'Kachel '+(i+1),shortTitle:'K'+i,icon:'•',metric:'10',unit:'kWh',description:key,footer:'Test',html:key==='week'?'<section class="dwx"><div class="dwx-weekgrid">Original week</div></section>':'<div class="dwx">Original '+key+'</div>',spark:i===0?[1,4,2]:[]}));
-const payload={configured:true,location:'Beispielstadt',updated:'28.11.2026 14:22 Uhr',quality:'Wetter bereit',items};
+const payload={appearance_css:'body{color:red}',configured:true,location:'Beispielstadt',updated:'28.11.2026 14:22 Uhr',quality:'Wetter bereit',items};
 dom.get('dwm-initial').textContent=JSON.stringify(payload);
 const invoked=[];
 const context=vm.createContext({
@@ -40,6 +42,7 @@ const context=vm.createContext({
 });
 vm.runInContext(controller,context);
 assert.strictEqual(dom.get('dwm-overview').children.length,6,'six cards');
+assert.strictEqual(dom.get('dwm-instance-theme').textContent,'body{color:red}','appearance CSS from initial payload');
 assert(dom.get('dwm-overview').children[0].className.includes('dwm-week-feature'),'week as full-width featured day strip');
 assert(dom.get('dwm-overview').children[0].children[0].innerHTML.includes('dwx-weekgrid'),'week card embeds actual single-tile renderer');
 dom.get('dwm-overview').children[0].children[1].click();
@@ -76,8 +79,10 @@ context.handleMessage({type:'pv_live',values:{power_w:3850}});
 assert.strictEqual(liveNode.textContent,'3.850','power value patched with German number formatting');
 assert(dom.get('dwm-detail').classes.has('active'),'live update keeps selected view');
 const updated={...payload,location:'Andere Stadt',items:items.map(x=>({...x,html:x.html.replace('Original','Aktualisiert')}))};
+updated.appearance_css='body{color:green}';
 context.handleMessage(updated);
 assert.strictEqual(dom.get('dwm-location').textContent,'Andere Stadt');
+assert.strictEqual(dom.get('dwm-instance-theme').textContent,'body{color:green}','theme can change without reopening the instance');
 assert(dom.get('dwm-content').innerHTML.includes('Aktualisiert hour'),'selected 24h view updated without closing');
 // A live sensor update changes only the current temperature block, not the selected tab.
 const markerStart='<!-- DWDW_OUTDOOR_BEGIN -->';

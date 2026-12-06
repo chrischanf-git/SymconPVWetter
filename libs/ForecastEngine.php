@@ -519,7 +519,7 @@ private function dwForecastWarningButton(array $warnings, bool $valid, int $fetc
 
 private function dwCSS(): string
 {
-    return <<<'CSS'
+    $base = <<<'CSS'
 <style>
 .dwx{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#eceef2;background:linear-gradient(145deg,#08090b,#15171b 78%);border:1px solid #35383d;border-radius:14px;padding:18px;box-sizing:border-box;overflow:hidden;color-scheme:dark}
 .dwx *{box-sizing:border-box}.dwx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;flex-wrap:wrap}.dwx h2{font-size:21px;font-weight:750;letter-spacing:-.4px;line-height:1.25;margin:0}.dwx-sub{margin-top:5px;font-size:12px;line-height:1.55;color:#a4a9b4}.dwx-muted{font-size:12px;color:#a7aab3}.dwx-small{font-size:11px;color:#aab0bc;line-height:1.6}.dwx-strong{color:#f3f4f6}.dwx-muted b{color:#e5e7eb}
@@ -1380,6 +1380,7 @@ private function dwCSS(): string
 
 </script>
 CSS;
+    return $base . $this->dwThemeStyleTag();
 }
 
 

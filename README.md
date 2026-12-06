@@ -7,6 +7,25 @@ Ersetzen der Dateien im bisherigen GitHub-Repository und ein Modulupdate in IP-S
 Einzelheiten: [docs/INSTALLATION_GITHUB_v1.1.26.md](docs/INSTALLATION_GITHUB_v1.1.26.md).
 Bestehende Instanzen nicht neu anlegen oder loeschen.
 
+## Update 1.1.28: Umschaltbarer Dark / Light Mode und Akzentfarbe
+
+In der **Instanzkonfiguration** befindet sich der neue Bereich **„Design: Dark / Light Mode und Akzentfarbe“**. Dort gibt es die Auswahl zwischen **Dark Mode** und **Light Mode** sowie den nativen Symcon-**Farbwähler (SelectColor)** für die Akzentfarbe. Die Einstellungen gelten **pro Modulinstanz** gleichzeitig für die Hauptkachel, alle sechs Einzelkacheln sowie die vergrößerten Diagramme.
+
+- **Voreinstellung:** Dark Mode mit goldener Akzentfarbe (`#E3BB75`). Das bisherige dunkle Desktop-/Smartphone-Layout bleibt beim Update bestehen.
+- **Light Mode:** Helle Flächen, dunkle kontrastreiche Texte und passende Diagrammachsen. Wichtige Wetterwarnfarben und Modellfarben bleiben voneinander unterscheidbar und werden **nicht** durch die Akzentfarbe ersetzt.
+- **Akzentfarbe:** Frei wählbar, z. B. Grün (`#43A047`), Gold (`#D99F3B`) oder eine andere RGB-Farbe. Die Schriftfarbe von Aktionen und Hervorhebungen wird automatisch für den Kontrast angepasst. Keine externen Fonts oder CSS-Frameworks.
+- **Umstellung:** Nach dem Übernehmen werden die bereits gespeicherten HTML-Einzelkacheln ohne DWD-Neuabruf neu eingefärbt. Die laufende HTML-SDK-Hauptkachel empfängt ebenfalls das neue Farbschema. Ein manuelles Neuladen der Visualisierung ist nur bei browserseitigem Cache erforderlich.
+- **Daten bleiben unverändert:** Bestehende Wettervariablen, PV-Anlagenparameter, Messwerte, PV-Lernhistorie, Wetter-Archiv, Timer, Module-ID und die sechs Kacheln werden bei einer reinen Designänderung nicht zurückgesetzt. Fehlende/ungültige Farbeingaben werden sicher auf Gold zurückgeführt.
+
+Zur Anpassung: **Instanz öffnen → Design → Farbschema und Akzentfarbe wählen → Übernehmen**. Weitere Installationsdetails siehe `docs/MIGRATION.md`.
+
+## Update 1.1.27: Verbesserter Diagramm-Zoom
+
+- **24-Stunden-Wetter:** Nur das Temperatur-/Niederschlags-SVG wird in der Großansicht angezeigt; die darunterliegenden Uhrzeiten, Symbole und Wetterwerte gehören ausschließlich zur normalen Kachel.
+- Bei der Auswahl eines Messpunktes erscheinen Zeitangabe und die echten zugehörigen Zahlenwerte deutlich größer (mit getrennten Einheiten und Bezeichnungen). Mehrere Modelle werden zusammen angezeigt.
+- Die Y-Achsenskala bleibt während des horizontalen Scrollens ohne den bisher sichtbaren schmalen bewegten Rand stehen; dies gilt auch in der großen Ansicht.
+- Große Ansichten weiterhin mit **×**, Esc und Fingergeste schließen/verschieben. Kein Eingriff in Wetterdaten, PV, Archiv, bestehende Einstellungen oder Modulinstanzen.
+
 ## Update 1.1.26: Auch im großen Diagramm feste Y-Achse und anklickbare Werte
 
 Die bisherige Vergroesserung per Klick/Tipp auf ein Diagramm bleibt erhalten. In
