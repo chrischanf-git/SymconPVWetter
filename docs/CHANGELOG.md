@@ -1,3 +1,11 @@
+## 1.1.23 (06.12.2026) – PV-Prognose und Ist-Vergleich modernisiert
+
+- Sechste Kachel optisch an die anderen Wetter-/PV-Kacheln angepasst; vier obere Hauptwerte und vier kompakte Zusatzwerte, mobil in zwei Spalten.
+- Trennung Tagesbeginn-Prognose, bis jetzt erwartete Energie und Ist-Werte klar markiert. Fehlende Werte weiterhin als Strich statt als Null.
+- Die zwei Vergleichsdiagramme bleiben direkt sichtbar; nur Kachelfarbe der Prognosebalken von Blau auf Gold gewechselt.
+- Fehler, Tageszaehler-Anomalien und fehlende Prognosen sofort sichtbar. Methodik und Lernstatistik als aufklappbare Inhalte erhalten.
+- Live-Attribute an den drei Ist-Werten unveraendert. Keine Aenderungen an Prognoseberechnung, gespeicherten Lerndaten, Symcon-Variablen, sechs Kacheln oder SDK-v1.1.20-Fix.
+
 ## 1.1.22 (06.12.2026) - Infokarten Modellvergleich verdichtet
 
 - Vier Kennzahlen je Wettermodell in einer 2x2-Messwertmatrix (statt separatem großen Niederschlagsbereich und nachfolgender 3er-Reihe).

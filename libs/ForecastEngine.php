@@ -1024,6 +1024,78 @@ private function dwCSS(): string
 @media(max-width:360px){
  .dwx-mc-diff-full{display:none}.dwx-mc-diff-short{display:inline}
 }
+
+/* PV Ist-Vergleich v1.1.23: Werte/Prognosen im reduzierten Weather-Tile-Stil. */
+.dwx.dwx-pvrv2{background:linear-gradient(145deg,#191d21,#121519);border:1px solid #343a40;border-radius:10px;padding:17px 19px 15px;color:#e8ecf1}
+.dwx-pvr-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.dwx-pvr-heading{display:flex;align-items:center;gap:10px;min-width:0}
+.dwx-pvr-emblem{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;background:#302a20;border:1px solid #665237;border-radius:7px;color:#e7bc6d}
+.dwx-pvr-heading h2{font-size:17px;line-height:1.28;margin:0;font-weight:730;letter-spacing:-.03em}
+.dwx-pvr-heading p{margin:4px 0 0;color:#a7b0bb;font-size:11px;line-height:1.45}
+.dwx-pvr-status{display:inline-flex;align-items:center;gap:6px;border-radius:5px;border:1px solid #42684f;background:#1a3024;padding:6px 9px;color:#b1e3be;font-size:10px;font-weight:700;white-space:nowrap}
+.dwx-pvr-status:before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:#83d7a1}
+.dwx-pvr-status.is-partial{background:#393024;border-color:#857041;color:#efce90}.dwx-pvr-status.is-partial:before{background:#efba63}
+.dwx-pvr-sectionheading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:13px 0 7px}
+.dwx-pvr-sectionheading h3{margin:0;font-size:13px;font-weight:740}.dwx-pvr-sectionheading span{font-size:10px;color:#98a3b1}
+.dwx-pvr-keymetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.dwx-pvr-primary{min-width:0;padding:12px 12px 10px;border:1px solid #3d4148;background:#202429;border-radius:7px;display:flex;flex-direction:column;gap:5px;min-height:84px}
+.dwx-pvr-primary.is-main{border-color:#655337;background:linear-gradient(155deg,#29251e,#202429)}
+.dwx-pvr-primary.is-expected{border-color:#385d4e}
+.dwx-pvr-primary.is-ahead{border-color:#3c715d;background:#1b2b26}.dwx-pvr-primary.is-behind{border-color:#88603c;background:#32271f}
+.dwx-pvr-primary>span{font-size:11px;line-height:1.35;color:#abb4bd}
+.dwx-pvr-primary strong{font-size:23px;font-weight:760;letter-spacing:-.04em;line-height:1.17;color:#edf0f3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dwx-pvr-primary.is-main strong{color:#f3d28e}.dwx-pvr-primary.is-ahead strong{color:#a1e4c4}.dwx-pvr-primary.is-behind strong{color:#efc198}
+.dwx-pvr-primary strong small{font-size:11px;letter-spacing:0;font-weight:500;color:#b0b9c3}
+.dwx-pvr-primary p{font-size:10px;line-height:1.4;color:#97a2ae;margin:0}
+.dwx-pvr-quickmetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#394046;border:1px solid #394046;border-radius:7px;overflow:hidden;margin-top:8px}
+.dwx-pvr-quick{padding:9px 11px;background:#1d2125;min-width:0}
+.dwx-pvr-quick>span{display:block;color:#aab4bf;font-size:10px;line-height:1.3}
+.dwx-pvr-quick strong{display:block;margin-top:4px;color:#e9ecf0;font-weight:720;font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+.dwx-pvr-quick small{font-size:10px;font-weight:500;color:#adb7c1}
+.dwx-pvr-meterstate{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;color:#9da9b5;font-size:10px;line-height:1.5}
+.dwx-pvr-meterstate b{font-weight:700;color:#d4d9e0}
+.dwx-pvr-chart{margin-top:15px}
+.dwx-pvr-chart .dwx-chart-scroll{border:1px solid #353d44;background:#14181b;padding:8px 7px 3px;border-radius:7px}
+.dwx-pvr-chart .dwx-chart-scroll svg{min-width:630px;width:100%}
+.dwx-pvr-chart .dwx-chart-head{margin-bottom:8px}.dwx-pvr-chart .dwx-chart-head h3{font-size:13px}
+.dwx-pvr-chart .dwx-chart-head span{font-size:10px}
+.dwx-pvr-key{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:6px 0 0;color:#b4bec7;font-size:10px}
+.dwx-pvr-key i{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+.dwx-pvr-details{margin-top:12px;border:1px solid #3d444a;background:#202429;border-radius:7px;overflow:hidden}
+.dwx-pvr-details summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;padding:12px 13px;color:#e5e9ef;font-size:12px;font-weight:710}
+.dwx-pvr-details summary::-webkit-details-marker{display:none}.dwx-pvr-details summary::after{content:'⌄';font-size:18px;color:#e3c28c;transition:transform .15s}
+.dwx-pvr-details[open] summary::after{transform:rotate(180deg)}
+.dwx-pvr-details summary:hover{background:#292c30}.dwx-pvr-details summary:focus-visible{outline:2px solid #e8c176;outline-offset:-2px}
+.dwx-pvr-detailbody{border-top:1px solid #394149;padding:12px 13px 14px}
+.dwx-pvr-diagnostics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.dwx-pvr-diagnostic{min-width:0;border:1px solid #3a434c;background:#171d21;border-radius:5px;padding:9px}
+.dwx-pvr-diagnostic span{display:block;font-size:10px;line-height:1.4;color:#acb6c1}
+.dwx-pvr-diagnostic strong{display:block;font-size:17px;color:#e9edef;margin-top:5px;white-space:nowrap;font-weight:735}
+.dwx-pvr-diagnostic small{font-size:10px;color:#aeb8c2;font-weight:480}
+.dwx-pvr-detailnote{margin:11px 0 0;color:#b4bdc7;font-size:11px;line-height:1.65}
+.dwx-pvr-explain{margin:0;color:#b6c0ca;font-size:11px;line-height:1.65}
+.dwx-pvr-explain+p{margin-top:10px}
+.dwx-pvr-banner{margin-top:10px;border:1px solid #806344;border-left:3px solid #d5a261;background:#342b21;color:#f0d7b4;border-radius:6px;padding:10px 12px;font-size:11px;line-height:1.5}
+.dwx-pvr-banner.is-error{border-color:#a46155;border-left-color:#e1836c;background:#3d2826;color:#f0c4bd}
+.dwx-pvr-setup{margin-top:12px;padding:18px;background:#252921;border:1px solid #70613f;border-radius:7px}
+.dwx-pvr-setup strong{font-size:15px;color:#f3d398}.dwx-pvr-setup p{font-size:12px;line-height:1.6;color:#c5cbd1;margin:7px 0 0}
+.dwx-pvr-setup code{font-size:11px;color:#eacb8f;overflow-wrap:anywhere}
+.dwx-pvr-footer{margin:12px 0 0;color:#94a0ac;font-size:10px;line-height:1.65}
+.dwx-pvrv2 [data-dwd-live]{font:inherit;color:inherit;letter-spacing:inherit}
+@media(max-width:850px){.dwx-pvr-diagnostics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){
+ .dwx.dwx-pvrv2{padding:12px 11px 13px}
+ .dwx-pvr-header{margin-bottom:10px}.dwx-pvr-heading h2{font-size:16px}
+ .dwx-pvr-keymetrics,.dwx-pvr-quickmetrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dwx-pvr-primary{padding:10px 10px 9px;min-height:76px}.dwx-pvr-primary strong{font-size:21px}
+ .dwx-pvr-quick{padding:8px 9px}
+ .dwx-pvr-diagnostics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:365px){
+ .dwx-pvr-primary strong{font-size:19px}.dwx-pvr-primary{padding:9px 8px}
+ .dwx-pvr-quick{padding:8px 8px}.dwx-pvr-quick strong{font-size:16px}
+ .dwx-pvr-heading p{font-size:10px}
+}
 </style>
 CSS;
 }
@@ -2835,53 +2907,113 @@ private function dwPVMeasuredInline(array $r): string
 
 private function dwPVRealityHtml(array $r,array $warnings,bool $warnOK,int $warnStamp): string
 {
-    $html=$this->dwCSS().'<div class="dwx"><div class="dwx-head"><div><h2>🔋 PV-Prognose ↔ Ist-Ertrag</h2>' .
-        '<div class="dwx-sub">'.$this->dwEsc($this->setting('DW_ORT')).' · '.$this->dwPvSpecs(true).' · Tageszähler, Gesamtzähler und Momentanleistung</div></div>' .
-        ''.'</div>';
-    if(!$r['configured']) {
-        return $html.'<div class="dwx-errorbox"><b>Noch nicht mit deiner PV-Anlage verbunden.</b><br>' .
-            'In der Modulinstanz drei PV-Variablen auswählen: <b>DW_PV_ID_TAGESERTRAG</b>, <b>DW_PV_ID_GESAMTERTRAG</b> und <b>DW_PV_ID_LEISTUNG</b>.<br>' .
-            'Einheiten (Wh/kWh bzw. W/kW) und Anlagenleistung pruefen. Bis dahin erscheinen absichtlich keine erfundenen Ist-Werte.</div></div>';
+    // Ausschliesslich Praesentation: gespeicherte Mess-/Lerndaten und
+    // Prognoseformeln werden hier nicht veraendert oder neu berechnet.
+    $configured = (bool)($r['configured'] ?? false);
+    $errors = is_array($r['errors'] ?? null) ? $r['errors'] : [];
+    $good = $configured && $errors === [] && $r['day_kwh'] !== null &&
+        $r['power_kw'] !== null && $r['total_kwh'] !== null &&
+        empty($r['today_counter_error']) && empty($r['today_total_warning']) && empty($r['today_integration_warning']);
+    $place = $this->dwEsc($this->setting('DW_ORT'));
+    $html = $this->dwCSS().'<section class="dwx dwx-pvrv2" aria-label="PV-Prognose und Ist-Vergleich">' .
+        '<header class="dwx-pvr-header"><div class="dwx-pvr-heading"><div class="dwx-pvr-emblem" aria-hidden="true">' .
+        '<svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">' .
+        '<path d="M3 19h18M4 13l4-4 4 3 6-7 2 2"/><path d="M17 5h3v3"/><path d="M6 17v-2m6 2v-3m6 3v-6"/></svg></div>' .
+        '<div><h2>PV · Prognose &amp; Ist</h2><p>'.$place.' &middot; '.$this->dwPvSpecs(true).'</p></div></div>' .
+        '<span class="dwx-pvr-status'.($good?'':' is-partial').'">'.
+        ($good?'Messwerte vorhanden':'Messwerte pr&uuml;fen').'</span></header>';
+
+    if (!$configured) {
+        return $html.'<div class="dwx-pvr-setup"><strong>Noch keine PV-Messwerte verbunden</strong>' .
+            '<p>Bitte in der Modulinstanz die drei PV-Variablen ausw&auml;hlen:<br>' .
+            '<code>DW_PV_ID_TAGESERTRAG</code>, <code>DW_PV_ID_GESAMTERTRAG</code> und ' .
+            '<code>DW_PV_ID_LEISTUNG</code>. Die Einheiten (Wh/kWh und W/kW) ebenfalls pr&uuml;fen. ' .
+            'Ohne echte Daten zeigt die Kachel keine erfundenen Ertr&auml;ge oder Auswertungen.</p></div></section>';
     }
-    $html.='<div class="dwx-stats">' .
-        '<div class="dwx-stat"><label>☀️ Heute erzeugt (Ist)</label><strong>'.'<span data-dwd-live="day_kwh" data-dwd-digits="2">'.$this->dwFmt($r['day_kwh'],2).'</span> <small>kWh</small></strong></div>' .
-        '<div class="dwx-stat"><label>⚡ Aktuelle PV-Leistung</label><strong>'.'<span data-dwd-live="power_kw" data-dwd-digits="2">'.$this->dwFmt($r['power_kw'],2).'</span> <small>kW</small></strong></div>' .
-        '<div class="dwx-stat"><label>🔢 PV-Gesamtertrag</label><strong>'.'<span data-dwd-live="total_kwh" data-dwd-digits="0">'.$this->dwFmt($r['total_kwh'],0).'</span> <small>kWh</small></strong></div>' .
-        '<div class="dwx-stat"><label>📌 Heute prognostiziert (Tagesbeginn)</label><strong>'.$this->dwFmt($r['forecast_fixed_adjusted_kwh'],1).' <small>kWh</small></strong></div>' .
-        '<div class="dwx-stat"><label>📈 Bis jetzt laut Prognose</label><strong>'.$this->dwFmt($r['forecast_sofar_adjusted_kwh'],1).' <small>kWh</small></strong></div>' .
-        '<div class="dwx-stat"><label>⚖️ Abweichung bis jetzt</label><strong>'.($r['difference_sofar_kwh']!==null && $r['difference_sofar_kwh']>0?'+':'').$this->dwFmt($r['difference_sofar_kwh'],1).' <small>kWh</small></strong></div>' .
-        '<div class="dwx-stat"><label>🌤️ Heute erwartet (Ist + Prognoserest)</label><strong>'.$this->dwFmt($r['today_expected_kwh'],1).' <small>kWh</small></strong></div>' .
-        '<div class="dwx-stat"><label>🔭 Heute noch erwartet (korrigiert)</label><strong>'.$this->dwFmt($r['rest_adjusted_kwh'],1).' <small>kWh</small></strong></div>' .
-        '<div class="dwx-stat"><label>🧠 Automatischer Lernfaktor</label><strong>'.$this->dwFmt($r['learning']['factor'],3).' <small>× · '.$r['learning']['days'].' Tage</small></strong></div>' .
-        '</div>';
-    $metrics=$this->dwPVMetrics($r['days']);
-    $html.='<div class="dwx-stats">' .
-        '<div class="dwx-stat"><label>📊 Mittlerer absoluter Tagesfehler*</label><strong>'.$this->dwFmt($metrics['mae_kwh'],1).' <small>kWh</small></strong></div>' .
-        '<div class="dwx-stat"><label>🎯 Gewichteter relativer Fehler*</label><strong>'.$this->dwFmt($metrics['wape_pct'],1).' <small>%</small></strong></div>' .
-        '<div class="dwx-stat"><label>📅 Vergleichstage für Fehler*</label><strong>'.$this->dwFmt($metrics['days'],0).' <small>von max. 14</small></strong></div></div>';
-    if($r['errors']) $html.='<div class="dwx-notice">⚠️ Messwerte teilweise veraltet/ungueltig: '.$this->dwEsc(implode(' · ',$r['errors'])).'</div>';
-    if($r['today_counter_error']) $html.='<div class="dwx-errorbox">⚠️ '.$this->dwEsc($r['today_counter_error']).'. Tagesmessung wird zur Sicherheit nicht fuer das Lernen verwendet.</div>';
-    if($r['today_total_warning']) $html.='<div class="dwx-notice">⚠️ '.$this->dwEsc($r['today_total_warning']).'</div>';
-    if($r['today_integration_warning']) $html.='<div class="dwx-notice">⚠️ '.$this->dwEsc($r['today_integration_warning']).'</div>';
-    if($r['baseline_at']) {
-        $html.='<div class="dwx-small" style="margin-top:11px">Tagesprognose eingefroren: '.date('d.m.Y H:i',$r['baseline_at']).' Uhr · '.
-            ($r['baseline_early']?'Vor Tagesanbruch gespeichert':'Zu spaet gespeichert – wird NICHT fuer das Lernen gewertet').'</div>';
-    } else {
-        $html.='<div class="dwx-notice">Heute ist noch keine vollstaendige ICON-/ECMWF-Prognose gespeichert. Lerndaten werden nicht erfunden.</div>';
+
+    $delta = $r['difference_sofar_kwh'];
+    $deltaStyle = $delta === null ? '' : ($delta > 0 ? ' is-ahead' : ($delta < 0 ? ' is-behind' : ''));
+    $deltaText = ($delta !== null && $delta > 0 ? '+' : '').$this->dwFmt($delta,1);
+    $html .= '<div class="dwx-pvr-sectionheading"><h3>Heutiger Ertrag</h3>' .
+        '<span>Stand der Prognoseauswertung &middot; Messwerte separat live</span></div>' .
+        '<div class="dwx-pvr-keymetrics">' .
+        '<article class="dwx-pvr-primary is-main"><span>Heute erzeugt · Ist</span>' .
+            '<strong><span data-dwd-live="day_kwh" data-dwd-digits="2">'.$this->dwFmt($r['day_kwh'],2).'</span> <small>kWh</small></strong>' .
+            '<p>Gemessener Tagesertrag</p></article>' .
+        '<article class="dwx-pvr-primary"><span>Tagesprognose · fest</span>' .
+            '<strong>'.$this->dwFmt($r['forecast_fixed_adjusted_kwh'],1).' <small>kWh</small></strong>' .
+            '<p>Zum Tagesbeginn gespeichert</p></article>' .
+        '<article class="dwx-pvr-primary is-expected"><span>Heute gesamt erwartet</span>' .
+            '<strong>'.$this->dwFmt($r['today_expected_kwh'],1).' <small>kWh</small></strong>' .
+            '<p>Ist + erwarteter Rest</p></article>' .
+        '<article class="dwx-pvr-primary'.$deltaStyle.'"><span>Abweichung bis jetzt</span>' .
+            '<strong>'.$deltaText.' <small>kWh</small></strong>' .
+            '<p>Ist minus Prognose bis jetzt'.($r['difference_sofar_pct'] !== null ? ' · '.
+              ($r['difference_sofar_pct']>0?'+':'').$this->dwFmt($r['difference_sofar_pct'],1).' %' : '').'</p></article></div>';
+
+    $html .= '<div class="dwx-pvr-quickmetrics" aria-label="Weitere PV-Kennzahlen">' .
+        '<div class="dwx-pvr-quick"><span>PV-Leistung live</span><strong>' .
+        '<span data-dwd-live="power_kw" data-dwd-digits="2">'.$this->dwFmt($r['power_kw'],2).'</span> <small>kW</small></strong></div>' .
+        '<div class="dwx-pvr-quick"><span>Prognose bis jetzt</span><strong>'.$this->dwFmt($r['forecast_sofar_adjusted_kwh'],1).' <small>kWh</small></strong></div>' .
+        '<div class="dwx-pvr-quick"><span>Rest heute erwartet</span><strong>'.$this->dwFmt($r['rest_adjusted_kwh'],1).' <small>kWh</small></strong></div>' .
+        '<div class="dwx-pvr-quick"><span>Gesamtertrag</span><strong>' .
+        '<span data-dwd-live="total_kwh" data-dwd-digits="0">'.$this->dwFmt($r['total_kwh'],0).'</span> <small>kWh</small></strong></div></div>';
+
+    // Kritische Plausibilitaets- und Messwertfehler sind auch ohne Oeffnen
+    // der Diagnose sofort sichtbar. Keine falsche "Alles OK"-Statusanzeige.
+    if ($errors !== []) $html .= '<div class="dwx-pvr-banner is-error" role="status">Messwerte teilweise veraltet oder ung&uuml;ltig: '.$this->dwEsc(implode(' · ', $errors)).'</div>';
+    if (!empty($r['today_counter_error'])) $html .= '<div class="dwx-pvr-banner is-error" role="status">'.$this->dwEsc($r['today_counter_error']).' · Tagesmessung wird nicht f&uuml;r das Lernen verwendet.</div>';
+    if (!empty($r['today_total_warning'])) $html .= '<div class="dwx-pvr-banner" role="status">'.$this->dwEsc($r['today_total_warning']).'</div>';
+    if (!empty($r['today_integration_warning'])) $html .= '<div class="dwx-pvr-banner" role="status">'.$this->dwEsc($r['today_integration_warning']).'</div>';
+    if (!(int)($r['baseline_at'] ?? 0)) $html .= '<div class="dwx-pvr-banner">Noch keine vollst&auml;ndige Tagesprognose gespeichert. Ein belastbarer Vergleich ist noch nicht m&ouml;glich.</div>';
+
+    // Beide Originaldiagramme bleiben sichtbar; nur die Prognosefarbe
+    // wird hier lokal an die einheitliche goldene Kachelfarbe angepasst.
+    $recolor = static fn(string $svg):string => str_replace(['#89aaff','#8aa8ff'], '#e9c16f', $svg);
+    $html .= '<section class="dwx-pvr-chart"><div class="dwx-chart-head"><h3>Heute · Prognose und Messung</h3>' .
+        '<span>Ertrag je abgeschlossener Stunde &middot; kWh</span></div>' .
+        '<div class="dwx-pvr-key"><span><i style="background:#e9c16f"></i>Prognose</span>' .
+        '<span><i style="background:#47d3b7"></i>Gemessen</span></div>' .
+        '<div class="dwx-chart-scroll">'.$recolor($this->dwPVTodayChart($r['today'],time())).'</div></section>';
+    $html .= '<section class="dwx-pvr-chart"><div class="dwx-chart-head"><h3>Vergangene Tage · Prognosegenauigkeit</h3>' .
+        '<span>Fixierte Tagesprognose und Ist &middot; kWh/Tag</span></div>' .
+        '<div class="dwx-chart-scroll">'.$recolor($this->dwPVHistoryChart($r['days'])).'</div></section>';
+
+    $metrics = $this->dwPVMetrics($r['days']);
+    $learning = is_array($r['learning'] ?? null) ? $r['learning'] : [];
+    $factor = (float)($learning['factor'] ?? 1.0);
+    $count = (int)($learning['days'] ?? 0);
+    $min = (int)$this->setting('DW_PV_LERN_MIN_TAGE');
+    $html .= '<details class="dwx-pvr-details"><summary>Lernfunktion &amp; Prognosequalit&auml;t</summary>' .
+        '<div class="dwx-pvr-detailbody"><div class="dwx-pvr-diagnostics">' .
+        '<div class="dwx-pvr-diagnostic"><span>Lernfaktor</span><strong>'.$this->dwFmt($factor,3).' <small>&times;</small></strong></div>' .
+        '<div class="dwx-pvr-diagnostic"><span>Geeignete Lerntage</span><strong>'.$count.' <small>Tage</small></strong></div>' .
+        '<div class="dwx-pvr-diagnostic"><span>&Oslash; absoluter Tagesfehler</span><strong>'.$this->dwFmt($metrics['mae_kwh'],1).' <small>kWh</small></strong></div>' .
+        '<div class="dwx-pvr-diagnostic"><span>Gewichteter relativer Fehler</span><strong>'.$this->dwFmt($metrics['wape_pct'],1).' <small>%</small></strong></div>' .
+        '<div class="dwx-pvr-diagnostic"><span>Vergleichstage</span><strong>'.(int)$metrics['days'].' <small>/ 14</small></strong></div></div>';
+    if (empty($learning['active'])) {
+        $html .= '<p class="dwx-pvr-detailnote">Die Kalibrierung lernt noch: '.$count.' von mindestens '.$min.' geeigneten abgeschlossenen Tagen. Bis dahin bleibt der Faktor bei 1,000.</p>';
     }
-    if(!$r['learning']['active']) $html.='<div class="dwx-notice">🧠 Kalibrierung lernt noch: '. $r['learning']['days'] .' von mindestens '.$this->setting('DW_PV_LERN_MIN_TAGE').' geeigneten abgeschlossenen Tagen. Faktor bleibt bis dahin bei 1,000.</div>';
-    $html.='<section class="dwx-chart-block"><div class="dwx-chart-head"><h3>📊 Heute: Prognose und Messung</h3><span>kWh je voller Stunde · Blau = Prognose, Gruen = gemessen</span></div>' .
-        '<div class="dwx-chart-scroll">'.$this->dwPVTodayChart($r['today'],time()).'</div></section>';
-    $html.='<section class="dwx-chart-block"><div class="dwx-chart-head"><h3>📆 Prognosegenauigkeit · vergangene Tage</h3><span>kWh pro Tag · Tagesbeginn-Prognose vs. gemessener Ertrag</span></div>' .
-        '<div class="dwx-chart-scroll">'.$this->dwPVHistoryChart($r['days']).'</div></section>';
-    $html.='<div class="dwx-key"><span><span class="dwx-dot" style="background:#89aaff"></span>Prognose</span>' .
-        '<span><span class="dwx-dot" style="background:#47d3b7"></span>PV-Istwerte</span></div>';
-    $html.='<div class="dwx-tiny">* Fehlerstatistik aus bis zu 14 gueltigen abgeschlossenen Tagen, ohne nachtraegliche Prognose-Aenderung.<br>Messung alle '.$this->setting('DW_PV_MESSINTERVALL_MIN').' Minuten. Stundenwerte aus Zaehlerdifferenzen (bei Datenluecken nicht dargestellt).' .
-        ' Tagesprognosen werden beim ersten geeigneten Tagesabruf fixiert und im Nachhinein nicht geaendert.' .
-        ' Der Lernfaktor ist der begrenzte Median der letzten bis zu 30 gueltigen Ist/Prognose-Verhaeltnisse (0,65–1,35).' .
-        ' Das ist eine anlagenspezifische Anpassung, keine Garantie gegen Wetterfehler. Nettoeinspeisung ist NICHT mit PV-Erzeugung identisch.' .
-        ' Bei ungeprueften Messungen oder veralteten Modellen Prognose nicht fuer kritische Steuerungen verwenden.</div>';
-    return $html.'</div>';
+    if (!empty($r['baseline_at'])) {
+        $html .= '<p class="dwx-pvr-detailnote">Tagesprognose gespeichert: '.date('d.m.Y H:i',(int)$r['baseline_at']).' Uhr &middot; ' .
+            (!empty($r['baseline_early']) ? 'Vor Tagesanbruch gespeichert' : 'Erst sp&auml;ter gespeichert; f&uuml;r das Lernen nicht zul&auml;ssig') . '.</p>';
+    }
+    $html .= '</div></details>' .
+        '<details class="dwx-pvr-details"><summary>Messwerte &amp; Berechnungsmethode</summary>' .
+        '<div class="dwx-pvr-detailbody"><p class="dwx-pvr-explain">Die Ist-Erzeugung stammt aus den konfigurierten ' .
+        'IP-Symcon-Z&auml;hlern. Neue Leistungs- und Ertragswerte werden ereignisgesteuert angezeigt; ' .
+        'die Vergleichsberechnung erfolgt im Messintervall von '.$this->setting('DW_PV_MESSINTERVALL_MIN').' Minuten. ' .
+        'Stundenwerte entstehen aus Z&auml;hlerdifferenzen, bei Datenl&uuml;cken werden sie nicht dargestellt.</p>' .
+        '<p class="dwx-pvr-explain">Der Tages-Sollwert wird beim ersten geeigneten Tagesabruf fixiert und ' .
+        'nachtr&auml;glich nicht ersetzt. Fehlerkennzahlen stammen aus bis zu 14 g&uuml;ltigen abgeschlossenen Tagen. ' .
+        'Der Lernfaktor ist der begrenzte Median von bis zu 30 g&uuml;ltigen Ist-/Prognose-Verh&auml;ltnissen (0,65 bis 1,35). ' .
+        'Das ist eine anlagenspezifische Anpassung, keine Garantie gegen Wetterfehler. Nettoeinspeisung ist nicht ' .
+        'gleich PV-Erzeugung. Ungepr&uuml;fte Messwerte oder veraltete Modelle nicht f&uuml;r kritische Steuerungen verwenden.</p>' .
+        '</div></details>' .
+        '<div class="dwx-pvr-footer">Prognose und Messung sind unterschiedliche Gr&ouml;&szlig;en: Die Abweichung ' .
+        'bezieht sich ausdr&uuml;cklich nur auf den Ertrag bis zum aktuellen Auswertungszeitpunkt.</div>' .
+        '</section>';
+    return $html;
 }
 
 

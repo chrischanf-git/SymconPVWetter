@@ -1,3 +1,7 @@
+## 1.1.23 – Letzte Kachel (PV-Prognose & Ist)
+
+Nur Darstellung. Bestehende Instanzen, alle Kacheln und Symcon-Variablen bleiben erhalten. Die Ist-Daten und Lerndaten sind unveraendert; in der Ist-Kachel sind Diagnosen jetzt aufklappbar, Fehlerhinweise aber weiterhin direkt sichtbar. Update der Repository-Dateien und anschliessendes Aktualisieren des Moduls reichen aus. Die JSON-Transportkorrektur aus v1.1.20 bleibt enthalten.
+
 ## Update von 1.1.21 auf 1.1.22
 
 Nur CSS/HTML-Layout der Kachel „Wettermodelle im Vergleich“. GitHub-Repositorydateien ersetzen und Modulbibliothek in IP-Symcon aktualisieren; vorhandene Instanz behalten. Keine neuen Einstellungen, keine ID-Änderungen und keine Auswirkungen auf gespeicherte Mess- oder PV-Lerndaten. Live-Aktualisierung und JSON-String-Transport (Fix 1.1.20) bleiben erhalten.

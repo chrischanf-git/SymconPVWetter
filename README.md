@@ -1,3 +1,18 @@
+## Update 1.1.23: PV-Prognose & Ist-Vergleich kompakter und klarer
+
+- Kachel 6 im einheitlichen dunkelgrau/goldenen Stil modernisiert: Tages-Ist,
+  festgeschriebene Tagesprognose, prognostizierter Tagesgesamtwert und
+  **Abweichung bis jetzt** klar nebeneinander; auf Smartphones zweispaltig.
+- Darunter Leistung live, Prognose bis jetzt, erwarteter Restertrag und
+  Gesamtertrag. Bestehende `data-dwd-live`-Marker beibehalten.
+- Stunden- und Tagesvergleichsdiagramm bleiben erhalten und direkt sichtbar,
+  Prognose in Gold, Messung in Gruen; mobil horizontal verschiebbar.
+- Lernfaktor/MAE/WAPE/Vergleichstage und Methodik jetzt in zwei
+  aufklappbaren Bereichen, ohne Datenverlust. Mess- und Plausibilitaetsfehler
+  bleiben im sichtbaren Bereich, fehlende Prognosen explizit kenntlich.
+- Keine Aenderung an PV-Lernfunktion, JSON-Ausgaben, Variablen-IDs, Timern,
+  Quellenabrufen, HTML-SDK-Transport oder anderen fuenf Kacheln.
+
 ## Update 1.1.22: Platzsparendere Informationskarten (ohne kleinere Schrift)
 
 Die drei Modellkarten zeigen Niederschlag, Temperatur, Sonnenschein und Globalstrahlung nun in einer zweispaltigen, kompakten Messwertübersicht. Unnötige Innenabstände, leere Reservehöhen und Zwischenräume wurden reduziert, ebenso der Platzbedarf der oberen Modell-Abweichungsübersicht. **Sämtliche Schriftgrößen der Vergleichskachel sind identisch mit 1.1.21.** Datenstatus, erfolgreiche Abrufzeit, ausklappbare Detailinformationen, Diagramme und manueller Abruf sind erhalten. Die Einzelkachel und der entsprechende Bereich der Hauptkachel verwenden dasselbe Layout. Wetter- und PV-Berechnungen sowie die JSON-String-Korrektur für `UpdateVisualizationValue()` aus 1.1.20 sind unverändert.
