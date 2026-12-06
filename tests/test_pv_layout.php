@@ -51,6 +51,7 @@ $combined=$ref->invoke($mod,$rows,$joined,[],true,$now,'O013','O013',$now,$info,
 ]);
 $check(str_contains($combined,'PV-Prognose · Ertrag &amp; Leistung'),'Merged title');
 $check(str_contains($combined,'dwx-pvf-bars')&&str_contains($combined,'dwx-pvcp-chart'),'Both charts in one tile');
+$check(str_contains($combined,'data-dwd-point-key=') && str_contains($combined,'<circle data-dwd-point-key='), 'PV-Leistungsdiagramme tragen Auswahl-Zeitstempel');
 $check(str_contains($combined,'3.800')&&str_contains($combined,'Leistung live'),'Live power kept');
 $check(str_contains($combined,'Stundenwerte, Kurzfrist-Ertrag')&&substr_count($combined,'class="dwx-solar"')===24,'24 model rows preserved');
 $check(str_contains($combined,'PV-Lernfaktor')&&str_contains($combined,'3 h ab jetzt'),'Rolling energy and factor preserved');

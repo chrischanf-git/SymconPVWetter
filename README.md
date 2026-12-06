@@ -1,11 +1,45 @@
-# DWD Wetter & PV - vollstaendiges GitHub-Modul 1.1.25
+# DWD Wetter & PV - vollstaendiges GitHub-Modul 1.1.26
 
 **Dieses Download-ZIP enthaelt den gesamten Quellcode der IP-Symcon-Modulbibliothek, keinen Patchgenerator.**
-Es basiert auf dem bestehenden Modul 1.1.23 und integriert alle Aenderungen von 1.1.24 und 1.1.25.
+Es basiert auf dem bestehenden Modul 1.1.23 und integriert alle Aenderungen von 1.1.24, 1.1.25 und 1.1.26.
 Die Datei `library.json` liegt direkt im ZIP-Stamm; die Installation erfolgt durch
 Ersetzen der Dateien im bisherigen GitHub-Repository und ein Modulupdate in IP-Symcon.
-Einzelheiten: [docs/INSTALLATION_GITHUB_v1.1.25.md](docs/INSTALLATION_GITHUB_v1.1.25.md).
+Einzelheiten: [docs/INSTALLATION_GITHUB_v1.1.26.md](docs/INSTALLATION_GITHUB_v1.1.26.md).
 Bestehende Instanzen nicht neu anlegen oder loeschen.
+
+## Update 1.1.26: Auch im großen Diagramm feste Y-Achse und anklickbare Werte
+
+Die bisherige Vergroesserung per Klick/Tipp auf ein Diagramm bleibt erhalten. In
+allen grossen **SVG-Diagrammen mit Y-Skala** (Temperatur, Niederschlag,
+Globalstrahlung, PV-Leistung, PV-Stunden-/Tagesvergleich) bleibt die linke
+Skalenbeschriftung beim **horizontalen Scrollen** sichtbar. Das passiert
+rein in der Visualisierung; es werden keine weiteren DWD-/PV-Abfragen gestartet.
+
+Beruehrst oder klickst du im vergroesserten Diagramm einen Datenpunkt/Balken,
+erscheint **oberhalb der Grafik ein fester Wertebereich** mit Zeitpunkt und den
+dazugehoerigen Prognose- bzw. Messwerten. Bei mehreren Modellreihen werden
+alle vorhandenen Modellwerte zum selben Zeitpunkt gemeinsam angezeigt.
+Das funktioniert auch schon beim ersten Klick auf einen Punkt im kleinen
+Diagramm: Die Grossansicht oeffnet sich direkt mit den Werten. Beruehren
+neben einem Punkt trifft den naechstliegenden Punkt nur in einem kleinen
+Abstand, statt frei erfundene Werte zu interpolieren. Fehlen Daten, wird kein
+zusaetzlicher Wert erzeugt. Die 24h-Kachel zeigt u. a. Temperatur und Regen
+fuer denselben zweistuendigen Abschnitt, auch bei 0 mm Niederschlag.
+
+Die sieben Tagesbalken der PV-Prognose bleiben ohne kuenstliche Y-Skala; per
+Klick erscheinen Tagesertrag, ICON-D2 und ECMWF im Wertebereich. Fuer die
+24-Stunden-Wettergrafik bleiben die zugehoerigen Zeitspalten in der
+Grossansicht erhalten.
+
+**Installation:** Das Gesamt-ZIP entpacken und den Inhalt in dein bereits
+bestehendes GitHub-Repository uebernehmen; im IP-Symcon Module Control
+die Bibliothek aktualisieren. Die bisherige Instanz beibehalten, nicht
+neu erstellen. Es aendern sich weder die Modul-ID noch die bestehenden
+sechs Kachel-IDs, Konfiguration, PV-Lernhistorien oder Wetter-Archivvariablen.
+Der HTML-SDK-JSON-Transport-Fix (1.1.20), die mobile Ansicht und die
+ressourcenschonenden Live-Werte bleiben unveraendert. Die Interaktion wurde
+mit simulierten Daten im Browser geprueft. Ein Live-Test auf einem realen
+Symcon-Server steht noch aus.
 
 ## Update 1.1.25 (optional): Wetter-Archiv, Diagramm-Zoom und Desktop-Karten
 

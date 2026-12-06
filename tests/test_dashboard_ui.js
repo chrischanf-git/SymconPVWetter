@@ -6,7 +6,7 @@ assert(match,'dashboard JS missing');
 // These two browser-only helpers are tested in the Playwright integration QA.
 // This small VM unit test isolates the dashboard controller and its actions.
 let controller=match[1];
-assert(controller.includes('DWD sticky Y scales v1.1.24') && controller.includes('DWDWeather 1.1.25'),
+assert(controller.includes('DWD sticky Y scales v1.1.24') && controller.includes('DWDWeather 1.1.25') && controller.includes('dwd-zoom-scroller[data-dwd-axis') && controller.includes('function nearestPoint') && controller.includes('dwd-zoom-reading'),
   'chart zoom and sticky scales must remain included in the shipped dashboard');
 controller=controller.replace(/\/\* DWD sticky Y scales v1\.1\.24[\s\S]*?(?=\/\* DWDWeather 1\.1\.25)/,'');
 controller=controller.replace(/\/\* DWDWeather 1\.1\.25[\s\S]*?(?=try\{applyDashboardData)/,'');

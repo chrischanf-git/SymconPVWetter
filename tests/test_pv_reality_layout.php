@@ -37,6 +37,7 @@ $check(substr_count($html,'class="dwx-pvr-quick"')===4,'Vier Zusatzwerte');
 $check(substr_count($html,'class="dwx-pvr-chart"')===2,'Beide Diagramme sichtbar');
 $check(str_contains($html,'Stundenweise Prognose und Stromerzeugung')&&str_contains($html,'PV-Vorhersage und gemessene Tagesertraege'),'Originalchart-Inhalte');
 $check(str_contains($html,'#e9c16f'),'Nur Prognose in Gold');
+$check(substr_count($html,'<rect data-dwd-point-key=')>0,'PV-Ist- und Prognosebalken sind zeitlich verknüpft');
 $check(substr_count($html,'class="dwx-pvr-details"')===2,'Aufklappbare Diagnose und Methode');
 $check(str_contains($html,'Gewichteter relativer Fehler')&&str_contains($html,'Tagesfehler')&&str_contains($html,'Vergleichstage'),'Alle Lernmetriken');
 foreach(['day_kwh','power_kw','total_kwh'] as $name)$check(str_contains($html,'data-dwd-live="'.$name.'"'),'Live-Marker '.$name);

@@ -1108,7 +1108,7 @@ private function dwCSS(): string
   'use strict';
   if (window.__dwdStickyAxesV124) return;
   window.__dwdStickyAxesV124 = true;
-  const SELECTOR = '.dwx-chart-scroll, .dwx-mc-scroll';
+  const SELECTOR = '.dwx-chart-scroll, .dwx-mc-scroll, .dwd-zoom-scroller[data-dwd-axis="true"]';
   const STYLE_MARKER = 'dwd-v124-axis-style';
   const style = document.createElement('style');
   style.id = STYLE_MARKER;
@@ -1120,7 +1120,7 @@ private function dwCSS(): string
     requested = false;
     document.querySelectorAll(SELECTOR).forEach(function (scroll) {
       if (!scroll.isConnected || scroll.clientWidth < 60) return;
-      const svg = scroll.querySelector('svg[viewBox]');
+      const svg = scroll.querySelector('svg[viewBox]:not(.dwd-axis-clone)');
       const parent = scroll.parentElement;
       if (!svg || !parent) return;
       const existing = parent.querySelector(':scope > .dwd-axis-fixed[data-axis-for="'+(scroll.dataset.dwdAxisId || '')+'"]');
@@ -1160,6 +1160,10 @@ private function dwCSS(): string
       overlay.style.height = bbox.height + 'px';
       overlay.style.width = scaleWidth + 'px';
       overlay.style.background = 'rgb(18,20,24)';
+      // In the modal, vertical movement of the chart still moves its axis labels.
+      if (scroll.classList.contains('dwd-zoom-scroller')) {
+        overlay.style.transform = 'translateY('+(-scroll.scrollTop)+'px)';
+      }
       clone.style.width = bbox.width + 'px';
       clone.style.height = bbox.height + 'px';
     });
@@ -1172,6 +1176,7 @@ private function dwCSS(): string
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule, {once:true});
   else schedule();
   document.addEventListener('toggle', schedule, true); // opening model/PV chart details
+  document.addEventListener('scroll', e=>{if(e.target?.classList?.contains('dwd-zoom-scroller'))schedule()},true);
   window.addEventListener('resize', schedule);
   if ('ResizeObserver' in window) {
     const resizeObserver = new ResizeObserver(schedule);
@@ -1191,7 +1196,8 @@ private function dwCSS(): string
 
 </script>
 <script>
-/* DWDWeather 1.1.25 - chart enlargement, delegated for HTML SDK and HTMLBox. */
+/* DWDWeather 1.1.25 - chart enlargement, delegated for HTML SDK and HTMLBox.
+   1.1.26: pinned Y scale in enlarged charts and touch/clickable data points. */
 (function(){
  'use strict';
  if(window.__dwdChartZoom125)return;
@@ -1205,17 +1211,26 @@ private function dwCSS(): string
  .dwx-chart-scroll:focus-visible,.dwx-mc-scroll:focus-visible,.dwx-hours-canvas:focus-visible,.dwx-pvf-bars:focus-visible{outline:2px solid #f0c77e;outline-offset:3px}
  .dwd-zoom{border:1px solid #555c65;border-radius:12px;background:#12161a;color:#eff1f5;padding:0;width:min(96vw,1600px);max-width:96vw;max-height:92vh;box-shadow:0 20px 70px #000b}
  .dwd-zoom::backdrop{background:rgba(0,0,0,.84)}
- .dwd-zoom-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:3;background:#191e23;border-bottom:1px solid #3c4650;padding:11px 15px}
+ .dwd-zoom-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:11;background:#191e23;border-bottom:1px solid #3c4650;padding:11px 15px}
  .dwd-zoom-title{font:650 16px/1.3 system-ui,sans-serif;overflow-wrap:anywhere;min-width:0}
  .dwd-zoom-close{background:#30271b;color:#f0d093;border:1px solid #8e7547;border-radius:7px;min-width:40px;min-height:40px;font:700 19px/1 system-ui,sans-serif;cursor:pointer}
- .dwd-zoom-scroller{overflow:auto;max-height:calc(92vh - 75px);padding:17px 18px 24px;overscroll-behavior:contain}
+ .dwd-zoom-reading{display:flex;flex-direction:column;gap:5px;border-bottom:1px solid #343c46;padding:9px 16px;min-height:47px;max-height:120px;overflow-y:auto;background:#20262c;color:#c5d0dc;font:12px/1.45 system-ui,sans-serif}
+ .dwd-zoom-reading b{font-weight:750;color:#f4cf90;font-size:13px}
+ .dwd-zoom-reading-values{display:flex;gap:5px 15px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+ .dwd-zoom-reading-value{color:#e5e9ef}
+ .dwd-zoom-scrollarea{position:relative;max-height:calc(92vh - 138px)}
+ .dwd-zoom-scroller{width:100%;max-width:100%;overflow:auto;max-height:calc(92vh - 138px);padding:16px 18px 22px;overscroll-behavior:contain;box-sizing:border-box}
  .dwd-zoom-chart{width:max(1050px,100%);min-height:310px;display:block;position:relative}
  .dwd-zoom-chart>svg{display:block;width:100%!important;min-width:1050px!important;height:auto!important;max-width:none!important}
- .dwd-zoom-chart .dwx-hours-canvas{width:100%;min-width:1050px}
+ .dwd-zoom-chart .dwx-hours-canvas{width:max-content;min-width:1050px}
  .dwd-zoom-chart .dwx-pvf-bars{min-width:1050px;gap:12px}
  .dwd-zoom-chart .dwx-pvf-plot{height:210px}
+ .dwd-zoom-chart svg circle.dwd-zoom-selected,.dwd-zoom-chart svg rect.dwd-zoom-selected{stroke:#fff1b7!important;stroke-width:3px!important;filter:drop-shadow(0 0 3px #dcb771)}
+ .dwd-zoom-chart .dwx-pvf-day.dwd-zoom-selected{outline:2px solid #efd29d;outline-offset:-1px;border-radius:4px}
  .dwd-zoom-help{color:#aab4bf;font:11px/1.5 system-ui,sans-serif;margin:8px 0 0}
- @media(max-width:600px){.dwd-zoom{max-width:100vw;width:100vw;max-height:94vh;border-radius:7px}.dwd-zoom-scroller{max-height:calc(94vh - 62px);padding:9px}.dwd-zoom-chart{min-width:1040px}}
+ .dwd-zoom .dwd-axis-fixed{background:#121418!important;box-shadow:2px 0 5px #0006;z-index:9}
+ .dwd-zoom .dwd-axis-fixed svg{pointer-events:none}
+ @media(max-width:600px){.dwd-zoom{max-width:100vw;width:100vw;max-height:94vh;border-radius:7px}.dwd-zoom-scroller{max-height:calc(94vh - 138px);padding:9px}.dwd-zoom-scrollarea{max-height:calc(94vh - 138px)}.dwd-zoom-chart{min-width:1040px}.dwd-zoom-reading{padding:8px 11px}}
  `;
  document.head.append(css);
  function getWrap(el){
@@ -1234,25 +1249,105 @@ private function dwCSS(): string
  function ensureDialog(){
    if(dialog?.isConnected)return dialog;
    dialog=document.createElement('dialog');dialog.className='dwd-zoom';dialog.setAttribute('aria-label','Vergrößertes Wetterdiagramm');
-   dialog.innerHTML='<div class="dwd-zoom-head"><div class="dwd-zoom-title" id="dwd-zoom-title"></div><button type="button" class="dwd-zoom-close" aria-label="Diagramm schließen" title="Schließen">×</button></div><div class="dwd-zoom-scroller"><div class="dwd-zoom-chart"></div><p class="dwd-zoom-help">Für weitere Zeiträume horizontal scrollen. Schließen mit × oder Esc.</p></div>';
+   dialog.innerHTML='<div class="dwd-zoom-head"><div class="dwd-zoom-title" id="dwd-zoom-title"></div><button type="button" class="dwd-zoom-close" aria-label="Diagramm schließen" title="Schließen">×</button></div>'+
+    '<div class="dwd-zoom-reading" role="status" aria-live="polite"><span>Messpunkt antippen, um Zeit und Werte anzuzeigen.</span></div>'+
+    '<div class="dwd-zoom-scrollarea"><div class="dwd-zoom-scroller"><div class="dwd-zoom-chart"></div><p class="dwd-zoom-help">Diagramm seitlich verschieben; Achsenwerte bleiben links sichtbar. Punkt antippen für Messwerte. Schließen mit × oder Esc.</p></div></div>';
    dialog.querySelector('.dwd-zoom-close').addEventListener('click',()=>dialog.close());
    dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+   // Selection happens inside the enlarged chart; dragging horizontally does not select.
+   let zoomDown=null;
+   dialog.addEventListener('pointerdown',e=>{zoomDown=e.isPrimary?{x:e.clientX,y:e.clientY}:null},true);
+   dialog.addEventListener('click',e=>{
+     if(!e.target.closest?.('.dwd-zoom-chart'))return;
+     if(zoomDown&&Math.hypot(e.clientX-zoomDown.x,e.clientY-zoomDown.y)>12)return;
+     const chart=dialog.querySelector('.dwd-zoom-chart');
+     const item=nearestPoint(chart,e.clientX,e.clientY,e.target);
+     if(item)showPoint(chart,item);
+   });
+   dialog.addEventListener('close',()=>{
+     const axis=dialog.querySelector('.dwd-axis-fixed');if(axis)axis.remove();
+   });
    document.body.append(dialog);return dialog;
  }
- function show(wrap){
+ function pointItems(chart){
+   if(!chart)return [];
+   const marks=chart.querySelectorAll('svg circle,svg rect,svg text.dwx-rain-value,.dwx-pvf-day[title]');
+   return [...marks].filter(el=>{
+     if(el.classList.contains('dwd-axis-clone')||el.closest('.dwd-axis-clone'))return false;
+     return el.hasAttribute('data-dwd-point-key')||el.hasAttribute('title')||!!el.querySelector(':scope > title');
+   });
+ }
+ function nearestPoint(chart,x,y,target){
+   const items=pointItems(chart);
+   const direct=target?.closest?.('circle,rect,text.dwx-rain-value,.dwx-pvf-day[title]');
+   if(direct&&items.includes(direct))return direct;
+   let nearest=null,best=Infinity;
+   for(const node of items){
+     const b=node.getBoundingClientRect();
+     if(!b.width&&!b.height)continue;
+     const dx=Math.max(b.left-x,0,x-b.right);
+     const dy=Math.max(b.top-y,0,y-b.bottom);
+     const dist=Math.hypot(dx,dy);
+     if(dist<best){best=dist;nearest=node;}
+   }
+   // A deliberate tap near a point counts, but taps in empty chart space do not.
+   return best<=40 ? nearest : null;
+ }
+ function pointTitle(node){
+   return (node.querySelector(':scope > title')?.textContent||node.getAttribute('title')||'').trim();
+ }
+ function showPoint(chart,selected){
+   const zoom=ensureDialog(),output=zoom.querySelector('.dwd-zoom-reading');
+   const key=selected.getAttribute('data-dwd-point-key')||'';
+   const set=key ? pointItems(chart).filter(el=>el.getAttribute('data-dwd-point-key')===key) : [selected];
+   const entries=[...new Set(set.map(pointTitle).filter(Boolean))];
+   if(entries.length===0)return;
+   pointItems(chart).forEach(n=>n.classList.remove('dwd-zoom-selected'));
+   set.forEach(n=>n.classList.add('dwd-zoom-selected'));
+   output.replaceChildren();
+   const label=document.createElement('b');
+   if(key){
+     const seconds=Number(key);
+     label.textContent=/^\d{10}$/.test(key)&&Number.isFinite(seconds)
+       ? new Date(seconds*1000).toLocaleString('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' Uhr'
+       : key;
+   }else label.textContent='Ausgewählter Datenpunkt';
+   const values=document.createElement('div');values.className='dwd-zoom-reading-values';
+   entries.forEach(str=>{
+     const entry=document.createElement('span');entry.className='dwd-zoom-reading-value';entry.textContent=str;
+     values.append(entry);
+   });
+   output.append(label,values);
+   if(typeof window.DWDRefreshStickyAxes==='function')window.DWDRefreshStickyAxes();
+ }
+ function show(wrap,originalHit){
    const zoom=ensureDialog(),box=zoom.querySelector('.dwd-zoom-chart');
    zoom.querySelector('.dwd-zoom-title').textContent=getTitle(wrap);
    box.replaceChildren();
    // Clone the original graphical content; never clone the fixed-axis overlay.
-   const source=wrap.matches('.dwx-pvf-bars')?wrap:wrap.querySelector('svg[viewBox]:not(.dwd-axis-clone)');
+   // The hourly chart includes time columns outside the SVG: retain those too.
+   const source=wrap.matches('.dwx-pvf-bars,.dwx-hours-canvas')?wrap:wrap.querySelector('svg[viewBox]:not(.dwd-axis-clone)');
    if(!source)return;
    const clone=source.cloneNode(true);
-   clone.removeAttribute('tabindex');clone.removeAttribute('role');
-   clone.style.cursor='default';
+   clone.removeAttribute('tabindex');clone.removeAttribute('role');clone.style.cursor='default';
    box.append(clone);
+   const scroll=zoom.querySelector('.dwd-zoom-scroller');
+   scroll.dataset.dwdAxis=wrap.matches('.dwx-chart-scroll,.dwx-mc-scroll')?'true':'false';
+   zoom.querySelector('.dwd-zoom-reading').replaceChildren(document.createTextNode('Messpunkt antippen, um Zeit und Werte anzuzeigen.'));
    if(!zoom.open){if(typeof zoom.showModal==='function')zoom.showModal();else zoom.setAttribute('open','');}
-   zoom.querySelector('.dwd-zoom-scroller').scrollLeft=0;
+   scroll.scrollLeft=0;scroll.scrollTop=0;
+   if(originalHit){
+     const key=originalHit.getAttribute('data-dwd-point-key')||'';
+     const candidates=pointItems(box);
+     const matching=key ? candidates.find(n=>n.getAttribute('data-dwd-point-key')===key) :
+       candidates.find(n=>pointTitle(n)===pointTitle(originalHit));
+     if(matching)showPoint(box,matching);
+   }
    zoom.querySelector('.dwd-zoom-close').focus({preventScroll:true});
+   if(typeof window.DWDRefreshStickyAxes==='function'){
+     requestAnimationFrame(()=>window.DWDRefreshStickyAxes());
+     setTimeout(()=>window.DWDRefreshStickyAxes(),110);
+   }
  }
  document.addEventListener('pointerdown',e=>{if(e.isPrimary){const w=getWrap(e.target);down=w?{x:e.clientX,y:e.clientY,wrap:w}:null}},true);
  document.addEventListener('click',e=>{
@@ -1260,16 +1355,16 @@ private function dwCSS(): string
    const wrap=getWrap(e.target);
    if(!wrap||e.target.closest?.('button,a,input,summary'))return;
    if(down&&down.wrap===wrap&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>12)return;
-   // No navigation is performed, chart zoom is purely a local visual action.
-   show(wrap);
+   // On the first tap open the large chart and show the selected value immediately.
+   const original=nearestPoint(wrap,e.clientX,e.clientY,e.target);
+   show(wrap,original);
  },true);
  document.addEventListener('keydown',e=>{
    if(e.key!=='Enter'&&e.key!==' ')return;
    const wrap=getWrap(e.target);
    if(!wrap||e.target!==wrap)return;
-   e.preventDefault();show(wrap);
+   e.preventDefault();show(wrap,null);
  },true);
- // Make all chart regions keyboard accessible (including dynamically inserted ones).
  function mark(){document.querySelectorAll(sourceSelector).forEach(w=>{
    if(w.dataset.dwdZoomReady)return;
    if(w.matches('.dwx-pvf-bars')||w.querySelector(activateSelector)){
@@ -1855,7 +1950,7 @@ private function dwChartCompareSvg(array $joined, string $metric): string
                 $bw=$groupWidth/$modelCount;
                 $xx=$x($i)-$groupWidth/2+$idx*$bw;
                 $yy=$y($v);
-                $svg.='<rect x="'.round($xx,1).'" y="'.round($yy,1).'" width="'.round(max(1,$bw-1.2),1).'" height="'.round(max(1,$top+$ph-$yy),1).'" rx="1" fill="'.$meta['color'].'">' .
+                $svg.='<rect data-dwd-point-key="'.$rows[$i]['ts'].'" x="'.round($xx,1).'" y="'.round($yy,1).'" width="'.round(max(1,$bw-1.2),1).'" height="'.round(max(1,$top+$ph-$yy),1).'" rx="1" fill="'.$meta['color'].'">' .
                     '<title>'.$this->dwEsc($meta['name'].' · '.date('d.m. H:i',$rows[$i]['ts']).' · '.$this->dwFmt($v,1).($metric==='rain'?' mm':' min')).'</title></rect>';
             }
         }
@@ -1871,7 +1966,7 @@ private function dwChartCompareSvg(array $joined, string $metric): string
                 $points=implode(' ',array_map(static fn($p)=>$p[0].','.$p[1],$part));
                 $svg.='<polyline points="'.$points.'" fill="none" stroke="'.$meta['color'].'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
                 foreach ($part as $p) {
-                    $svg.='<circle cx="'.$p[0].'" cy="'.$p[1].'" r="2.35" fill="'.$meta['color'].'"><title>' .
+                    $svg.='<circle data-dwd-point-key="'.$rows[$p[2]]['ts'].'" cx="'.$p[0].'" cy="'.$p[1].'" r="2.35" fill="'.$meta['color'].'"><title>' .
                         $this->dwEsc($meta['name'].' · '.date('d.m. H:i',$rows[$p[2]]['ts']).' · '.$this->dwFmt($vals[$model][$p[2]],1) .
                         ($metric==='temp'?' °C':' W/m²')).'</title></circle>';
                 }
@@ -2112,7 +2207,7 @@ private function dwHourlyCompactSvg(array $blocks): string
         $x=$i*$col+$col/2;
         if (is_numeric($b['temp'])) {
             $yy=round($y((float)$b['temp']),1);
-            $svg.='<circle cx="'.$x.'" cy="'.$yy.'" r="3.4" fill="#f5cb7f" stroke="#202329" stroke-width="1.5">' .
+            $svg.='<circle data-dwd-point-key="'.$b['start'].'" cx="'.$x.'" cy="'.$yy.'" r="3.4" fill="#f5cb7f" stroke="#202329" stroke-width="1.5">' .
                 '<title>'.$this->dwEsc(date('H:i',$b['start']).'–'.date('H:i',$b['end']).' · '. $this->dwFmt($b['temp'],1).' °C').'</title></circle>' .
                 '<text x="'.$x.'" y="'.($yy-10).'" fill="#eff0f1" text-anchor="middle" font-size="13" font-weight="750">'.
                 $this->dwEsc($this->dwFmt($b['temp'],0)).'<tspan font-size="9" fill="#aeb5be">°</tspan></text>';
@@ -2120,11 +2215,12 @@ private function dwHourlyCompactSvg(array $blocks): string
         $rain=$b['rain'];
         if (is_numeric($rain) && $rain>0.0) {
             $barHeight=max(2,round((float)$rain/$rainMax*23,1));
-            $svg.='<rect class="dwx-rain-bar" x="'.($x-10).'" y="'.($rainBaseline-$barHeight).'" width="20" height="'.$barHeight.'" rx="2" fill="url(#dwx-hour-rain)">' .
+            $svg.='<rect data-dwd-point-key="'.$b['start'].'" class="dwx-rain-bar" x="'.($x-10).'" y="'.($rainBaseline-$barHeight).'" width="20" height="'.$barHeight.'" rx="2" fill="url(#dwx-hour-rain)">' .
                 '<title>'.$this->dwEsc('Regen '.date('H:i',$b['start']).'–'.date('H:i',$b['end']).': '.$this->dwFmt($rain,1).' mm').'</title></rect>';
         }
         $rainText=$rain===null ? '–' : $this->dwFmt($rain,1);
-        $svg.='<text class="dwx-rain-value" x="'.$x.'" y="145" text-anchor="middle" fill="'.($rain!==null && $rain>0?'#9dcbed':'#7d91a3').'" font-size="13" font-weight="700">' .
+        $svg.='<text class="dwx-rain-value" data-dwd-point-key="'.$b['start'].'" x="'.$x.'" y="145" text-anchor="middle" fill="'.($rain!==null && $rain>0?'#9dcbed':'#7d91a3').'" font-size="13" font-weight="700">' .
+            '<title>'.$this->dwEsc('Regen '.date('H:i',$b['start']).'–'.date('H:i',$b['end']).': '.$rainText.' mm').'</title>' .
             $this->dwEsc($rainText).($rain===null?'':'<tspan fill="#8596a6" font-size="9" font-weight="400"> mm</tspan>').'</text>';
     }
     return $svg.'</svg>';
@@ -2345,7 +2441,7 @@ private function dwPvHtml(array $pvRows, array $joined, array $warn, bool $warnO
         $height = $total===null ? 0 : ($maxDaily>0 ? round(max(0, $total)/$maxDaily*100,1) : 0);
         $caption = $day['label'].' '.$day['date'].' · Prognose '.$this->dwFmt($total,1).' kWh' .
             ' · ICON-D2 '.$this->dwFmt($day['icon'],1).' kWh · ECMWF '.$this->dwFmt($day['ecmwf'],1).' kWh';
-        $html .= '<div class="dwx-pvf-day'.($total===null?' is-missing':'').($day['label']==='Heute'?' is-today':'').'" title="'.$this->dwEsc($caption).'">' .
+        $html .= '<div data-dwd-point-key="'.$this->dwEsc($day['label'].' '.$day['date']).'" class="dwx-pvf-day'.($total===null?' is-missing':'').($day['label']==='Heute'?' is-today':'').'" title="'.$this->dwEsc($caption).'">' .
             '<div class="dwx-pvf-dayvalue">'.$this->dwFmt($total,1).' <small>kWh</small></div>' .
             '<div class="dwx-pvf-plot"><div class="dwx-pvf-gridline"></div>' .
             '<div class="dwx-pvf-bar" style="height:'.$height.'%"></div></div>' .
@@ -3026,7 +3122,7 @@ private function dwPVHistoryChart(array $days): string
         foreach([['v'=>$d['forecast_adjusted_kwh'],'color'=>'#8aa8ff','offset'=>-1],
                  ['v'=>$d['final_kwh'],'color'=>'#46d6b5','offset'=>1]] as $b) {
             $v=(float)$b['v']; $yy=$y($v); $left=$x+($b['offset']===-1?-1.07:0.07)*$barWidth;
-            $svg.='<rect x="'.round($left,1).'" y="'.round($yy,1).'" width="'.round($barWidth,1).'" height="'.round(max(0.7,$top+$ph-$yy),1).'" rx="2" fill="'.$b['color'].'"><title>'.$this->dwEsc($date.' · '.($b['offset']===-1?'Prognose: ':'Ist: ').$this->dwFmt($v,2).' kWh').'</title></rect>';
+            $svg.='<rect data-dwd-point-key="'.$this->dwEsc($date).'" x="'.round($left,1).'" y="'.round($yy,1).'" width="'.round($barWidth,1).'" height="'.round(max(0.7,$top+$ph-$yy),1).'" rx="2" fill="'.$b['color'].'"><title>'.$this->dwEsc($date.' · '.($b['offset']===-1?'Prognose: ':'Ist: ').$this->dwFmt($v,2).' kWh').'</title></rect>';
         }
         $svg.='<text x="'.round($x,1).'" y="'.($h-11).'" text-anchor="middle" font-size="11" fill="#aeb6c2">'.date('d.m.',strtotime($date.' 12:00')).'</text>';
         $i++;
@@ -3069,7 +3165,7 @@ private function dwPVTodayChart(array $today,int $now): string
                  ['v'=>$row['actual'],'off'=>0.5,'color'=>'#47d3b7']] as $b) {
             if($b['v']===null) continue;
             $yy=$y((float)$b['v']);
-            $svg.='<rect x="'.round($x0+$b['off'],1).'" y="'.round($yy,1).'" width="'.round($half,1).'" height="'.round(max(.8,$top+$ph-$yy),1).'" rx="1" fill="'.$b['color'].'"><title>'.$this->dwEsc(date('H:i',$ts).' · '.($b['off']<0?'Prognose ':'Ist ').$this->dwFmt($b['v'],2).' kWh').'</title></rect>';
+            $svg.='<rect data-dwd-point-key="'.$ts.'" x="'.round($x0+$b['off'],1).'" y="'.round($yy,1).'" width="'.round($half,1).'" height="'.round(max(.8,$top+$ph-$yy),1).'" rx="1" fill="'.$b['color'].'"><title>'.$this->dwEsc(date('H:i',$ts).' · '.($b['off']<0?'Prognose ':'Ist ').$this->dwFmt($b['v'],2).' kWh').'</title></rect>';
         }
         if($i%4===0 || $i===$n-1) {
             $svg.='<text x="'.round($x0,1).'" y="'.($h-8).'" text-anchor="middle" font-size="11" fill="#abb1bc">'.date('H:i',$ts).'</text>';
@@ -3337,7 +3433,7 @@ private function dwPVPowerSvg(array $full): string
             $yy=$y($val); $bw=min(24,$pw/$n*.64);
             $x0=$pos-$bw/2;
             $label=date('d.m. H:i',$row['start_ts']).'–'.date('H:i',$row['end_ts']);
-            $svg.='<rect x="'.round($x0,1).'" y="'.round($yy,1).'" width="'.round($bw,1).'" height="'.round(max(1,$top+$ph-$yy),1).'" rx="2" fill="#eabb62" opacity="0.88"><title>'.$this->dwEsc($label.' · Prognose '.$this->dwFmt($val,0).' W · '.($row['source']??'unbekannt')).'</title></rect>';
+            $svg.='<rect data-dwd-point-key="'.$row['start_ts'].'" x="'.round($x0,1).'" y="'.round($yy,1).'" width="'.round($bw,1).'" height="'.round(max(1,$top+$ph-$yy),1).'" rx="2" fill="#eabb62" opacity="0.88"><title>'.$this->dwEsc($label.' · Prognose '.$this->dwFmt($val,0).' W · '.($row['source']??'unbekannt')).'</title></rect>';
         }
         if($i%3===0 || $i===$n-1) {
             $lab=date('H', $row['start_ts']).'–'.date('H',$row['end_ts']);
@@ -3363,7 +3459,7 @@ private function dwPVPowerSvg(array $full): string
             $svg.='<polyline points="'.$points.'" stroke="'.$config['color'].'" stroke-width="2" fill="none" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/>';
             foreach($segment as $p) {
                 $v=$full[$p[2]][$config['key']];
-                $svg.='<circle cx="'.$p[0].'" cy="'.$p[1].'" r="2" fill="'.$config['color'].'"><title>'.$this->dwEsc($config['title'].' · '.date('d.m. H:i',$full[$p[2]]['start_ts']).' · '.$this->dwFmt($v,0).' W').'</title></circle>';
+                $svg.='<circle data-dwd-point-key="'.$full[$p[2]]['start_ts'].'" cx="'.$p[0].'" cy="'.$p[1].'" r="2" fill="'.$config['color'].'"><title>'.$this->dwEsc($config['title'].' · '.date('d.m. H:i',$full[$p[2]]['start_ts']).' · '.$this->dwFmt($v,0).' W').'</title></circle>';
             }
         }
     }

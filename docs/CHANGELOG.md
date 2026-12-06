@@ -1,3 +1,12 @@
+## 1.1.26 – Große Diagramme: feste linke Skala und Werteanzeige (06.12.2026)
+
+- Y-Achsen der vergrößerten SVG-Diagramme bleiben beim horizontalen Scrollen links sichtbar (Wetter- und PV-Diagramme mit Skalenwerten); der Scrollmechanismus der Einzel- und Hauptkachel bleibt unverändert.
+- Auswahl von Punkten und Balken zeigt einen festen Wertebereich oberhalb der großen Grafik. Bei mehreren Datenreihen werden die vorhandenen Werte zum selben Zeitpunkt gemeinsam dargestellt, mit der korrekten lokalen Uhrzeit (`Europe/Berlin`).
+- Zeitpunkte sind als `data-dwd-point-key` an den SVG-Punkten/Balken verknüpft; keine Berechnung oder künstliche Interpolation. 24-Stunden-Wettergrafik enthält jetzt auch für 0 mm einen auswählbaren Regenwert.
+- Die 24-Stunden-Wettergrafik übernimmt bei Vergrößerung auch die Zeitspalten; 7-Tage-PV-Balken zeigen ihre vorhandenen Tages- und Modellwerte per Tipp.
+- Fokus, Schließen-Schaltfläche und Esc bleiben erhalten. Keine Änderung an Station/Zeitzone der Prognosen, sechs Kacheln, Symcon-Variablen, Archiv, Wettermodellen, Livewerten oder PV-Lernfunktion.
+- Lokale PHP-Syntax-, Modul-/Mock- und Browserchecks für große und kleine Ansichten durchgeführt.
+
 ## 1.1.25 – Original-Desktop-Layout, Diagramm-Zoom, Wetter-Archiv (06.12.2026)
 
 - Desktop-Übersichtskarten ab 951 px wie in v1.1.23 (Abstände/Breite/Kartenhöhe); Mobilkorrekturen aus v1.1.24 bleiben erhalten.

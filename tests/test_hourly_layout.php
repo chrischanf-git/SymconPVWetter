@@ -97,6 +97,9 @@ check(substr_count($html,'class="dwx-hours-metric gold"')===count($blocks),'Sonn
 check(str_contains($html,'class="dwx-rain-baseline"'),'Regen-Basislinie');
 check(substr_count($html,'class="dwx-rain-value"')===count($blocks),'numerischer Regenwert im SVG pro Fenster');
 check(str_contains($html,'class="dwx-rain-bar"'),'Niederschlagsbalken');
+check(substr_count($html,'class="dwx-rain-value" data-dwd-point-key=')===count($blocks),'Jedes 2h-Zeitfenster inkl. 0 mm hat einen auswählbaren Regenwert');
+check(str_contains($html,'<title>Regen '),'Regen-SVG hat richtige Zeit und Einheit im Tooltip');
+check(str_contains($html,'<circle data-dwd-point-key='),'Temperaturpunkte nach Zeitfenster verknüpft');
 check(str_contains($html,'dwx-hours-chart'),'Temperatur und Regen SVG');
 check(str_contains($html,'Keine Warnungen'),'Warnstatus erhalten');
 check(!str_contains($html,'Modelle, Diagramme') && !str_contains($html,'Wettervorschau im 2-Stunden-Raster'),'Detailabschnitt ganz entfernt');

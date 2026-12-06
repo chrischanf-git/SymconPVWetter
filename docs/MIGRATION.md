@@ -1,3 +1,16 @@
+## Update 1.1.25 → 1.1.26 (Diagramm-Werte und feste Achsen)
+
+**Nur UI-Update:** Bestehende Modulinstanz nicht löschen oder neu anlegen. Im
+vorhandenen GitHub-Repository die Paketdateien ersetzen und die
+Modulbibliothek in IP-Symcon aktualisieren. Wetter- und PV-Kachelvariablen,
+Archiv-Konfiguration und Historie, Dashboard-Navigation, `UpdateVisualizationValue`
+(JSON-String-Fix 1.1.20), Live-Daten und PV-Lernwerte bleiben erhalten.
+
+Klicke in einer der sechs Kacheln auf ein Diagramm. In der Großansicht kannst
+du horizontal scrollen, ohne die linke Skalierung zu verlieren. Ein Klick
+auf einen Punkt/Balken zeigt Zeitpunkt und den zugehörigen Zahlenwert oben
+im Dialog an. Mit **× Schließen** oder **Esc** zurückkehren.
+
 ## 1.1.23 – Letzte Kachel (PV-Prognose & Ist)
 
 Nur Darstellung. Bestehende Instanzen, alle Kacheln und Symcon-Variablen bleiben erhalten. Die Ist-Daten und Lerndaten sind unveraendert; in der Ist-Kachel sind Diagnosen jetzt aufklappbar, Fehlerhinweise aber weiterhin direkt sichtbar. Update der Repository-Dateien und anschliessendes Aktualisieren des Moduls reichen aus. Die JSON-Transportkorrektur aus v1.1.20 bleibt enthalten.
