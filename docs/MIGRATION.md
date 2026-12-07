@@ -1,3 +1,9 @@
+## Update 1.1.29 auf 1.1.30 – Diagramm-Zoom
+
+Vorhandene GitHub-Bibliothek aktualisieren und dieselbe Wetterinstanz weiterverwenden. Nur CSS/JavaScript für die Zoom-Darstellung und die fixierte Skala geändert: 19-px-Messwertzahlen, größeres Diagramm, farbgleiche Achse (auch Light Mode) und nur Plot-Randabdeckung. Keine Änderungen an Instanz-IDs, Wetter-Archiv, PV-Prognose, Lernfunktion oder Messwertvariablen.
+
+**Achtung:** Im GitHub-Hauptverzeichnis darf weiterhin kein `tools/`-Ordner liegen. Falls er aus V1.1.28 übrig ist, vor dem Update ausdrücklich entfernen.
+
 ## Update von 1.1.28 auf 1.1.29: Modulstruktur repariert
 
 Fehler: „Modul SymconPVWetter beinhaltet ungültiges Module tools (module.json fehlt)“.

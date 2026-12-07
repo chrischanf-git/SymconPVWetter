@@ -1,4 +1,4 @@
-"""Browser regression for v1.1.27 chart-only hourly zoom, point values, axis seam."""
+"""Browser regression for v1.1.30 chart-only hourly zoom, compact point values, axis seam."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
@@ -20,7 +20,7 @@ with sync_playwright() as pw:
         assert modal.count()==1 and modal.evaluate('(el)=>el.open')
         assert page.locator('.dwd-zoom-chart > svg.dwx-hours-chart').count()==1,'Only SVG should be zoomed'
         assert page.locator('.dwd-zoom-chart .dwx-hours-grid').count()==0,'No 2-hour values grid in popup'
-        assert page.locator('.dwd-zoom-chart.is-hourly-chart').count()==1,'Hourly zoom uses a graph-only sized container'
+        assert page.locator('.dwd-zoom-chart .dwx-hours-grid').count()==0,'Only hourly chart SVG, without hour cards in the modal'
         assert page.locator('.dwx-hours-grid').count()==1,'Values grid remains in normal 24h tile'
         assert page.locator('.dwd-zoom-chart svg circle[data-dwd-point-key]').count()>0
         numbers=page.locator('.dwd-zoom-reading-number').all_text_contents()
@@ -29,8 +29,8 @@ with sync_playwright() as pw:
         assert any('°C' in x for x in units),'Temperature unit must be extracted'
         assert any('mm' in x for x in units),'Rain unit must be extracted'
         font=page.locator('.dwd-zoom-reading-number').first.evaluate('(el)=>parseFloat(getComputedStyle(el).fontSize)')
-        assert font>=25,f'Zoom numeric font too small: {font}'
-        page.screenshot(path=str(output/f'DWDWeather_v1.1.27_24h_Zoom_{width}px.png'),full_page=False)
+        assert 18<=font<=21,f'Zoom point number should be compact (19px): {font}'
+        page.screenshot(path=str(output/f'DWDWeather_v1.1.30_24h_Zoom_{width}px.png'),full_page=False)
         page.locator('.dwd-zoom-close').click()
         assert not modal.evaluate('(el)=>el.open'), 'Close button failed'
         page.evaluate('choose("models")')
@@ -47,7 +47,7 @@ with sync_playwright() as pw:
         }''')
         print('small',width,metric)
         if metric['scrollWidth']>metric['clientWidth']+6:
-            assert metric['width']>=43 and abs(metric['left']-metric['expected'])<.2, 'Pinned scale left seam'
+            assert 30<=metric['width']<=80 and abs(metric['left']-metric['expected'])<.2, 'Pinned scale matches SVG plot boundary without hiding data'
         else: assert metric['left'] is None, 'No fake pinned axis when chart fits desktop'
         scroll.click(position={'x':145 if width==390 else 270,'y':55})
         assert modal.evaluate('(el)=>el.open')
@@ -69,8 +69,8 @@ with sync_playwright() as pw:
         circle=page.locator('.dwd-zoom-chart svg circle[data-dwd-point-key]').first
         circle.click(force=True)
         assert page.locator('.dwd-zoom-reading-number').count()>=1
-        page.screenshot(path=str(output/f'DWDWeather_v1.1.27_Modelle_Zoom_{width}px.png'),full_page=False)
+        page.screenshot(path=str(output/f'DWDWeather_v1.1.30_Modelle_Zoom_{width}px.png'),full_page=False)
         assert not errors,errors
         page.close()
     browser.close()
-print('v1.1.27 chart interaction regression: PASS')
+print('v1.1.30 chart interaction regression: PASS')

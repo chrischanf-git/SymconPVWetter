@@ -1,3 +1,11 @@
+## Neu in Version 1.1.30: Kompaktere Diagramm-Zoom-Ansicht
+
+- **Messpunktwerte:** Beim Antippen weiterhin Zeit, Modell, Zahl und Einheit, aber die Zahlengröße beträgt jetzt ca. **19 px statt 27 px**, die Werte stehen in flachen, responsiven Kärtchen (auf Smartphones bei genügend Platz bis zu drei nebeneinander). Bei zahlreichen Messwerten ist nur dieser Bereich scrollbar.
+- **Mehr Diagrammhöhe:** Die Großansicht belegt auf Mobilgeräten bis zu **96 % der verfügbaren Bildschirmhöhe** und auf dem Desktop 94 %. Der Titel und der Messpunktbereich sind kompakt; das Diagramm wächst automatisch in den verbleibenden Bereich. Nur die Zoomgrafik wird gestreckt, die normalen Kacheln und Prognosedaten bleiben unverändert. SVG-Beschriftungen werden separat skaliert, damit sie gut lesbar bleiben.
+- **Feststehende Y-Achse:** Die Hintergrundfarbe entspricht exakt der scrollbaren Diagrammfläche – auch im Light Mode. Die Maske beginnt am linken Rand des Scrollbereichs und endet an der **tatsächlichen Plot-Grenze** der jeweiligen SVG-Grafik; sie verdeckt keine zusätzlichen Diagrammdaten. Links der Skala scheinen keine vorbeiscrollenden Pixel mehr durch.
+- **Gilt für:** Hauptkachel, einzeln eingebundene HTML-Wetter-/PV-Kacheln und alle bereits vergrößerbaren Diagramme (Temperatur, Niederschlag, PV-Leistung, PV-Ist, Globalstrahlung). Das 24-h-Diagramm wird weiterhin ohne die darunterliegenden Stundenwerte vergrößert; diese bleiben in der Originalkachel.
+- Die vorherige **1.1.29-Korrektur für den ungültigen `tools`-Ordner** und alle sechs Kacheln, Archive, Live-PV-Werte, Dark/Light/Accent-Einstellungen bleiben enthalten. Das `tools/`-Verzeichnis darf **nicht** im GitHub-Repository-Stamm liegen.
+
 ## Fehlerkorrektur 1.1.29: „Ungültiges Module tools (module.json fehlt)“
 
 Die Version 1.1.28 enthielt irrtümlich einen Repository-Hauptordner `tools/`, den IP-Symcon als eigenständiges Modul einliest. Für solche Ordner verlangt Symcon eine `module.json`; laut [offizieller SDK-Strukturdokumentation](https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/struktur/) sind nur `libs/`, `docs/`, `imgs/`, `tests/`, `actions/` und Punkt-Ordner wie `.github/` ohne Modul-Deskriptor erlaubt.

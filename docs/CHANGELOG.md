@@ -1,3 +1,12 @@
+## 1.1.30 (07.12.2026) – Diagramm-Zoom: kompakter und voller Bildschirm
+
+- Messpunkt-Karten von 27 px auf 19 px Zahlen reduziert, Abstände und Polster verkleinert; Zeitpunkt und Einheiten bleiben sichtbar.
+- Zoombox als flexibles Modal bis 94/96 d(v)h; Diagramm nutzt die restliche Höhe, nicht nur den bisherigen 215–310 px hohen Bereich.
+- SVG wird nur im Zoom vertikal ausgedehnt und seine Beschriftungen/Grafikmarker werden zum Ausgleich skaliert. Kein Eingriff in Prognosen oder normale Einzelansichten.
+- Fixierte Y-Achse hat exakt die scrollbare Hintergrundfarbe (Dark/Light), ist am linken Viewportrand verankert und verdeckt ausschließlich den SVG-Rand bis zur tatsächlichen Plot-Kante.
+- Gemeinsame, identische Diagramm-Controller in der Hauptkachel und in HTML-Einzelkacheln; ältere unterschiedliche Achsen-Implementierungen vereinheitlicht.
+- Browserregression für Smartphone/Desktop, Scrollen, Zoom, Messpunktkarten und Dark/Light; PHP-Modultests unverändert.
+
 ## 1.1.29 – GitHub-Modulstruktur korrigiert (06.12.2026)
 
 - Den in V1.1.28 versehentlich neu angelegten Top-Level-Ordner `tools/` entfernt. IP-Symcon interpretierte ihn als eigenständiges, ungültiges Modul ohne `module.json`.

@@ -8,9 +8,9 @@ assert(match,'dashboard JS missing');
 let controller=match[1];
 assert(controller.includes("wrap.matches('.dwx-hours-canvas')") && controller.includes('dwd-zoom-reading-number') && controller.includes("wrap.querySelector(':scope > svg[viewBox]')") && controller.includes('const contentInsetX') && controller.includes('parentCSS.borderLeftWidth'),
   'v1.1.27: only hourly SVG zoomed, numeric values emphasized, fixed axis masks scroll padding');
-assert(controller.includes('DWD sticky Y scales v1.1.24') && controller.includes('DWDWeather 1.1.25') && controller.includes('dwd-zoom-scroller[data-dwd-axis') && controller.includes('function nearestPoint') && controller.includes('dwd-zoom-reading'),
+assert(controller.includes('DWD sticky Y scales v1.1.30') && controller.includes('DWDWeather 1.1.25') && controller.includes('dwd-zoom-svg-stretch') && controller.includes('function sizeZoom') && controller.includes('dwd-zoom-scroller[data-dwd-axis') && controller.includes('function nearestPoint') && controller.includes('dwd-zoom-reading'),
   'chart zoom and sticky scales must remain included in the shipped dashboard');
-controller=controller.replace(/\/\* DWD sticky Y scales v1\.1\.24[\s\S]*?(?=\/\* DWDWeather 1\.1\.25)/,'');
+controller=controller.replace(/\/\* DWD sticky Y scales v1\.1\.30[\s\S]*?(?=\/\* DWDWeather 1\.1\.25)/,'');
 controller=controller.replace(/\/\* DWDWeather 1\.1\.25[\s\S]*?(?=try\{applyDashboardData)/,'');
 class Element {
  constructor(tag='div'){this.tagName=tag;this.children=[];this.textContent='';this.innerHTML='';this.dataset={};this.events={};this.attrs={};this.classes=new Set();if(tag==='template'){this.content={querySelector:()=>new Element('details')};}this.classList={add:x=>this.classes.add(x),remove:x=>this.classes.delete(x),contains:x=>this.classes.has(x)};}

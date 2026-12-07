@@ -161,7 +161,8 @@ trait DWDWeatherTheme
 .dwd-zoom-reading-number,.dwd-zoom-reading b{color:var(--dwd-accent-ink)!important}
 .dwd-zoom-reading-label,.dwd-zoom-reading-unit,.dwd-zoom-help{color:var(--dwd-muted)!important}
 .dwd-zoom-close{background:var(--dwd-accent-tint)!important;color:var(--dwd-accent-ink)!important;border-color:var(--dwd-accent-border)!important}
-.dwd-zoom .dwd-axis-fixed{background:var(--dwd-axis-bg)!important;border-color:var(--dwd-border)!important}
+.dwd-zoom-scroller{background:var(--dwd-axis-bg)!important}
+.dwd-zoom .dwd-axis-fixed{background:var(--dwd-axis-bg)!important;border:0!important}
 CSS;
         return $css;
     }

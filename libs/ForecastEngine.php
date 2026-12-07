@@ -1100,7 +1100,7 @@ private function dwCSS(): string
 /* DWD-UI-FIX-V124 chart accessibility styles are injected by sticky_axes.js */
 </style>
 <script>
-/* DWD sticky Y scales v1.1.24 - works with original inline SVGs and no network calls.
+/* DWD sticky Y scales v1.1.30 - opaque background, exact plot gutter, zoom resizing.
    Applies to weather, PV watt and PV measured/history chart scroll regions.
    Only scroll areas with a true Y axis are touched; 24h slot diagram and
    7-day calendar bars (no Y axis) are intentionally left alone. */
@@ -1112,7 +1112,7 @@ private function dwCSS(): string
   const STYLE_MARKER = 'dwd-v124-axis-style';
   const style = document.createElement('style');
   style.id = STYLE_MARKER;
-  style.textContent = '.dwd-axis-fixed{position:absolute;z-index:9;pointer-events:none;overflow:hidden;border-right:1px solid #434951;box-sizing:border-box}.dwd-axis-fixed svg{display:block;position:absolute;left:0;top:0;max-width:none!important;min-width:0!important;transform:none!important}.dwd-axis-fixed text{pointer-events:none}';
+  style.textContent = '.dwd-axis-fixed{position:absolute;z-index:9;pointer-events:none;overflow:hidden;border:0;box-sizing:border-box}.dwd-axis-fixed svg{display:block;position:absolute;left:0;top:0;max-width:none!important;min-width:0!important;transform:none!important}.dwd-axis-fixed text{pointer-events:none}';
   (document.head || document.documentElement).appendChild(style);
   let requested = false;
   let axisCounter = 0;
@@ -1130,10 +1130,20 @@ private function dwCSS(): string
       }
       const bbox = svg.getBoundingClientRect();
       if (bbox.width < 80 || bbox.height < 30) return;
-      // All SVG renderers use a 48-51-unit left gutter for their Y tick values.
+      // The tick labels are to the left of the first horizontal grid line.
+      // Its actual SVG x1 is used as the precise plot boundary, instead of an
+      // arbitrary 58px-wide mask that could hide moving data or leak at the left.
       const vb = svg.viewBox && svg.viewBox.baseVal;
-      const logicalScale = vb && vb.width > 0 ? (bbox.width / vb.width) : 1;
-      const scaleWidth = Math.max(43, Math.min(64, Math.ceil(58 * logicalScale)));
+      const logicalScale = vb && vb.width > 0 ? bbox.width / vb.width : 1;
+      const starts = [...svg.querySelectorAll('line[x1][x2]')].map(line => ({
+        x1:Number(line.getAttribute('x1')),x2:Number(line.getAttribute('x2'))
+      })).filter(line => Number.isFinite(line.x1) && line.x1 >= 32 && line.x1 <= 90 && line.x2 - line.x1 > 40);
+      const plotLeft = starts.length ? Math.min(...starts.map(line=>line.x1)) : 51;
+      const gutterPx = Math.max(35, plotLeft * logicalScale);
+      const contentInsetX = (parseFloat(getComputedStyle(scroll).borderLeftWidth)||0) +
+                            (parseFloat(getComputedStyle(scroll).paddingLeft)||0);
+      const contentInsetY = (parseFloat(getComputedStyle(scroll).borderTopWidth)||0) +
+                            (parseFloat(getComputedStyle(scroll).paddingTop)||0);
       if (!scroll.dataset.dwdAxisId) scroll.dataset.dwdAxisId = 'dwdaxis'+(++axisCounter);
       const axisId = scroll.dataset.dwdAxisId;
       let overlay = [...parent.children].find(el => el.classList && el.classList.contains('dwd-axis-fixed') && el.dataset.axisFor === axisId);
@@ -1152,20 +1162,35 @@ private function dwCSS(): string
         parent.appendChild(overlay);
       }
       const clone = overlay.firstElementChild;
-      const css = getComputedStyle(scroll);
       const scrollBox = scroll.getBoundingClientRect();
       const parentBox = parent.getBoundingClientRect();
-      overlay.style.left = (scrollBox.left - parentBox.left + parseFloat(css.borderLeftWidth || 0) + parseFloat(css.paddingLeft || 0)) + 'px';
-      overlay.style.top = (scrollBox.top - parentBox.top + parseFloat(css.borderTopWidth || 0) + parseFloat(css.paddingTop || 0)) + 'px';
-      overlay.style.height = bbox.height + 'px';
-      overlay.style.width = scaleWidth + 'px';
-      overlay.style.background = 'rgb(18,20,24)';
-      // In the modal, vertical movement of the chart still moves its axis labels.
-      if (scroll.classList.contains('dwd-zoom-scroller')) {
-        overlay.style.transform = 'translateY('+(-scroll.scrollTop)+'px)';
+      const parentCSS = getComputedStyle(parent);
+      // Opaque overlay begins at the scroll viewport's edge, never at the
+      // SVG's padded edge. It ends precisely where the *plot* begins.
+      overlay.style.left = (scrollBox.left - parentBox.left - (parseFloat(parentCSS.borderLeftWidth)||0))+'px';
+      overlay.style.top = (scrollBox.top - parentBox.top - (parseFloat(parentCSS.borderTopWidth)||0))+'px';
+      overlay.style.width = (contentInsetX + gutterPx)+'px';
+      overlay.style.height = scroll.clientHeight+'px';
+      overlay.style.transform = 'none';
+      // Use exactly the plot viewport background in dark AND light mode.
+      // If the scroll element is transparent, find its nearest opaque parent.
+      let canvas = scroll, color = '';
+      while (canvas && canvas.nodeType===1) {
+        const bg=getComputedStyle(canvas).backgroundColor;
+        if(bg && bg!=='transparent' && !/^rgba?\([^)]*,\s*0(?:\.0+)?\)$/.test(bg)) {color=bg;break;}
+        canvas=canvas.parentElement;
       }
-      clone.style.width = bbox.width + 'px';
-      clone.style.height = bbox.height + 'px';
+      overlay.style.setProperty('background-color',color||'rgb(18,20,24)','important');
+      // Preserve tick positions and font height after the SVG's Y enlargement.
+      clone.style.left = contentInsetX+'px';
+      clone.style.top = (contentInsetY-(scroll.classList.contains('dwd-zoom-scroller') ? scroll.scrollTop : 0))+'px';
+      clone.style.width = bbox.width+'px';
+      clone.style.height = bbox.height+'px';
+      if(svg.classList.contains('dwd-zoom-svg-stretch')) {
+        clone.classList.add('dwd-zoom-svg-stretch');
+        clone.style.setProperty('--dwd-text-squash',svg.style.getPropertyValue('--dwd-text-squash')||'1');
+        clone.setAttribute('preserveAspectRatio','none');
+      }
     });
   }
   function schedule() {
@@ -1194,10 +1219,10 @@ private function dwCSS(): string
   window.DWDRefreshStickyAxes = schedule;
 })();
 
-</script>
-<script>
 /* DWDWeather 1.1.25 - chart enlargement, delegated for HTML SDK and HTMLBox.
-   1.1.26: pinned Y scale in enlarged charts and touch/clickable data points. */
+   1.1.26: pinned Y scale in enlarged charts and touch/clickable data points.
+   1.1.27: graph-only hourly zoom and point values.
+   1.1.30: compact readings, full-height chart, matching fixed-axis background. */
 (function(){
  'use strict';
  if(window.__dwdChartZoom125)return;
@@ -1209,30 +1234,74 @@ private function dwCSS(): string
  css.textContent=`
  .dwx-chart-scroll,.dwx-mc-scroll,.dwx-hours-canvas,.dwx-pvf-bars{cursor:zoom-in}
  .dwx-chart-scroll:focus-visible,.dwx-mc-scroll:focus-visible,.dwx-hours-canvas:focus-visible,.dwx-pvf-bars:focus-visible{outline:2px solid #f0c77e;outline-offset:3px}
- .dwd-zoom{border:1px solid #555c65;border-radius:12px;background:#12161a;color:#eff1f5;padding:0;width:min(96vw,1600px);max-width:96vw;max-height:92vh;box-shadow:0 20px 70px #000b}
+ .dwd-zoom{border:1px solid #555c65;border-radius:10px;background:#12161a;color:#eff1f5;padding:0;width:min(96vw,1600px);max-width:96vw;height:94dvh;max-height:94dvh;box-sizing:border-box;overflow:hidden;box-shadow:0 20px 70px #000b}
+ .dwd-zoom[open]{display:flex;flex-direction:column}
  .dwd-zoom::backdrop{background:rgba(0,0,0,.84)}
- .dwd-zoom-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:11;background:#191e23;border-bottom:1px solid #3c4650;padding:11px 15px}
- .dwd-zoom-title{font:650 16px/1.3 system-ui,sans-serif;overflow-wrap:anywhere;min-width:0}
- .dwd-zoom-close{background:#30271b;color:#f0d093;border:1px solid #8e7547;border-radius:7px;min-width:40px;min-height:40px;font:700 19px/1 system-ui,sans-serif;cursor:pointer}
- .dwd-zoom-reading{display:flex;flex-direction:column;gap:5px;border-bottom:1px solid #343c46;padding:9px 16px;min-height:47px;max-height:120px;overflow-y:auto;background:#20262c;color:#c5d0dc;font:12px/1.45 system-ui,sans-serif}
- .dwd-zoom-reading b{font-weight:750;color:#f4cf90;font-size:13px}
- .dwd-zoom-reading-values{display:flex;gap:5px 15px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
- .dwd-zoom-reading-value{color:#e5e9ef}
- .dwd-zoom-scrollarea{position:relative;max-height:calc(92vh - 138px)}
- .dwd-zoom-scroller{width:100%;max-width:100%;overflow:auto;max-height:calc(92vh - 138px);padding:16px 18px 22px;overscroll-behavior:contain;box-sizing:border-box}
- .dwd-zoom-chart{width:max(1050px,100%);min-height:310px;display:block;position:relative}
- .dwd-zoom-chart>svg{display:block;width:100%!important;min-width:1050px!important;height:auto!important;max-width:none!important}
+ .dwd-zoom-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;position:relative;z-index:11;background:#191e23;border-bottom:1px solid #3c4650;padding:7px 12px;min-height:43px}
+ .dwd-zoom-title{font:650 15px/1.3 system-ui,sans-serif;overflow-wrap:anywhere;min-width:0}
+ .dwd-zoom-close{background:#30271b;color:#f0d093;border:1px solid #8e7547;border-radius:6px;min-width:34px;min-height:34px;font:700 19px/1 system-ui,sans-serif;cursor:pointer}
+ .dwd-zoom-reading{display:flex;flex-direction:column;flex:0 0 auto;gap:4px;box-sizing:border-box;border-bottom:1px solid #343c46;padding:6px 11px;min-height:0;max-height:min(21dvh,160px);overflow-y:auto;background:#20262c;color:#c5d0dc;font:11px/1.35 system-ui,sans-serif}
+ .dwd-zoom-reading b{font-weight:740;color:#f4cf90;font-size:12px}
+ .dwd-zoom-reading-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:4px 6px;font-variant-numeric:tabular-nums}
+ .dwd-zoom-reading-value{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:4px 7px;border:1px solid #45505a;border-radius:5px;background:#1a2026;color:#e5e9ef}
+ .dwd-zoom-reading-label{font-size:10px;line-height:1.28;color:#aab8c7;overflow-wrap:anywhere}
+ .dwd-zoom-reading-amount{display:flex;align-items:baseline;gap:4px;min-height:0;margin-top:1px;white-space:nowrap}
+ .dwd-zoom-reading-number{font-size:19px;font-weight:770;line-height:1.12;letter-spacing:-.025em;color:#f5d192;font-variant-numeric:tabular-nums}
+ .dwd-zoom-reading-unit{font-size:10px;font-weight:580;color:#b9c9d8}
+ .dwd-zoom-reading-fallback{font-size:11px;line-height:1.35;color:#e4ebf3}
+ .dwd-zoom-scrollarea{position:relative;flex:1 1 0;min-height:0;overflow:hidden}
+ .dwd-zoom-scroller{width:100%;height:100%;max-width:100%;box-sizing:border-box;overflow:auto;padding:8px 9px 7px;overscroll-behavior:contain;background:var(--dwd-axis-bg,#121418)}
+ .dwd-zoom-chart{width:max(1050px,100%);height:300px;min-height:0;display:block;position:relative}
+ .dwd-zoom-chart>svg{display:block;width:100%!important;min-width:0!important;height:100%!important;max-width:none!important}
  .dwd-zoom-chart .dwx-hours-canvas{width:max-content;min-width:1050px}
  .dwd-zoom-chart .dwx-pvf-bars{min-width:1050px;gap:12px}
- .dwd-zoom-chart .dwx-pvf-plot{height:210px}
+ .dwd-zoom-chart .dwx-pvf-plot{height:var(--dwd-zoom-bars-height,360px)}
+ .dwd-zoom svg.dwd-zoom-svg-stretch text{transform-box:fill-box;transform-origin:center;transform:scaleY(var(--dwd-text-squash,1))}
+ .dwd-zoom svg.dwd-zoom-svg-stretch circle{transform-box:fill-box;transform-origin:center;transform:scaleY(var(--dwd-text-squash,1))}
  .dwd-zoom-chart svg circle.dwd-zoom-selected,.dwd-zoom-chart svg rect.dwd-zoom-selected{stroke:#fff1b7!important;stroke-width:3px!important;filter:drop-shadow(0 0 3px #dcb771)}
  .dwd-zoom-chart .dwx-pvf-day.dwd-zoom-selected{outline:2px solid #efd29d;outline-offset:-1px;border-radius:4px}
- .dwd-zoom-help{color:#aab4bf;font:11px/1.5 system-ui,sans-serif;margin:8px 0 0}
- .dwd-zoom .dwd-axis-fixed{background:#121418!important;box-shadow:2px 0 5px #0006;z-index:9}
+ .dwd-zoom-help{color:#aab4bf;font:10px/1.3 system-ui,sans-serif;margin:4px 0 0;padding:0 2px}
+ .dwd-zoom .dwd-axis-fixed{box-shadow:none;border:0!important;z-index:9}
  .dwd-zoom .dwd-axis-fixed svg{pointer-events:none}
- @media(max-width:600px){.dwd-zoom{max-width:100vw;width:100vw;max-height:94vh;border-radius:7px}.dwd-zoom-scroller{max-height:calc(94vh - 138px);padding:9px}.dwd-zoom-scrollarea{max-height:calc(94vh - 138px)}.dwd-zoom-chart{min-width:1040px}.dwd-zoom-reading{padding:8px 11px}}
- `;
+ @media(max-width:600px){.dwd-zoom{max-width:100vw;width:100vw;height:96dvh;max-height:96dvh;border-radius:6px}.dwd-zoom-scroller{padding:7px 8px 6px}.dwd-zoom-reading{padding:6px 8px}.dwd-zoom-title{font-size:14px}.dwd-zoom-reading-values{grid-template-columns:repeat(auto-fit,minmax(106px,1fr))}} `;
  document.head.append(css);
+ // Size SVG *only in zoom*: expand the plot vertically without changing
+ // horizontal scale, so the pinned left gutter never grows too wide.
+ let sizing=false;
+ function scheduleZoomSize(){
+   if(sizing)return;
+   sizing=true;
+   requestAnimationFrame(()=>{sizing=false;sizeZoom()});
+ }
+ function sizeZoom(){
+   if(!dialog?.open)return;
+   const scroll=dialog.querySelector('.dwd-zoom-scroller');
+   const chart=dialog.querySelector('.dwd-zoom-chart');
+   const help=dialog.querySelector('.dwd-zoom-help');
+   if(!scroll||!chart||scroll.clientHeight<110)return;
+   const cs=getComputedStyle(scroll);
+   const inset=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0);
+   const free=Math.max(210,scroll.clientHeight-inset-help.getBoundingClientRect().height-9);
+   chart.style.height=free+'px';
+   const svg=chart.querySelector(':scope > svg[viewBox]');
+   if(svg){
+     const vb=svg.viewBox.baseVal;
+     // Width stays about 1,050+ pixels, otherwise a magnified Y-axis would
+     // consume half of the 390px mobile viewport.
+     const width=Math.max(1050,scroll.clientWidth-16);
+     chart.style.width=width+'px';
+     svg.style.setProperty('height',free+'px','important');
+     svg.style.setProperty('width',width+'px','important');
+     svg.setAttribute('preserveAspectRatio','none');
+     svg.classList.add('dwd-zoom-svg-stretch');
+     const xScale=width/vb.width,yScale=free/vb.height;
+     svg.style.setProperty('--dwd-text-squash',Math.max(.15,Math.min(1.0,xScale/yScale)).toFixed(4));
+   }else{
+     chart.style.width='max(1050px,100%)';
+     chart.style.setProperty('--dwd-zoom-bars-height',Math.max(170,free-61)+'px');
+   }
+   if(typeof window.DWDRefreshStickyAxes==='function')window.DWDRefreshStickyAxes();
+ }
  function getWrap(el){
    if(!(el instanceof Element))return null;
    const wrap=el.closest(sourceSelector);
@@ -1267,6 +1336,11 @@ private function dwCSS(): string
    dialog.addEventListener('close',()=>{
      const axis=dialog.querySelector('.dwd-axis-fixed');if(axis)axis.remove();
    });
+   if('ResizeObserver' in window) {
+     const observer=new ResizeObserver(scheduleZoomSize);
+     observer.observe(dialog.querySelector('.dwd-zoom-reading'));
+     observer.observe(dialog);
+   }
    document.body.append(dialog);return dialog;
  }
  function pointItems(chart){
@@ -1313,20 +1387,51 @@ private function dwCSS(): string
        : key;
    }else label.textContent='Ausgewählter Datenpunkt';
    const values=document.createElement('div');values.className='dwd-zoom-reading-values';
+   // Extract numbers from the existing SVG titles; never recalculate data.
+   // Supports different models, 24h temp/rain and PV units in one popup.
+   const numberWithUnit=/([+\-\u2212]?\d[\d.,]*|[–—])\s*(kWh\/m²|W\/m²|km\/h|°C|kWh|kW|mm|W|h|%)(?=$|[\s·,;])/giu;
+   const metricName={'°C':'Temperatur','mm':'Niederschlag','kWh':'PV-Ertrag',
+       'W':'Leistung','kW':'Leistung','W/m²':'Globalstrahlung',
+       'kWh/m²':'Einstrahlung','km/h':'Wind','%':'Anteil','h':'Sonnenschein'};
    entries.forEach(str=>{
-     const entry=document.createElement('span');entry.className='dwd-zoom-reading-value';entry.textContent=str;
-     values.append(entry);
+     const sections=str.split(/\s*·\s*/).filter(Boolean);
+     let matched=false;
+     const model=sections.find(part=>/^(?:DWD |MOSMIX|ICON|ECMWF)/i.test(part))||'';
+     sections.forEach(section=>{
+       numberWithUnit.lastIndex=0;
+       for(const found of section.matchAll(numberWithUnit)){
+         matched=true;
+         const card=document.createElement('div');card.className='dwd-zoom-reading-value';
+         card.title=str; // the original source text remains fully available
+         const name=document.createElement('span');name.className='dwd-zoom-reading-label';
+         const before=section.slice(0,found.index).replace(/[\s:·–-]+$/g,'').trim();
+         name.textContent=before || (model || metricName[found[2]] || 'Wert');
+         const amount=document.createElement('div');amount.className='dwd-zoom-reading-amount';
+         const number=document.createElement('span');number.className='dwd-zoom-reading-number';
+         number.textContent=found[1];
+         const unit=document.createElement('span');unit.className='dwd-zoom-reading-unit';unit.textContent=found[2];
+         amount.append(number,unit);card.append(name,amount);values.append(card);
+       }
+     });
+     if(!matched){
+       const card=document.createElement('div');card.className='dwd-zoom-reading-value';
+       const fallback=document.createElement('span');fallback.className='dwd-zoom-reading-fallback';
+       fallback.textContent=str;card.append(fallback);values.append(card);
+     }
    });
    output.append(label,values);
-   if(typeof window.DWDRefreshStickyAxes==='function')window.DWDRefreshStickyAxes();
+   scheduleZoomSize();
  }
  function show(wrap,originalHit){
    const zoom=ensureDialog(),box=zoom.querySelector('.dwd-zoom-chart');
    zoom.querySelector('.dwd-zoom-title').textContent=getTitle(wrap);
    box.replaceChildren();
-   // Clone the original graphical content; never clone the fixed-axis overlay.
-   // The hourly chart includes time columns outside the SVG: retain those too.
-   const source=wrap.matches('.dwx-pvf-bars,.dwx-hours-canvas')?wrap:wrap.querySelector('svg[viewBox]:not(.dwd-axis-clone)');
+   // Clone only the graphical part; never clone the fixed-axis overlay.
+   // In the 24-hour view the .dwx-hours-grid below the SVG remains OUTSIDE
+   // the enlarged dialog (but its values remain in the original tile).
+   const source=wrap.matches('.dwx-pvf-bars')?wrap:
+     wrap.matches('.dwx-hours-canvas')?wrap.querySelector(':scope > svg[viewBox]'):
+     wrap.querySelector('svg[viewBox]:not(.dwd-axis-clone)');
    if(!source)return;
    const clone=source.cloneNode(true);
    clone.removeAttribute('tabindex');clone.removeAttribute('role');clone.style.cursor='default';
@@ -1336,6 +1441,7 @@ private function dwCSS(): string
    zoom.querySelector('.dwd-zoom-reading').replaceChildren(document.createTextNode('Messpunkt antippen, um Zeit und Werte anzuzeigen.'));
    if(!zoom.open){if(typeof zoom.showModal==='function')zoom.showModal();else zoom.setAttribute('open','');}
    scroll.scrollLeft=0;scroll.scrollTop=0;
+   scheduleZoomSize();
    if(originalHit){
      const key=originalHit.getAttribute('data-dwd-point-key')||'';
      const candidates=pointItems(box);
@@ -1344,11 +1450,13 @@ private function dwCSS(): string
      if(matching)showPoint(box,matching);
    }
    zoom.querySelector('.dwd-zoom-close').focus({preventScroll:true});
+   scheduleZoomSize();
    if(typeof window.DWDRefreshStickyAxes==='function'){
      requestAnimationFrame(()=>window.DWDRefreshStickyAxes());
      setTimeout(()=>window.DWDRefreshStickyAxes(),110);
    }
  }
+ window.addEventListener('resize',scheduleZoomSize);
  document.addEventListener('pointerdown',e=>{if(e.isPrimary){const w=getWrap(e.target);down=w?{x:e.clientX,y:e.clientY,wrap:w}:null}},true);
  document.addEventListener('click',e=>{
    if(e.target.closest?.('.dwd-zoom'))return;
