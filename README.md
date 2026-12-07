@@ -1,3 +1,41 @@
+## Neu in Version 1.1.31: Stundenwetter-Schnittstelle für Symcon EnergyManager
+
+Die bisherige Wetter- und PV-Modulinstanz stellt **zwei neue direkt auswählbare
+Symcon-Variablen** bereit:
+
+- **`DWD_SEM_WEATHER_HOURLY_JSON`** (String): 48 aufeinanderfolgende vollständige
+  stündliche Zeitintervalle, ab der nächsten vollen Stunde. Das JSON entspricht
+  `schemaVersion: 1`, `source: "SymconPVWetter"`, `timezone: "Europe/Berlin"`
+  und enthält `generated_at`, `valid_until`, `valid` sowie `hours`.
+- **`DWD_SEM_WEATHER_HOURLY_VALID`** (Boolean): `true` genau dann, wenn die
+  ersten 24 Stunden lückenlos mit frischer, gültiger Temperatur belegt sind.
+  Für die vollen 48 h gilt ergänzend das JSON-Feld `valid_48h`.
+
+Je Stunde werden `start_ts`, `end_ts`, `tempC`, `valid`, `source` und bei Verfügbarkeit
+`windMps`, `cloudCoverPct`, `precipitationMm`, `globalRadiationWm2` bereitgestellt.
+Ein nicht verfügbarer Temperaturwert wird **`null` / `valid: false`**;
+fehlende Zusatzwerte werden ausgelassen, niemals zu Nullwerten erfunden.
+
+Die Schnittstelle verwendet nur die **vorhandenen** MOSMIX-, ICON-D2- und ECMWF-Caches.
+Die Priorität gilt **pro Stunde**: MOSMIX, dann ICON-D2, dann ECMWF.
+Die Daten dürfen nicht veraltet sein (Grenzen des bisherigen Wettermoduls:
+14 h/9 h/15 h). `sources`, `forecast_age_seconds`, `source_updated_at`
+und `valid_until` zeigen die Herkunft und Aktualität an. Die Zeitachsen
+sind vollständig in UTC-Unix-Sekunden ausgedrückt, auch bei Sommer- und Winterzeit.
+Das JSON wird nach jedem Wetter-Prognoselauf neu geschrieben und beim Übernehmen
+der Instanzkonfiguration zunächst aus vorhandenen Wetter-Caches aufgebaut.
+**Keine zusätzlichen HTTP-Abfragen und keine zusätzlichen Timer.**
+
+**EnergyManager-Anbindung:** In der vorhandenen EnergyManager-Instanz unter
+**„Wetterprognose als Stunden-JSON“** die Symcon-Stringvariable
+`DWD_SEM_WEATHER_HOURLY_JSON` aus der PVWetter-Instanz auswählen und Änderungen
+übernehmen. Keine Änderung an `SEM_GetForecast()` notwendig.
+
+Technisches Format, Einheiten, Herkunft und DST-Grenzfälle:
+[docs/SEM_Weather_Hourly_v1.md](docs/SEM_Weather_Hourly_v1.md).
+Die bisherigen sechs Kacheln, alle PV-Variablen, das Wetter-Archiv, Design und
+Lernhistorie bleiben unverändert. **Vorhandene Instanz weiterverwenden.**
+
 ## Neu in Version 1.1.30: Kompaktere Diagramm-Zoom-Ansicht
 
 - **Messpunktwerte:** Beim Antippen weiterhin Zeit, Modell, Zahl und Einheit, aber die Zahlengröße beträgt jetzt ca. **19 px statt 27 px**, die Werte stehen in flachen, responsiven Kärtchen (auf Smartphones bei genügend Platz bis zu drei nebeneinander). Bei zahlreichen Messwerten ist nur dieser Bereich scrollbar.

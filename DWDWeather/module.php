@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../libs/ForecastEngine.php';
 require_once __DIR__ . '/../libs/Theme.php';
+require_once __DIR__ . '/../libs/SEMWeatherBridge.php';
 require_once __DIR__ . '/WeatherArchive.php';
 
 /**
@@ -15,6 +16,7 @@ class DWDWeather extends IPSModuleStrict
     use DWDWeatherEngine;
     use DWDWeatherTheme;
     use DWDWeatherArchive; // DWD-WEATHER-ARCHIVE-125
+    use DWDSEMWeatherBridge;
 
     private const PREFIX = 'DWDW';
 
@@ -135,6 +137,7 @@ class DWDWeather extends IPSModuleStrict
             $this->dwPvLiveSubscriptions(false);
             $this->SetBuffer('PvLiveState', '');
             $this->invalidateAutomationOutputs();
+            $this->dwSEMWeatherPublish([], [], time());
             $this->SetStatus(201);
             return;
         }
@@ -163,6 +166,9 @@ class DWDWeather extends IPSModuleStrict
             $this->dwLog('Standort/PV-Konfiguration geaendert: Prognosecache und Lernstatistik zurueckgesetzt.');
         }
         $this->WriteAttributeString('ConfigFingerprint', $fingerprint);
+        // Sofortige SEM-Schnittstelle aus bestehenden Quellen-Caches erstellen.
+        // Weder Web-Requests noch zusaetzliche Timer erforderlich.
+        $this->dwSEMWeatherPublishCached();
         $this->SetSummary($this->setting('DW_ORT') . ' | ' . $this->setting('DW_PV_KWP') . ' kWp');
         $this->SetTimerInterval('ForecastTimer', 3 * 3600 * 1000);
         $this->SetTimerInterval('WarningTimer', 15 * 60 * 1000);
@@ -593,6 +599,13 @@ class DWDWeather extends IPSModuleStrict
         $vPVHourly  = $this->dwVar($categoryID, 'DWD_PV_JSON_HOURLY', 'PV Prognose stündlich JSON', 3, false, true);
         $vPVSummary = $this->dwVar($categoryID, 'DWD_PV_JSON_DAILY', 'PV Prognose täglich JSON', 3, false, true);
         $vModelsJson = $this->dwVar($categoryID, 'DWD_MODELL_JSON', 'Modellvergleich JSON', 3, false, true);
+        // EnergyManager: Stundenwetter, als normales lesbares Stringobjekt.
+        // Die Variable ist bewusst NICHT verborgen, damit der SEM sie im
+        // SelectVariable-Konfigurationsfeld anbieten kann.
+        $this->dwVar($categoryID, 'DWD_SEM_WEATHER_HOURLY_JSON',
+            'EnergyManager · Wettervorhersage stündlich (JSON)', 3);
+        $this->dwVar($categoryID, 'DWD_SEM_WEATHER_HOURLY_VALID',
+            'EnergyManager · Wettervorhersage 24 h vollständig', 0);
         // Messwerte/Prognosekorrektur fuer weitere Automationen.
         $vRealityState = $this->dwVar($categoryID,'DWD_PV_IST_STATE_JSON','PV Vergleich Lernspeicher JSON',3,false,true);
         $vRealityJson = $this->dwVar($categoryID,'DWD_PV_IST_VERGLEICH_JSON','PV Auswertung JSON',3,false,true);
@@ -1311,6 +1324,13 @@ class DWDWeather extends IPSModuleStrict
                 $info['mos']['fresh'] ? $mos : [],
                 $info['icon']['fresh'] ? $icon : [],
                 $info['ecmwf']['fresh'] ? $ecmwf : [],168);
+            // Aktualisierung nach Forecast-/manuellem Wetterabruf, auch bei
+            // Cache-Fallback. KEINE extra Abfrage und keine Aenderung an joined.
+            if (in_array($mode, ['all', 'forecast', 'manual'], true)) {
+                $this->dwSEMWeatherPublish([
+                    'mos' => $mos, 'icon' => $icon, 'ecmwf' => $ecmwf,
+                ], $info, time());
+            }
             $pvRows=$this->dwFuturePV($joined);
             $mosHours=$this->dw24hours($info['mos']['fresh'] ? $mos : []);
             $this->dwWeatherArchiveCaptureMOS($mosHours[0] ?? null, (bool)$info['mos']['fresh']);

@@ -1,3 +1,20 @@
+## Upgrade von Version 1.1.30 auf 1.1.31: EnergyManager-Wetterstunden
+
+Vollständiges GitHub-ZIP entpacken und den **Inhalt im Repository-Stamm** aktualisieren.
+Bibliothek in IP-Symcon aktualisieren und die **bestehende** PVWetter-Instanz
+öffnen / Änderungen übernehmen. Weder Instanz noch bisherige Kachel- oder PV-
+Variablen löschen. Die zwei SEM-Variablen erscheinen neu direkt unter der Instanz.
+Die Stringvariable aus `DWD_SEM_WEATHER_HOURLY_JSON` im EnergyManager unter
+„Wetterprognose als Stunden-JSON“ auswählen. Die Integrität lässt sich über
+`DWD_SEM_WEATHER_HOURLY_VALID` und `valid_until` im JSON kontrollieren.
+Bei unvollständiger Ersteinrichtung lautet `valid: false`; nach verfügbarem
+Wetterabruf mit mindestens 24 vollständig belegten Stunden wird `valid: true`.
+
+Die neue Schnittstelle ist ausschließlich lesend; keine neue Konfiguration,
+kein zweiter Prognoseabruf und keine Änderung an `SEM_GetForecast()`.
+Alte Repository-Reste wie `tools/` müssen weiterhin entfernt sein,
+da IP-Symcon sie sonst als ungültige Module interpretiert.
+
 ## Update 1.1.29 auf 1.1.30 – Diagramm-Zoom
 
 Vorhandene GitHub-Bibliothek aktualisieren und dieselbe Wetterinstanz weiterverwenden. Nur CSS/JavaScript für die Zoom-Darstellung und die fixierte Skala geändert: 19-px-Messwertzahlen, größeres Diagramm, farbgleiche Achse (auch Light Mode) und nur Plot-Randabdeckung. Keine Änderungen an Instanz-IDs, Wetter-Archiv, PV-Prognose, Lernfunktion oder Messwertvariablen.

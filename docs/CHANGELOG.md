@@ -1,3 +1,13 @@
+## 1.1.31 (07.12.2026) – Symcon EnergyManager: stündliche Wetterprognose
+
+- Neue sichtbare Stringvariable `DWD_SEM_WEATHER_HOURLY_JSON` und Booleanvariable `DWD_SEM_WEATHER_HOURLY_VALID` direkt in der bestehenden Modulinstanz.
+- Einheitliches JSON-Schema Version 1 mit 48 aufeinanderfolgenden vollen UTC-Stunden ab nächstem Stundenbeginn; mindestens die ersten 24 Stunden müssen temperaturvollständig und gültig sein.
+- Prioritätsbasierter stündlicher Fallback MOSMIX → ICON-D2 → ECMWF, ohne Werte aus mehreren Modellen innerhalb eines Slots zu vermischen; fehlende Werte bleiben fehlen bzw. `null`.
+- Windgeschwindigkeit km/h → m/s; Regen mm; Wolkenbedeckung %; Globalstrahlung W/m². MOSMIX-Periodenwerte gelten für das vorangehende Stundenfenster (Endzeit), Open-Meteo-Zeiten markieren den Beginn.
+- `generated_at`, `valid_until`, `forecast_age_seconds`, Stundengültigkeit und Quellenmetadaten zeigen die Datenqualität an. Zeitstempel auf Unixbasis sind DST-sicher.
+- Bestehende Wetter-Caches werden nach `ApplyChanges()` ohne Internet genutzt; die Prognoseläufe aktualisieren die Schnittstelle nach Datenabruf automatisch. Keine zusätzlichen Timer oder Abfragen.
+- Wetter-/PV-Visualisierung, Module-/Library-IDs, Prognoseberechnung, Archive, Live-PV und Lernstatistik unverändert. Eigene SEM-Brücken-Testreihe und GitHub-Actions-Syntaxcheck ergänzt.
+
 ## 1.1.30 (07.12.2026) – Diagramm-Zoom: kompakter und voller Bildschirm
 
 - Messpunkt-Karten von 27 px auf 19 px Zahlen reduziert, Abstände und Polster verkleinert; Zeitpunkt und Einheiten bleiben sichtbar.
