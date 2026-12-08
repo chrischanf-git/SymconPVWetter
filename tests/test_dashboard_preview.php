@@ -18,4 +18,4 @@ $mod->SetTestProperty('DW_AUSSENTEMP_SENSOREN', json_encode([
 $mod->ApplyChanges();
 $mod->MeasureTick();
 file_put_contents(__DIR__ . '/../dashboard_preview_demo.html', $mod->GetVisualizationTile());
-echo "Dashboard preview 1.1.30 with compact values, tall graph zoom and precise axis mask created\n";
+echo "Dashboard preview 1.1.33 with a 36px safe top strip and compact zoom created\n";

@@ -1097,6 +1097,17 @@ private function dwCSS(): string
  .dwx-pvr-heading p{font-size:10px}
 }
 
+/* V1.1.32: Top safe area for IP-Symcon tile controls.
+   A real layout spacer (not absolute overlay) preserves original paddings,
+   backgrounds and responsive widths. No external API or rendering changes. */
+.dwx::before{
+ content:"";
+ display:block;
+ height:36px;
+ width:100%;
+ flex:0 0 36px;
+ pointer-events:none;
+}
 /* DWD-UI-FIX-V124 chart accessibility styles are injected by sticky_axes.js */
 </style>
 <script>

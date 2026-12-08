@@ -1,3 +1,23 @@
+## Version 1.1.33 – Diagramme im Zoom auf Smartphones kompakter
+
+Die vergrößerten Diagramme sind nun **etwa dreimal so hoch wie in der zugehörigen Kachel** (z. B. 127 → 381 Pixel; bei kurzen Displays wird weiter verkleinert). Bei einem kleinen Smartphone wird die Höhe automatisch auf den verfügbaren Platz reduziert. Es ist **kein vertikales Scrollen im Zoom-Diagramm** nötig; horizontal kann weiterhin gescrollt werden, während die linke Skala stehen bleibt. Der Messpunktbereich passt seine Höhe an und kann bei sehr vielen Werten unabhängig gescrollt werden. Der Zoom-Dialog selbst wird nur so hoch wie nötig. Dies ist ausschließlich eine Layoutänderung; keine Wetter-/PV- oder SEM-Schnittstellenänderung.
+
+## Neu ab 1.1.32: Freier Bereich am oberen Rand der Kacheln
+
+Alle sechs Einzelkacheln reservieren **36 px Leerraum am oberen Kachelrand**,
+ungefaehr die Hoehe der Symcon-Schaltflaeche „Aktualisieren“. So beginnt der
+Wetter-/PV-Inhalt etwas weiter unten, unabhaengig davon, ob eine Kachel allein
+oder in der Hauptansicht dargestellt wird. Die komplette Hauptkachel erhaelt
+denselben Leerraum vor ihrer Kopfzeile. In einer geoeffneten Detailseite
+innerhalb der Hauptkachel entsteht **kein doppelter Abstand**, da der
+Abstand bereits oben an der Hauptkachel vorhanden ist.
+
+Die Loesung verwendet ein CSS-Pseudoelement als unsichtbaren Platzhalter;
+keine leeren Klickflaechen, keine zusaetzlichen Symcon-Variablen oder
+Einstellungen. Desktop- und Smartphone-Spaltenbreiten, Diagramme, Warnfarben,
+Dark/Light-Mode sowie die neue EnergyManager-Schnittstelle aus 1.1.31
+bleiben unveraendert. Ein Wechsel der Theme-Farbe beeinflusst die Hoehe nicht.
+
 ## Neu in Version 1.1.31: Stundenwetter-Schnittstelle für Symcon EnergyManager
 
 Die bisherige Wetter- und PV-Modulinstanz stellt **zwei neue direkt auswählbare

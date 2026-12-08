@@ -1,3 +1,11 @@
+## Update von 1.1.32 auf 1.1.33
+
+Nur CSS/JavaScript für die Zoom-Darstellung geändert. Dateien des vollständigen Modulpakets in das bestehende GitHub-Repository übernehmen, Bibliothek in IP-Symcon aktualisieren und die **bestehende Instanz** beibehalten. Keine neue Instanz, keine Änderung von Variablen oder PV-Lerndaten. Der Zoom benötigt auf Smartphones kein vertikales Scrollen mehr und orientiert sich am Dreifachen der normalen Diagrammhöhe.
+
+## Update von 1.1.31 auf 1.1.32 – Freiraum am Kachelkopf
+
+Nur CSS: Einzelkacheln und Hauptkachel halten oben 36 px frei, damit der Wetter-/PV-Inhalt nicht mit Symcon-Bedienelementen kollidiert. GitHub-Repository aktualisieren und die bestehende Instanz beibehalten. Es entstehen keine neuen Variablen, und die Schnittstelle `DWD_SEM_WEATHER_HOURLY_JSON` wird nicht veraendert. Bei bereits geoeffneter Visualisierung gegebenenfalls Seite einmal neu laden.
+
 ## Upgrade von Version 1.1.30 auf 1.1.31: EnergyManager-Wetterstunden
 
 Vollständiges GitHub-ZIP entpacken und den **Inhalt im Repository-Stamm** aktualisieren.

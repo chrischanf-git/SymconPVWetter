@@ -1,3 +1,18 @@
+## 1.1.33 – Diagramm-Zoom auf 3-fache Originalhöhe begrenzt (08.12.2026)
+
+- Diagramme werden in der Vergrößerung nur noch **ungefähr dreimal so hoch wie ihre normale Darstellung** gerendert, nicht mehr auf nahezu vollständige Bildschirmhöhe gestreckt.
+- Auf Smartphones wird die Höhe zusätzlich aus der tatsächlich verfügbaren Fensterhöhe abzüglich Zoom-Titel, Messpunkt-Werten, Hinweis und Abständen berechnet; das Diagramm selbst benötigt dadurch kein vertikales Scrollen.
+- Die Zoom-Dialoghöhe ergibt sich aus dem Diagramminhalt statt einer festen `96dvh`-Höhe; bei kurzen Displays wird die Zeichnung proportional reduziert.
+- Horizontales Scrollen, feststehende linke Skalen, Messpunktauswahl, Schließen per Schaltfläche/Esc sowie Dark/Light-Mode bleiben erhalten.
+- Keine Änderungen an Wetterdaten, Prognosen, PV-Lerndaten, Archiv, EnergyManager-JSON oder den sechs Kacheln.
+
+## 1.1.32 (07.12.2026) – Einheitlicher Freiraum oberhalb der Kacheln
+
+- 36 px feste freie Zone am oberen Rand aller sechs Einzelkacheln, etwa die Hoehe der „Aktualisieren“-Schaltflaeche.
+- Gleiche Freizone vor der Kopfzeile der Hauptkachel; kein zweites oberes Polster beim Wechsel in einzelne Detailansichten.
+- Unveraenderte Desktop- und Smartphone-Breiten, bestehende Kachelinhalte, Diagrammzooms, Themes, Live-Werte, Wetter-Archiv und `DWD_SEM_WEATHER_HOURLY_JSON`.
+- Reine CSS-Aenderung ohne Aenderung an Fachlogik, Archivdaten, Variablen oder Modul-/Bibliotheks-IDs.
+
 ## 1.1.31 (07.12.2026) – Symcon EnergyManager: stündliche Wetterprognose
 
 - Neue sichtbare Stringvariable `DWD_SEM_WEATHER_HOURLY_JSON` und Booleanvariable `DWD_SEM_WEATHER_HOURLY_VALID` direkt in der bestehenden Modulinstanz.
