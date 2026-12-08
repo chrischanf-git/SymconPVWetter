@@ -1,3 +1,11 @@
+## Neu in Version 1.1.35 – kompakterer Kachelkopf und 10-Tage-MOSMIX-Vorschau
+
+- Der vorherige 36-px-Freiraum am oberen Rand aller sechs Einzelkacheln und der Hauptkachel ist auf **6 px** reduziert. Die „Details“-Schaltfläche der Tagesübersicht wurde passend nach oben verschoben; der normale Rahmenabstand bleibt erhalten.
+- Die **Wetter-Tagesvorschau** zeigt jetzt **zehn Kalendertage** einschließlich heute. Sie verwendet weiterhin den bereits geladenen DWD MOSMIX_L-Cache; **keine zusätzlichen Downloads** und keine Änderung der stündlichen EnergyManager-Schnittstelle.
+- Die Instanzeinstellung `DW_TAGE` hat intern den Standardwert **10**. Bereits gespeicherte Werte **7** werden für die Tagesübersicht automatisch wie 10 behandelt; bestehende Variablen und Objekt-IDs bleiben erhalten.
+- Wenn für einzelne späte Tage keine Prognose verfügbar ist, bleiben diese Tage sichtbar, ihre Werte stehen auf „–“ und es werden **keine Temperaturen oder Wetterzustände erfunden**.
+- Die **separate PV-Ertragsprognose** (bisher sieben Tage) und die 24-Stunden-Wetteransicht bleiben unverändert. Auch Dark/Light-Mode, Diagrammzoom, Wetterarchiv, Live-Update und SEM-JSON bleiben erhalten.
+
 ## Neu in 1.1.34: kompakte Übersicht und sichtbarer Smartphone-Diagrammzoom
 
 Im 7-Tage-Überblick sind Überschrift und „Details“-Schaltfläche horizontal auf einer Höhe. Auf den einzelnen Unterseiten der Hauptkachel steht neben dem Zurück-Pfeil kein zweiter Titel mehr. Die Reihenfolge lautet: **7 Tage · 24 Stunden · Warnungen · PV-Prognose · PV-Ist · Modelle**. Die beiden letzten Kacheln tauschen nur die Plätze, nicht ihre Variablen-IDs oder Inhalte.

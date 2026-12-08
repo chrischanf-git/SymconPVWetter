@@ -393,40 +393,63 @@ private function dwWeather(?float $code, ?float $cloud = null): array
 }
 
 
+/**
+ * Genau aufeinanderfolgende Kalendertage in Europe/Berlin (auch DST-sicher).
+ * Ein Unix-Tag mit +86400 Sekunden waere am Zeitumstellungstag falsch.
+ */
+private function dwWeekCalendarDates(int $fromTs, int $count): array
+{
+    $date = (new \DateTimeImmutable('@' . $fromTs))
+        ->setTimezone(new \DateTimeZone('Europe/Berlin'))
+        ->setTime(0, 0);
+    $dates = [];
+    for ($i = 0; $i < $count; $i++) {
+        $dates[] = $date->modify('+' . $i . ' days')->format('Y-m-d');
+    }
+    return $dates;
+}
+
 private function dwAggregateDay(array $rows, int $days = 0): array
 {
+    // Existing instances may explicitly contain the previous value 7. Upgrade
+    // those automatically, without changing user configuration or object IDs.
     $days = $days > 0 ? $days : (int)$this->setting('DW_TAGE');
-    $localDays = [];
+    if ($days === 7) $days = 10;
+    $days = max(1, min(10, $days));
+    if (!$rows) return []; // Existing empty-data warning remains visible.
     $now = time();
+    $tz = new \DateTimeZone('Europe/Berlin');
+    $localDays = [];
+    foreach ($this->dwWeekCalendarDates($now, $days) as $key) {
+        // Missing hours/days remain visibly missing. We never synthesize
+        // temperatures, rain amounts or weather codes to fill day 8-10.
+        $localDays[$key] = ['day' => $key, 'tmin' => null, 'tmax' => null,
+            'rain' => 0.0, 'rainN' => 0, 'sun' => 0.0, 'sunN' => 0, 'ghi' => 0.0, 'ghiN' => 0,
+            'prob' => null, 'wind' => null, 'wind_dir' => null, 'noon' => null, 'noonDiff' => PHP_INT_MAX];
+    }
     foreach ($rows as $row) {
-        if ($row['ts'] < $now - 3600) continue;
-        $key = date('Y-m-d', $row['ts']);
-        if (!isset($localDays[$key])) {
-            $localDays[$key] = ['day' => $key, 'tmin' => null, 'tmax' => null,
-                'rain' => 0.0, 'rainN' => 0, 'sun' => 0.0, 'sunN' => 0, 'ghi' => 0.0, 'ghiN' => 0,
-                'prob' => null, 'wind' => null, 'wind_dir' => null, 'noon' => null, 'noonDiff' => PHP_INT_MAX];
-        }
+        if (!isset($row['ts']) || !is_numeric($row['ts']) || $row['ts'] < $now - 3600) continue;
+        $key = (new \DateTimeImmutable('@' . (int)$row['ts']))->setTimezone($tz)->format('Y-m-d');
+        if (!isset($localDays[$key])) continue;
         $d = &$localDays[$key];
-        if ($row['temp'] !== null) {
+        if (isset($row['temp']) && is_numeric($row['temp'])) {
             $d['tmin'] = $d['tmin'] === null ? $row['temp'] : min($d['tmin'], $row['temp']);
             $d['tmax'] = $d['tmax'] === null ? $row['temp'] : max($d['tmax'], $row['temp']);
         }
-        if ($row['rain'] !== null) { $d['rain'] += $row['rain']; $d['rainN']++; }
-        if ($row['sun'] !== null) { $d['sun'] += $row['sun']; $d['sunN']++; }
-        if (isset($row['ghi']) && $row['ghi'] !== null) { $d['ghi'] += $row['ghi'] / 1000; $d['ghiN']++; }
-        if ($row['prob'] !== null) $d['prob'] = $d['prob'] === null ? $row['prob'] : max($d['prob'], $row['prob']);
-        if ($row['wind'] !== null && ($d['wind'] === null || $row['wind'] > $d['wind'])) {
-            // Windrichtung gehoert zum Messzeitpunkt der hoechsten Windgeschwindigkeit.
+        if (isset($row['rain']) && is_numeric($row['rain'])) { $d['rain'] += $row['rain']; $d['rainN']++; }
+        if (isset($row['sun']) && is_numeric($row['sun'])) { $d['sun'] += $row['sun']; $d['sunN']++; }
+        if (isset($row['ghi']) && is_numeric($row['ghi'])) { $d['ghi'] += $row['ghi'] / 1000; $d['ghiN']++; }
+        if (isset($row['prob']) && is_numeric($row['prob'])) $d['prob'] = $d['prob'] === null ? $row['prob'] : max($d['prob'], $row['prob']);
+        if (isset($row['wind']) && is_numeric($row['wind']) && ($d['wind'] === null || $row['wind'] > $d['wind'])) {
             $d['wind'] = $row['wind'];
             $d['wind_dir'] = $row['wind_dir'] ?? null;
         }
-        $noonDiff = abs((int)date('H', $row['ts']) - 13);
+        $noonDiff = abs((int)(new \DateTimeImmutable('@' . (int)$row['ts']))->setTimezone($tz)->format('H') - 13);
         if ($noonDiff < $d['noonDiff']) { $d['noonDiff'] = $noonDiff; $d['noon'] = $row; }
         unset($d);
     }
-    return array_slice(array_values($localDays), 0, $days);
+    return array_values($localDays);
 }
-
 
 private function dw24hours(array $rows): array
 {
@@ -1097,15 +1120,14 @@ private function dwCSS(): string
  .dwx-pvr-heading p{font-size:10px}
 }
 
-/* V1.1.32: Top safe area for IP-Symcon tile controls.
-   A real layout spacer (not absolute overlay) preserves original paddings,
-   backgrounds and responsive widths. No external API or rendering changes. */
+/* V1.1.35: Nur noch 6px Freiraum statt 36px – Inhalt direkt am
+   oberen Kachelrand, ohne Symcon-Bedienelemente zu ueberdecken. */
 .dwx::before{
  content:"";
  display:block;
- height:36px;
+ height:6px;
  width:100%;
- flex:0 0 36px;
+ flex:0 0 6px;
  pointer-events:none;
 }
 /* DWD-UI-FIX-V124 chart accessibility styles are injected by sticky_axes.js */
@@ -1663,10 +1685,11 @@ private function dwDailyHtml(array $days, array $warnings, bool $warnOK, int $wa
     string $warnHook = '', string $warnToken = '', bool $hookReady = false, int $widgetId = 0): string
 {
     $title = $this->dwEsc($this->setting('DW_ORT'));
+    $label = (count($days) > 0 ? count($days) : 10) . '-Tage-Vorhersage';
     $headerIcon = $this->dwWeatherSvg('Leicht bewölkt')['svg'];
-    $html=$this->dwCSS() . '<section class="dwx dwx-seven" aria-label="7-Tage-Wettervorhersage '.$title.'">' .
+    $html=$this->dwCSS() . '<section class="dwx dwx-seven" aria-label="'.$label.' '.$title.'">' .
         '<header class="dwx-week-header"><div class="dwx-week-titlebox"><span class="dwx-week-emblem">'.$headerIcon.'</span><div>' .
-        '<h2>7-Tage-Vorhersage</h2><div class="dwx-week-sub">'.$title.' · DWD MOSMIX_L · Tagesübersicht</div></div></div>' .
+        '<h2>'.$label.'</h2><div class="dwx-week-sub">'.$title.' · DWD MOSMIX_L · Tagesübersicht</div></div></div>' .
         '<div class="dwx-week-topinfo"><b>MAX / MIN °C</b>'.count($days).' Tage im Überblick</div></header>' .
         $this->dwDatedNotice($forecastError, $forecastStamp, 'MOSMIX');
     if (!$days) {
@@ -1679,7 +1702,10 @@ private function dwDailyHtml(array $days, array $warnings, bool $warnOK, int $wa
         $span=max(3.0,$high-$low);
         $pad=max(1.3,$span*.10);
         $axisHigh=$high+$pad;$axisLow=$low-$pad;$axisRange=$axisHigh-$axisLow;
-        $today=date('Y-m-d'); $tomorrow=date('Y-m-d',strtotime('+1 day'));
+        $weekTz = new \DateTimeZone('Europe/Berlin');
+        $nowLocal = (new \DateTimeImmutable('now', $weekTz));
+        $today = $nowLocal->format('Y-m-d');
+        $tomorrow = $nowLocal->modify('+1 day')->format('Y-m-d');
         $weekday=['So','Mo','Di','Mi','Do','Fr','Sa'];
         $columnCount=count($days);
         $hourlyUrl = $hookReady ? $this->dwHourlyViewUrl($warnHook, $warnToken) : '';
@@ -1688,7 +1714,13 @@ private function dwDailyHtml(array $days, array $warnings, bool $warnOK, int $wa
         foreach($days as $day){
             $ts=strtotime($day['day'].' 12:00:00');
             $label=$day['day']===$today?'Heute':($day['day']===$tomorrow?'Morgen':$weekday[(int)date('w',$ts)]);
-            [$icon,$description]=$this->dwWeather($day['noon']['ww']??null,$day['noon']['cloud']??null);
+            $hasAnyDayData = ($day['noon'] ?? null) !== null;
+            [$icon,$description]=$hasAnyDayData
+                ? $this->dwWeather($day['noon']['ww']??null,$day['noon']['cloud']??null)
+                : ['', 'Keine Prognosedaten'];
+            $weatherIcon = $hasAnyDayData
+                ? $this->dwWeekIcon($description)
+                : '<span class="dwx-week-icon is-missing" role="img" aria-label="Keine Prognosedaten">–</span>';
             $max=is_numeric($day['tmax']??null)?(float)$day['tmax']:null;
             $min=is_numeric($day['tmin']??null)?(float)$day['tmin']:null;
             $temps='<span class="dwx-week-missing">–</span>';
@@ -1728,13 +1760,16 @@ private function dwDailyHtml(array $days, array $warnings, bool $warnOK, int $wa
                 '<div class="dwx-week-temp-area">'.$temps.'</div>' .
                 '<div class="dwx-week-rainrisk" title="Maximale stündliche Regenwahrscheinlichkeit"><strong class="dwx-week-num">'.$rainProb.'</strong><small class="dwx-week-unit">%</small></div>' .
                 '<div class="dwx-week-rainamount" title="Prognostizierte Niederschlagsmenge"><strong class="dwx-week-num">'.$rainQty.'</strong><small class="dwx-week-unit">mm</small></div>' .
-                $this->dwWeekIcon($description) .
+                $weatherIcon .
                 '<div class="dwx-week-value" title="Sonnenscheindauer"><span class="dwx-week-miniicon">☀</span><strong class="dwx-week-num">'.$sunHours.'</strong><small class="dwx-week-unit">h</small></div>' .
                 '<div class="dwx-week-value" title="Maximale Windgeschwindigkeit und Richtung">'.$windHtml.'</div>' .
                 '<div class="dwx-week-ghi" title="Globalstrahlung horizontal (GHI)"><span class="dwx-week-unit">GHI</span><b class="dwx-week-num">'.$ghi.'</b><small class="dwx-week-unit">kWh/m²</small></div>' .
                 '<div class="dwx-week-date"><strong>'.$this->dwEsc($label).'</strong><small>'.date('d.m.',$ts).'</small></div></'.$dayTag.'>';
         }
         $html.='</div></div><div class="dwx-week-mobilecue">← Für weitere Tage seitlich wischen →</div>';
+        if (count(array_filter($days, static fn($d) => ($d['noon'] ?? null) === null)) > 0) {
+            $html.='<div class="dwx-week-explain">– = Für diesen Tag liegen derzeit keine vollständigen MOSMIX-Prognosedaten vor.</div>';
+        }
     }
     $html.='<div class="dwx-week-footer">' .
         $this->dwForecastWarningButton($warnings,$warnOK,$warnStamp,$warnHook,$warnToken,'dwx_warn7_'.$widgetId,$hookReady) .

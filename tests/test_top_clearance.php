@@ -16,14 +16,14 @@ foreach ($idents as $ident) {
     $variable = $mod->GetIDForIdent($ident);
     $html = (string)GetValue($variable);
     checkClearance(str_contains($html, '.dwx::before') &&
-        str_contains($html, 'height:36px'), $ident.' has a 36px safe strip');
+        str_contains($html, 'height:6px'), $ident.' has a 6px top inset');
     checkClearance(str_contains($html, '<section class="dwx'), $ident.' uses a weather tile root');
 }
 $master = $mod->GetVisualizationTile();
 checkClearance(str_contains($master, '.dwm::before') &&
-    str_contains($master, 'height:36px'), 'Main instance reserves 36px at its top');
+    str_contains($master, 'height:6px'), 'Main instance has a compact 6px inset');
 checkClearance(str_contains($master, '.dwm-content>.dwx::before{display:none!important}'),
-    'Subpage cannot double the top clearance');
+    'Subpage has no duplicated spacer');
 checkClearance(substr_count($master, 'data-key="') === 0 || str_contains($master,'"items"'),
     'Main payload is still present');
 checkClearance(str_contains((string)GetValue($mod->GetIDForIdent('DWD_SEM_WEATHER_HOURLY_JSON')), 'hours') ||

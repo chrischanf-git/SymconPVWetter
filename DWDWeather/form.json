@@ -416,7 +416,7 @@
         {
           "type": "NumberSpinner",
           "name": "DW_TAGE",
-          "caption": "7-Tage-Kachel: Tage (0 = interner Standard)",
+          "caption": "10-Tage-Vorhersage: Tage (0/alter Wert 7 = 10)",
           "minimum": 0,
           "maximum": 10
         },

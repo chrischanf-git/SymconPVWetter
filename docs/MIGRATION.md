@@ -1,3 +1,7 @@
+## Update 1.1.34 → 1.1.35
+
+Das Repository aktualisieren und die bestehende SymconPVWetter-Instanz beibehalten. Die Tagesübersicht heißt nun **10-Tage-Vorhersage** und zeigt zehn Kalendertage ab heute. Intern gilt für `DW_TAGE=0` und eine vor Version 1.1.35 gespeicherte `7` automatisch der neue Umfang von zehn Tagen. Die Ident `DWD_KACHEL_7T` bleibt aus Kompatibilitätsgründen **unverändert**, ebenso EnergyManager- und PV-Schnittstellen. Keine neuen Variablen und kein Zurücksetzen gespeicherter Archivdaten. Die obere Freifläche wird auf sechs Pixel reduziert.
+
 ## Update von 1.1.33 auf 1.1.34
 
 Reines Layout-/Zoom-Update der vorhandenen sechs Kacheln. Eine bestehende Modulinstanz beibehalten, GitHub-Dateien aktualisieren und die Modulbibliothek neu laden. Keine neuen Einstellungen, keine neuen IDs, keine Änderungen an Live-PV, Wetter-Archiv, EnergyManager-Schnittstelle oder den gespeicherten Prognosewerten. Titel „PV-Ist“ und „Modelle“ tauschen ihre Navigation-/Übersichtspositionen.

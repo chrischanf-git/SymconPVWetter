@@ -26,6 +26,7 @@ jobs:
           php tests/test_visualization_transport.php
           php tests/test_location.php
           php tests/test_week_layout.php
+          php tests/test_ten_day_forecast.php
           php tests/test_hourly_layout.php
           php tests/test_warning_layout.php
           php tests/test_pv_layout.php

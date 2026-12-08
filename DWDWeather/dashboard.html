@@ -46,7 +46,7 @@ button:focus-visible{outline:2px solid #f3c976;outline-offset:3px}
 /* Vollbreite 7-Tage-Ansicht: dieselben Daten/Renderer wie die Einzelkachel. */
 .dwm-week-feature{grid-column:span 12;border:1px solid #30343b;border-radius:10px;background:#15181b;position:relative;min-width:0;overflow:hidden}
 .dwm-week-feature .dwm-week-embed>.dwx{border:0!important;border-radius:0!important;background:transparent!important}
-.dwm-week-feature .dwm-week-open{position:absolute;right:15px;top:55px;z-index:2;color:#f3d08a;border:1px solid #514833;border-radius:6px;background:#29251d;padding:7px 11px;font-size:11px;cursor:pointer}
+.dwm-week-feature .dwm-week-open{position:absolute;right:15px;top:25px;z-index:2;color:#f3d08a;border:1px solid #514833;border-radius:6px;background:#29251d;padding:7px 11px;font-size:11px;cursor:pointer}
 .dwm-week-feature .dwm-week-open:hover{background:#3a3222}
 .dwm-week-feature .dwx-week-topinfo{display:none}
 .dwm-week-feature .dwx-week-header{padding-right:90px}
@@ -133,7 +133,7 @@ button:focus-visible{outline:2px solid #f3c976;outline-offset:3px}
  .dwm-card{display:flex!important;flex-direction:column!important;min-height:104px!important;height:auto!important;padding:10px 12px!important;gap:6px!important}
  .dwm-card.dwm-warning-card{min-height:94px!important}
  .dwm-spark{height:34px}
- .dwm-week-feature .dwm-week-open{right:7px;top:51px;padding:5px 7px;font-size:10px}
+ .dwm-week-feature .dwm-week-open{right:7px;top:21px;padding:5px 7px;font-size:10px}
  .dwm-week-feature .dwx-week-header{padding-right:70px}
  .dwm-detailnav{margin:1px 0 5px;gap:7px}
  .dwm-detailtitle{font-size:14px}
@@ -175,17 +175,16 @@ button:focus-visible{outline:2px solid #f3c976;outline-offset:3px}
   }
 }
 
-/* V1.1.32: One button-high reserved strip at the very top of the
-   main instance. This stays empty on overview AND on every detail page. */
+/* V1.1.35: Only 6px remaining at the top. Previous 36px was excessive. */
 .dwm::before{
  content:"";
  display:block;
- height:36px;
+ height:6px;
  width:100%;
  pointer-events:none;
 }
 /* The surrounding main tile already has its safe area. Avoid another
-   36px gap below its navigation when an individual view is selected. */
+   additional gap below its navigation when an individual view is selected. */
 .dwm-content>.dwx::before{display:none!important}
 </style>
 <style id="dwm-instance-theme">__DWD_THEME_CSS__</style>

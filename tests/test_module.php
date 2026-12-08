@@ -58,19 +58,19 @@ must($mod->status===102,'Modul nach vollstaendiger Eingabe aktiv');
 // 0 in erweiterten Eingaben wird erst intern zu sicheren Betriebswerten.
 $setting = new ReflectionMethod($mod, 'setting');
 must($setting->invoke($mod,'DW_HTTP_TIMEOUT_S')===20,'Ohne Technikvorgabe: HTTP-Timeout 20s intern');
-must($setting->invoke($mod,'DW_TAGE')===7,'Ohne Technikvorgabe: Sieben Tage intern');
+must($setting->invoke($mod,'DW_TAGE')===10,'Ohne Technikvorgabe: Zehn Tage intern');
 must($setting->invoke($mod,'DW_PV_MESSINTERVALL_MIN')===5,'Ohne Technikvorgabe: PV-Intervall intern');
 
 must(count($mod->hooks)===1,'Eindeutiger Hook');
 must(count($mod->timers)===7,'Sieben Module-Timer inklusive PV-Live-Einmal-Timer');
-must($mod->GetIDForIdent('DWD_KACHEL_7T')>0,'7-Tage-HTML-Variable erstellt');
+must($mod->GetIDForIdent('DWD_KACHEL_7T')>0,'10-Tage-HTML-Variable erstellt (legacy ident retained)');
 must($mod->GetIDForIdent('DWD_KACHEL_WARN')>0,'Warnungskachel erstellt');
 must(IPS_GetObjectIDByIdent('DWD_KACHEL_PV_LEISTUNG_24H',9001)===false,'Keine doppelte PV-Leistungs-HTML-Kachel in neuen Instanzen');
 $dashboard=$mod->GetVisualizationTile();
 must(str_contains($dashboard,'dwm-overview'),'Interaktive Hauptkachel vorhanden');
 must(str_contains($dashboard,'function handleMessage(message)'),'Live-Nachrichten via HTML-SDK');
 must(str_contains($dashboard,'DashboardRefresh'),'Manuelle Dashboard-Aktion nur via HTML-SDK');
-must(str_contains($dashboard,'7-Tage-Wetter'),'7 Tage als Waehleintrag');
+must(str_contains($dashboard,'10-Tage-Wetter'),'10 Tage als Waehleintrag');
 foreach (['DWD_KACHEL_7T','DWD_KACHEL_24H','DWD_KACHEL_WARN','DWD_KACHEL_PV','DWD_KACHEL_MODELLE','DWD_KACHEL_PV_IST'] as $ident) {
     must($mod->GetIDForIdent($ident)>0,'Einzelkachel bleibt erhalten: '.$ident);
 }

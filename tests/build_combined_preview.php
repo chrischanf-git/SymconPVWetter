@@ -41,7 +41,7 @@ $doc=$head.'<main class="preview"><div class="preview-info"><span>PV-Prognose �
 file_put_contents(__DIR__.'/../../DWD_PV_Kombiniert_V1_1_18_Vorschau.html',$doc);
 $master=file_get_contents(__DIR__.'/../DWDWeather/dashboard.html');
 $items=[
- ['key'=>'week','title'=>'7-Tage-Wetter','shortTitle'=>'7 Tage','icon'=>'☀','metric'=>'3','unit'=>'°C','description'=>'Wetter nach Tagen','footer'=>'MOSMIX','html'=>'<div class="dwx">Beispieldaten zur 7-Tage-Vorhersage</div>'],
+ ['key'=>'week','title'=>'10-Tage-Wetter','shortTitle'=>'10 Tage','icon'=>'☀','metric'=>'3','unit'=>'°C','description'=>'Wetter nach Tagen','footer'=>'MOSMIX','html'=>'<div class="dwx">Beispieldaten zur 10-Tage-Vorhersage</div>'],
  ['key'=>'hour','title'=>'24-Stunden-Wetter','shortTitle'=>'24 Stunden','icon'=>'◷','metric'=>'3','unit'=>'°C','description'=>'Stundenprognose','footer'=>'DWD','html'=>'<div class="dwx">Stundenprognose</div>'],
  ['key'=>'warnings','title'=>'Wetterwarnungen','shortTitle'=>'Warnungen','icon'=>'!','metric'=>'Warnungsfrei','unit'=>'','description'=>'Aktueller Status','footer'=>'DWD','html'=>'<div class="dwx">Keine aktiven Warnungen in dieser Vorschau</div>'],
  ['key'=>'pv','title'=>'PV-Prognose · Ertrag & Leistung','shortTitle'=>'PV-Prognose','icon'=>'☼','metric'=>number_format((float)$summary['rolling_24h_kwh'],1,',','.'),'unit'=>'kWh nächste 24 h','description'=>'22,5 kWp · nächste volle Stunde '.number_format($summary['next_full_hour_mean_w'],0,',','.').' W','footer'=>'Ertrag & Leistung · 7 Tage / 24 h','spark'=>array_slice(array_column($series,'forecast_power_w'),1,24),'html'=>$html],

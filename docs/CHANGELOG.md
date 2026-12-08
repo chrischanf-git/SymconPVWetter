@@ -1,3 +1,10 @@
+## 1.1.35 (08.12.2026) – Kachelinhalte weiter nach oben, Wetterübersicht auf 10 Tage
+
+- Oberes Abstandsband der Hauptkachel und aller sechs Einzelkacheln von 36 px auf 6 px verkleinert; die „Details“-Schaltfläche entsprechend nach oben gesetzt.
+- MOSMIX-Wetter-Tagesübersicht auf 10 aufeinanderfolgende Berliner Kalendertage erweitert, bestehende `DW_TAGE=7` automatisch interpretiert als 10.
+- Echte MOSMIX-Prognosewerte über den vorhandenen Cache. Fehlende Tages-/Stundenwerte sichtbar als Strich (kein Wetterwert erfunden). Kalenderfolge DST-sicher erstellt.
+- Unverändert: PV-Ertragsprognose, EnergyManager-Stunden-JSON, Wetterarchiv, sechs aktive Kacheln/Idents, Live-Messwerte und Zoom.
+
 ## 1.1.34 (08.12.2026) – Kachelnavigation und Zoom im sichtbaren Smartphone-Bereich
 
 - 7-Tage-Kachel: „Details“ sitzt auf derselben Höhe wie der Titel „7-Tage-Vorhersage“. Der 36-px-Sicherheitsabstand am oberen Kachelrand bleibt erhalten.

@@ -24,7 +24,7 @@ class DWDWeather extends IPSModuleStrict
     // 0 in den erweiterten Feldern bedeutet: keine individuelle Vorgabe.
     // Die Betriebswerte gelten intern, ohne die Instanzkonfiguration vorzubelegen.
     private const INTERNAL_DEFAULTS = [
-        'DW_TAGE' => 7,
+        'DW_TAGE' => 10,
         'DW_STUNDEN' => 24,
         'DW_MANUELL_MIN_ABSTAND_S' => 90,
         'DW_HTTP_TIMEOUT_S' => 20,
@@ -542,7 +542,7 @@ class DWDWeather extends IPSModuleStrict
     {
         $categoryID = $this->InstanceID;
         // Die Anzeigen werden als echte Instanz-Statusvariablen angelegt.
-        $vDaily     = $this->dwVar($categoryID, 'DWD_KACHEL_7T', '01 · Wettervorhersage (7 Tage)', 3, true);
+        $vDaily     = $this->dwVar($categoryID, 'DWD_KACHEL_7T', '01 · Wettervorhersage (10 Tage)', 3, true);
         $vHourly    = $this->dwVar($categoryID, 'DWD_KACHEL_24H', '02 · Wetterdiagramme (24 Stunden)', 3, true);
         $vWarning   = $this->dwVar($categoryID, 'DWD_KACHEL_WARN', '03 · Wetterwarnungen', 3, true);
         $vPvTile    = $this->dwVar($categoryID, 'DWD_KACHEL_PV', '04 · PV-Prognose (Ertrag & Leistung)', 3, true);
@@ -1657,10 +1657,10 @@ class DWDWeather extends IPSModuleStrict
         }
         $liveValues = $this->dwPvLivePresentation($this->dwPvLiveValues());
         $items = [
-            ['key'=>'week','title'=>'7-Tage-Wetter','shortTitle'=>'7 Tage','icon'=>'☀',
+            ['key'=>'week','title'=>'10-Tage-Wetter','shortTitle'=>'10 Tage','icon'=>'☀',
                 'metric'=>$mosValid ? $reading($this->dashboardValue('DWD_TEMP_1H'),1) : '–',
                 'unit'=>'°C nächste Stunde','description'=>'Wetterlage, Temperaturen und Tageswerte',
-                'footer'=>'7 Tage · DWD MOSMIX','spark'=>$mosValid ? $tempSpark : [],
+                'footer'=>'10 Tage · DWD MOSMIX','spark'=>$mosValid ? $tempSpark : [],
                 'ident'=>'DWD_KACHEL_7T'],
             ['key'=>'hour','title'=>'24-Stunden-Wetter','shortTitle'=>'24 Stunden','icon'=>'◷',
                 'metric'=>$mosValid ? $reading($this->dashboardValue('DWD_REGEN_24H'),1) : '–',

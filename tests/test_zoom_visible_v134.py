@@ -18,17 +18,17 @@ with sync_playwright() as pw:
         errors=[]
         page.on('pageerror',lambda e: errors.append(str(e)))
         page.set_content(html,wait_until='load')
-        # Heading aligns with the button; 36px top clearance remains intact.
+        # Heading aligns with the button; compact 6px clearance is maintained.
         title=page.locator('.dwx-week-header h2').bounding_box()
         details=page.locator('.dwm-week-open').bounding_box()
         assert abs(details['y']-title['y']) <= 2,(w,details,title)
         if w==390:
-            page.screenshot(path=str(out/'DWDWeather_v1.1.34_Uebersicht_390px.png'),full_page=False)
+            page.screenshot(path=str(out/'DWDWeather_v1.1.35_Uebersicht_390px.png'),full_page=False)
         if w==1160:
-            page.screenshot(path=str(out/'DWDWeather_v1.1.34_Uebersicht_1160px.png'),full_page=False)
+            page.screenshot(path=str(out/'DWDWeather_v1.1.35_Uebersicht_1160px.png'),full_page=False)
         page.evaluate("choose('models')")
         assert not page.locator('#dwm-detailtitle').is_visible(), 'duplicate title still showing'
-        assert page.locator('.dwm-tab').all_text_contents() == ['7 Tage','24 Stunden','Warnungen','PV-Prognose','PV-Ist','Modelle']
+        assert page.locator('.dwm-tab').all_text_contents() == ['10 Tage','24 Stunden','Warnungen','PV-Prognose','PV-Ist','Modelle']
         # Swap applies to overview as well, not only the tabs.
         page.evaluate('choose(null)')
         assert page.locator('.dwm-card').evaluate_all('(nodes)=>nodes.map(n=>n.dataset.key)')==['hour','warnings','pv','reality','models']
@@ -85,7 +85,7 @@ with sync_playwright() as pw:
         assert page.evaluate('scrollY')==before,'Zoom unexpectedly scrolled the host'
         assert frame.locator('.dwd-zoom-close').is_visible()
         if not sandboxed:
-            page.screenshot(path=str(out/'DWDWeather_v1.1.34_Zoom_Smartphone_390x667.png'),full_page=False)
+            page.screenshot(path=str(out/'DWDWeather_v1.1.35_Zoom_Smartphone_390x667.png'),full_page=False)
             # Scroll the host with an open zoom; still should remain in view.
             page.evaluate('window.scrollTo(0,1150)')
             page.wait_for_timeout(350)
