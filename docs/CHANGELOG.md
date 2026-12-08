@@ -1,3 +1,12 @@
+## 1.1.34 (08.12.2026) – Kachelnavigation und Zoom im sichtbaren Smartphone-Bereich
+
+- 7-Tage-Kachel: „Details“ sitzt auf derselben Höhe wie der Titel „7-Tage-Vorhersage“. Der 36-px-Sicherheitsabstand am oberen Kachelrand bleibt erhalten.
+- Im Detailbereich der Hauptkachel entfällt die doppelte sichtbare Titelzeile unmittelbar neben der Zurück-Schaltfläche. Die Zurück-Navigation und die Überschrift innerhalb der ausgewählten Kachel bleiben erhalten.
+- Die Plätze von „PV-Ist“ und „Modelle“ werden in Navigation und Übersicht getauscht. Keine Änderung der zugrunde liegenden Symcon-Variablen oder Daten.
+- Diagramm-Zoom: sichtbaren Ausschnitt bei eingebetteten, wesentlich höheren HTML-SDK-Kacheln ermitteln und Modal darin zentrieren (anstatt in der gesamten Höhe der eingebetteten Seite). Für gekapselte/cross-origin HTML-Frames dient der Antippunkt und die Bildschirmhöhe als Fallback.
+- Zoom bleibt auf die sichtbare Höhe beschränkt; Diagrammskalen, Messpunktauswahl, Schließen per ×/Esc sowie die 3-fache Vergrößerung mit Smartphone-Begrenzung bleiben bestehen.
+- Keine Änderungen an EnergieManager-JSON, PV- und Wettervorhersagen, Archiven, Live-Update, 6 Kachel-IDs oder Designkonfiguration.
+
 ## 1.1.33 – Diagramm-Zoom auf 3-fache Originalhöhe begrenzt (08.12.2026)
 
 - Diagramme werden in der Vergrößerung nur noch **ungefähr dreimal so hoch wie ihre normale Darstellung** gerendert, nicht mehr auf nahezu vollständige Bildschirmhöhe gestreckt.

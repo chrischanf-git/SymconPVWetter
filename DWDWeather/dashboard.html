@@ -46,7 +46,7 @@ button:focus-visible{outline:2px solid #f3c976;outline-offset:3px}
 /* Vollbreite 7-Tage-Ansicht: dieselben Daten/Renderer wie die Einzelkachel. */
 .dwm-week-feature{grid-column:span 12;border:1px solid #30343b;border-radius:10px;background:#15181b;position:relative;min-width:0;overflow:hidden}
 .dwm-week-feature .dwm-week-embed>.dwx{border:0!important;border-radius:0!important;background:transparent!important}
-.dwm-week-feature .dwm-week-open{position:absolute;right:15px;top:16px;z-index:2;color:#f3d08a;border:1px solid #514833;border-radius:6px;background:#29251d;padding:7px 11px;font-size:11px;cursor:pointer}
+.dwm-week-feature .dwm-week-open{position:absolute;right:15px;top:55px;z-index:2;color:#f3d08a;border:1px solid #514833;border-radius:6px;background:#29251d;padding:7px 11px;font-size:11px;cursor:pointer}
 .dwm-week-feature .dwm-week-open:hover{background:#3a3222}
 .dwm-week-feature .dwx-week-topinfo{display:none}
 .dwm-week-feature .dwx-week-header{padding-right:90px}
@@ -66,6 +66,7 @@ button:focus-visible{outline:2px solid #f3c976;outline-offset:3px}
 .dwm-back{border:1px solid #393d45;border-radius:6px;background:#1e2227;padding:8px 12px;font-size:12px;cursor:pointer}
 .dwm-back:hover{background:#30333a}
 .dwm-detailtitle{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.dwm-detailtitle[hidden]{display:none!important}
 .dwm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 16px}
 .dwm-tab{background:#1d2025;border:1px solid #343941;padding:7px 10px;border-radius:5px;font-size:11px;cursor:pointer}
 .dwm-tab:hover{background:#2a3036}
@@ -132,7 +133,7 @@ button:focus-visible{outline:2px solid #f3c976;outline-offset:3px}
  .dwm-card{display:flex!important;flex-direction:column!important;min-height:104px!important;height:auto!important;padding:10px 12px!important;gap:6px!important}
  .dwm-card.dwm-warning-card{min-height:94px!important}
  .dwm-spark{height:34px}
- .dwm-week-feature .dwm-week-open{right:7px;top:7px;padding:5px 7px;font-size:10px}
+ .dwm-week-feature .dwm-week-open{right:7px;top:51px;padding:5px 7px;font-size:10px}
  .dwm-week-feature .dwx-week-header{padding-right:70px}
  .dwm-detailnav{margin:1px 0 5px;gap:7px}
  .dwm-detailtitle{font-size:14px}
@@ -198,7 +199,7 @@ button:focus-visible{outline:2px solid #f3c976;outline-offset:3px}
   <div class="dwm-alert" id="dwm-alert" role="status"></div>
   <section id="dwm-overview" class="dwm-overview" aria-label="Übersicht der Wetterkacheln"></section>
   <section id="dwm-detail" class="dwm-detail" aria-label="Ausgewählte Wetterkachel">
-    <div class="dwm-detailnav"><button class="dwm-back" id="dwm-back" type="button" title="Zur Übersicht" aria-label="Zur Übersicht">←</button><span class="dwm-detailtitle" id="dwm-detailtitle"></span></div>
+    <div class="dwm-detailnav"><button class="dwm-back" id="dwm-back" type="button" title="Zur Übersicht" aria-label="Zur Übersicht">←</button><span class="dwm-detailtitle" id="dwm-detailtitle" hidden aria-hidden="true"></span></div>
     <nav class="dwm-tabs" id="dwm-tabs" aria-label="Kachel wechseln"></nav>
     <div class="dwm-content" id="dwm-content"></div>
   </section>
@@ -261,7 +262,7 @@ function choose(key){
    selectedKey=null;$('dwm-overview').classList.remove('hidden');$('dwm-detail').classList.remove('active');return;
  }
  selectedKey=key;const item=dashboardState.items.find(i=>i.key===key);
- $('dwm-overview').classList.add('hidden');$('dwm-detail').classList.add('active');$('dwm-detailtitle').textContent=item.title;renderTabs();
+ $('dwm-overview').classList.add('hidden');$('dwm-detail').classList.add('active');$('dwm-detail').setAttribute('aria-label',item.title);$('dwm-detailtitle').textContent=item.title;renderTabs();
  const pane=$('dwm-content');if(item.html){pane.innerHTML=item.html;}else{pane.replaceChildren(element('div','dwm-empty','Für diese Kachel sind noch keine Daten verfügbar.'));}
  paintPvLive(pane);
 }
@@ -519,7 +520,7 @@ $('dwm-quality').addEventListener('keydown',e=>{
  css.textContent=`
  .dwx-chart-scroll,.dwx-mc-scroll,.dwx-hours-canvas,.dwx-pvf-bars{cursor:zoom-in}
  .dwx-chart-scroll:focus-visible,.dwx-mc-scroll:focus-visible,.dwx-hours-canvas:focus-visible,.dwx-pvf-bars:focus-visible{outline:2px solid #f0c77e;outline-offset:3px}
- .dwd-zoom{border:1px solid #555c65;border-radius:10px;background:#12161a;color:#eff1f5;padding:0;width:min(96vw,1600px);max-width:96vw;height:auto;max-height:calc(100dvh - 32px);box-sizing:border-box;overflow:hidden;box-shadow:0 20px 70px #000b}
+ .dwd-zoom{position:fixed;inset:auto;top:0;left:50%;right:auto;bottom:auto;margin:0;transform:translateX(-50%);border:1px solid #555c65;border-radius:10px;background:#12161a;color:#eff1f5;padding:0;width:min(96vw,1600px);max-width:96vw;height:auto;max-height:calc(100dvh - 32px);box-sizing:border-box;overflow:hidden;box-shadow:0 20px 70px #000b}
  .dwd-zoom[open]{display:flex;flex-direction:column}
  .dwd-zoom::backdrop{background:rgba(0,0,0,.84)}
  .dwd-zoom-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;position:relative;z-index:11;background:#191e23;border-bottom:1px solid #3c4650;padding:7px 12px;min-height:43px}
@@ -555,6 +556,68 @@ $('dwm-quality').addEventListener('keydown',e=>{
  // never let the diagram need vertical scrolling. The values above may use their
  // own small scroll area if many data series are selected.
  let sizing=false;
+ /**
+  * Limit the zoom to what is ACTUALLY visible of our browsing context.
+  * In Symcon, the HTML iframe can be thousands of px tall while only a
+  * smartphone-sized portion is visible in the host app. A normal modal would
+  * be centered in the entire iframe and could sit below the phone screen.
+  * Same-origin parent: measure the intersection of iframe and parent viewport.
+  * Isolated iframe: use the screen height and the user's tap position.
+  */
+ function visibleZoomBounds(){
+   const vv=window.visualViewport;
+   let top=vv?.offsetTop||0,left=vv?.offsetLeft||0;
+   let height=vv?.height||window.innerHeight;
+   let width=vv?.width||window.innerWidth;
+   try{
+     if(window.parent!==window && window.frameElement){
+       const frame=window.frameElement;
+       const frameRect=frame.getBoundingClientRect();
+       const parentView=window.parent.visualViewport;
+       const parentTop=parentView?.offsetTop||0;
+       const parentLeft=parentView?.offsetLeft||0;
+       const parentHeight=parentView?.height||window.parent.innerHeight;
+       const parentWidth=parentView?.width||window.parent.innerWidth;
+       const scaleX=frameRect.width/Math.max(1,frame.clientWidth);
+       const scaleY=frameRect.height/Math.max(1,frame.clientHeight);
+       const minX=Math.max(left,(parentLeft-frameRect.left)/scaleX);
+       const maxX=Math.min(left+width,(parentLeft+parentWidth-frameRect.left)/scaleX);
+       const minY=Math.max(top,(parentTop-frameRect.top)/scaleY);
+       const maxY=Math.min(top+height,(parentTop+parentHeight-frameRect.top)/scaleY);
+       if(maxY-minY>=180 && maxX-minX>=180){
+         top=minY;height=maxY-minY;left=minX;width=maxX-minX;
+       }
+     }
+   }catch(_ignored){/* Cross-origin or sandboxed iframe; fall back below. */}
+   // With a sandboxed iframe no parent coordinates are accessible. If its
+   // viewport exceeds the device screen, center the zoom around the tap.
+   const screenHeight=window.screen?.availHeight||window.screen?.height||height;
+   const screenWidth=window.screen?.availWidth||window.screen?.width||width;
+   if(height>screenHeight+64 && screenHeight>=180){
+     const visible=Math.min(height,screenHeight);
+     const anchor=Number(dialog?.dataset.dwdAnchorY);
+     const center=Number.isFinite(anchor) && anchor>0?anchor:top+height/2;
+     top=Math.max(top,Math.min(top+height-visible,center-visible/2));
+     height=visible;
+   }
+   if(width>screenWidth+64 && screenWidth>=180){
+     const visible=Math.min(width,screenWidth);
+     const anchor=Number(dialog?.dataset.dwdAnchorX);
+     const center=Number.isFinite(anchor) && anchor>0?anchor:left+width/2;
+     left=Math.max(left,Math.min(left+width-visible,center-visible/2));
+     width=visible;
+   }
+   return {top,left,width:Math.max(180,width),height:Math.max(180,height)};
+ }
+ function placeZoom(view){
+   if(!dialog?.open)return;
+   const box=dialog.getBoundingClientRect();
+   const centerX=view.left+view.width/2;
+   const y=view.top+Math.max(3,(view.height-box.height)/2);
+   dialog.style.left=Math.round(centerX)+'px';
+   dialog.style.top=Math.round(y)+'px';
+   dialog.style.transform='translateX(-50%)';
+ }
  function scheduleZoomSize(){
    if(sizing)return;
    sizing=true;
@@ -572,8 +635,11 @@ $('dwm-quality').addEventListener('keydown',e=>{
    const paddingY=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0);
    const helpCSS=getComputedStyle(help);
    const helpMargins=(parseFloat(helpCSS.marginTop)||0)+(parseFloat(helpCSS.marginBottom)||0);
-   const viewport=window.visualViewport?.height||window.innerHeight;
+   const view=visibleZoomBounds();
+   const viewport=view.height;
    const edge=window.matchMedia('(max-width:600px)').matches?12:32;
+   dialog.style.maxHeight=Math.floor(Math.max(180,viewport-edge))+'px';
+   dialog.style.maxWidth=Math.floor(Math.max(180,view.width-8))+'px';
    const remaining=Math.max(100,Math.floor(viewport-edge-
      head.getBoundingClientRect().height-reading.getBoundingClientRect().height-
      help.getBoundingClientRect().height-helpMargins-paddingY-10));
@@ -607,6 +673,7 @@ $('dwm-quality').addEventListener('keydown',e=>{
      reading.getBoundingClientRect().height+contentHeight+2);
    if(Math.abs(dialog.getBoundingClientRect().height-dialogHeight)>1)
      dialog.style.height=dialogHeight+'px';
+   placeZoom(view);
    if(typeof window.DWDRefreshStickyAxes==='function')window.DWDRefreshStickyAxes();
  }
  function getWrap(el){
@@ -729,8 +796,16 @@ $('dwm-quality').addEventListener('keydown',e=>{
    output.append(label,values);
    scheduleZoomSize();
  }
- function show(wrap,originalHit){
+ function show(wrap,originalHit,anchorY,anchorX){
    const zoom=ensureDialog(),box=zoom.querySelector('.dwd-zoom-chart');
+   const rect=wrap.getBoundingClientRect();
+   zoom.dataset.dwdAnchorY=String(Number.isFinite(anchorY)?anchorY:rect.top+rect.height/2);
+   zoom.dataset.dwdAnchorX=String(Number.isFinite(anchorX)?anchorX:rect.left+rect.width/2);
+   const visible=visibleZoomBounds();
+   // Pre-place before showModal() to avoid a frame centered far below the tap.
+   zoom.style.top=Math.round(visible.top+6)+'px';
+   zoom.style.left=Math.round(visible.left+visible.width/2)+'px';
+
    zoom.querySelector('.dwd-zoom-title').textContent=getTitle(wrap);
    box.replaceChildren();
    // Clone only the graphical part; never clone the fixed-axis overlay.
@@ -768,6 +843,20 @@ $('dwm-quality').addEventListener('keydown',e=>{
    }
  }
  window.addEventListener('resize',scheduleZoomSize);
+ if(window.visualViewport){
+   window.visualViewport.addEventListener('resize',scheduleZoomSize);
+   window.visualViewport.addEventListener('scroll',scheduleZoomSize);
+ }
+ // An ordinary Symcon web tile can scroll in its parent while the iframe
+ // itself remains the same size. Re-center whenever that host scrolls.
+ try{
+   if(window.parent!==window && window.frameElement){
+     window.parent.addEventListener('scroll',scheduleZoomSize,true);
+     window.parent.document.addEventListener('scroll',scheduleZoomSize,true);
+     window.parent.visualViewport?.addEventListener('scroll',scheduleZoomSize);
+     window.parent.visualViewport?.addEventListener('resize',scheduleZoomSize);
+   }
+ }catch(_ignored){/* No host access in a cross-origin HTML box. */}
  document.addEventListener('pointerdown',e=>{if(e.isPrimary){const w=getWrap(e.target);down=w?{x:e.clientX,y:e.clientY,wrap:w}:null}},true);
  document.addEventListener('click',e=>{
    if(e.target.closest?.('.dwd-zoom'))return;
@@ -776,7 +865,7 @@ $('dwm-quality').addEventListener('keydown',e=>{
    if(down&&down.wrap===wrap&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>12)return;
    // On the first tap open the large chart and show the selected value immediately.
    const original=nearestPoint(wrap,e.clientX,e.clientY,e.target);
-   show(wrap,original);
+   show(wrap,original,e.clientY,e.clientX);
  },true);
  document.addEventListener('keydown',e=>{
    if(e.key!=='Enter'&&e.key!==' ')return;

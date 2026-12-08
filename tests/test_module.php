@@ -142,7 +142,7 @@ must(str_contains($combined,'dwx-pvcp-chart') && str_contains($combined,'dwx-pvf
 must(str_contains($combined,'Stundenwerte, Kurzfrist-Ertrag') && str_contains($combined,'PV-Lernfaktor'),'Stundentabelle und Lernwert weiter abrufbar');
 must(substr_count($combined,'<td class="dwx-solar">')===24,'24 Werte im Detail integriert');
 $keys=array_column($payload['items'],'key');
-must($keys===['week','hour','warnings','pv','models','reality'],'Reihenfolge der sechs Kacheln stabil');
+must($keys===['week','hour','warnings','pv','reality','models'],'PV-Ist und Modelle tauschen die Plaetze');
 must(str_contains($mod->GetVisualizationTile(),'Niederdorf / Erzgebirge'),'Hauptkachel initialisiert mit Live-Ort');
 try {$mod->RequestAction('foo', true); throw new RuntimeException('Ungültige Aktion wurde angenommen');}
 catch (InvalidArgumentException $e) {must(str_contains($e->getMessage(),'Unbekannte'),'Unbekannte Dashboard-Aktion abgewiesen');}

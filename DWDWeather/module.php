@@ -1679,15 +1679,15 @@ class DWDWeather extends IPSModuleStrict
                     ($pvPowerValid ? 'nächste volle Stunde '.$reading($this->dashboardValue('DWD_PV_LEISTUNG_NAECHSTE_STUNDE_W'),0).' W' : 'PV-Leistungsdaten nicht freigegeben'),
                 'footer'=>'Ertrag & Leistung · 7 Tage / 24 h',
                 'spark'=>$pvPowerValid ? $powerSpark : [],'ident'=>'DWD_KACHEL_PV'],
-            ['key'=>'models','title'=>'Wettermodelle im Vergleich','shortTitle'=>'Modelle','icon'=>'≋',
-                'metric'=>$sourceCount.' / '.$configuredSources,
-                'unit'=>'Modelle verfügbar','description'=>'MOSMIX'.($this->setting('DW_OM_ENABLE') ? ' · ICON-D2 · ECMWF' : ''),
-                'footer'=>'Modellqualität · manueller Abruf','ident'=>'DWD_KACHEL_MODELLE'],
             ['key'=>'reality','title'=>'PV-Prognose & Ist','shortTitle'=>'PV-Ist','icon'=>'↗',
                 'metric'=>$measured ? $reading($this->dashboardValue('DWD_PV_IST_HEUTE_KWH'),1) : '–',
                 'unit'=>'kWh heute erzeugt',
                 'description'=>$measured ? 'Aktuell: '.$reading($this->dashboardValue('DWD_PV_IST_LEISTUNG_KW'),2).' kW' : 'PV-Messwerte fehlen oder sind veraltet',
                 'footer'=>'Messwerte · Lernfaktor · Historie','ident'=>'DWD_KACHEL_PV_IST'],
+            ['key'=>'models','title'=>'Wettermodelle im Vergleich','shortTitle'=>'Modelle','icon'=>'≋',
+                'metric'=>$sourceCount.' / '.$configuredSources,
+                'unit'=>'Modelle verfügbar','description'=>'MOSMIX'.($this->setting('DW_OM_ENABLE') ? ' · ICON-D2 · ECMWF' : ''),
+                'footer'=>'Modellqualität · manueller Abruf','ident'=>'DWD_KACHEL_MODELLE'],
         ];
         foreach ($items as &$item) {
             $item['html'] = (string)$this->dashboardValue($item['ident'], '');

@@ -1,3 +1,7 @@
+## Update von 1.1.33 auf 1.1.34
+
+Reines Layout-/Zoom-Update der vorhandenen sechs Kacheln. Eine bestehende Modulinstanz beibehalten, GitHub-Dateien aktualisieren und die Modulbibliothek neu laden. Keine neuen Einstellungen, keine neuen IDs, keine Änderungen an Live-PV, Wetter-Archiv, EnergyManager-Schnittstelle oder den gespeicherten Prognosewerten. Titel „PV-Ist“ und „Modelle“ tauschen ihre Navigation-/Übersichtspositionen.
+
 ## Update von 1.1.32 auf 1.1.33
 
 Nur CSS/JavaScript für die Zoom-Darstellung geändert. Dateien des vollständigen Modulpakets in das bestehende GitHub-Repository übernehmen, Bibliothek in IP-Symcon aktualisieren und die **bestehende Instanz** beibehalten. Keine neue Instanz, keine Änderung von Variablen oder PV-Lerndaten. Der Zoom benötigt auf Smartphones kein vertikales Scrollen mehr und orientiert sich am Dreifachen der normalen Diagrammhöhe.

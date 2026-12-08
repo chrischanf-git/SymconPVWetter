@@ -36,6 +36,7 @@ jobs:
           php tests/test_pv_reality_layout.php
           php tests/test_weather_archive.php
           php tests/test_sem_weather_bridge.php
+          php tests/test_top_clearance.php
           php tests/test_theme.php
       - name: Test dashboard navigation (without a browser or Internet)
         run: |

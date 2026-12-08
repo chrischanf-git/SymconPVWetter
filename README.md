@@ -1,3 +1,9 @@
+## Neu in 1.1.34: kompakte Übersicht und sichtbarer Smartphone-Diagrammzoom
+
+Im 7-Tage-Überblick sind Überschrift und „Details“-Schaltfläche horizontal auf einer Höhe. Auf den einzelnen Unterseiten der Hauptkachel steht neben dem Zurück-Pfeil kein zweiter Titel mehr. Die Reihenfolge lautet: **7 Tage · 24 Stunden · Warnungen · PV-Prognose · PV-Ist · Modelle**. Die beiden letzten Kacheln tauschen nur die Plätze, nicht ihre Variablen-IDs oder Inhalte.
+
+Bei Diagrammklicks zentriert sich der Zoom nun in dem Teil des HTML-SDK-Frames, der tatsächlich auf dem Smartphone sichtbar ist, auch wenn die umgebende Symcon-Seite weit nach unten gescrollt wurde. Wenn die Einbettung den übergeordneten Frame nicht einsehen darf, verwendet die Darstellung Bildschirmhöhe und Antippunkt als Fallback. Die vergrößerten Diagramme passen sich weiterhin an die freie Höhe an, die linke Skala bleibt stehen und ausgewählte Messpunkte behalten ihre Werteanzeige. Ein Zoom kann nicht außerhalb der tatsächlichen Größe eines von Symcon eingebetteten Web-Frames erscheinen; falls die App selbst einen sehr kleinen Frame verwendet, kann dieser die Ansicht weiterhin physisch begrenzen.
+
 ## Version 1.1.33 – Diagramme im Zoom auf Smartphones kompakter
 
 Die vergrößerten Diagramme sind nun **etwa dreimal so hoch wie in der zugehörigen Kachel** (z. B. 127 → 381 Pixel; bei kurzen Displays wird weiter verkleinert). Bei einem kleinen Smartphone wird die Höhe automatisch auf den verfügbaren Platz reduziert. Es ist **kein vertikales Scrollen im Zoom-Diagramm** nötig; horizontal kann weiterhin gescrollt werden, während die linke Skala stehen bleibt. Der Messpunktbereich passt seine Höhe an und kann bei sehr vielen Werten unabhängig gescrollt werden. Der Zoom-Dialog selbst wird nur so hoch wie nötig. Dies ist ausschließlich eine Layoutänderung; keine Wetter-/PV- oder SEM-Schnittstellenänderung.
