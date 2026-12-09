@@ -275,3 +275,29 @@
 .dwx-pvr-setup{background:#FFFFFF;}
 .dwx-pvr-setup p{color:#47596C;}
 .dwx-pvr-footer{color:#586778;}
+
+
+/* PV-UI-HARMONY-V136: same neutral surfaces and hierarchy in Light Mode. */
+.dwx.dwx-pvf,.dwx.dwx-pvrv2{
+ --dwx-pv-surface:#FFFFFF;--dwx-pv-secondary:#F7F9FC;
+ --dwx-pv-border:#D5DEE8;--dwx-pv-ink:#243245;--dwx-pv-muted:#536576;
+ --dwx-pv-chart:#F7F9FC;
+ background:linear-gradient(160deg,#FFFFFF,#F7F9FC);
+ border-color:var(--dwx-pv-border);color:var(--dwx-pv-ink);
+}
+.dwx.dwx-pvrv2 .dwx-pvr-primary.is-ahead strong{color:#126A4C}
+.dwx.dwx-pvrv2 .dwx-pvr-primary.is-behind strong{color:#934B1E}
+/* 1.1.36: Statuschips sollen auf hellem Untergrund genauso gut lesbar sein
+   wie in der hellen Wetter- und Warnungskachel. */
+.dwx.dwx-pvf .dwx-pvf-badge:not(.is-cache):not(.is-missing),
+.dwx.dwx-pvf .dwx-pvcp-quality.is-ok{
+ background:#EAF6EE;color:#1F663D;border-color:#76BB92;
+}
+.dwx.dwx-pvf .dwx-pvf-badge.is-cache,
+.dwx.dwx-pvf .dwx-pvcp-quality.is-cache{
+ background:#FFF7EB;color:#82551B;border-color:#CDA66D;
+}
+.dwx.dwx-pvf .dwx-pvf-badge.is-missing,
+.dwx.dwx-pvf .dwx-pvcp-quality.is-invalid{
+ background:#FDEFEF;color:#8E3434;border-color:#C98B8B;
+}

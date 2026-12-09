@@ -218,6 +218,10 @@
       "caption": "PV-Messvariablen und Lernen",
       "items": [
         {
+          "type": "Label",
+          "caption": "Interne Standardwerte stehen jeweils direkt am Eingabefeld. 0 bedeutet: diesen Standard verwenden; es wird kein Wert erzwungen oder vorbelegt."
+        },
+        {
           "type": "SelectVariable",
           "name": "DW_PV_ID_TAGESERTRAG",
           "caption": "Variable Tagesertrag"
@@ -292,20 +296,20 @@
         {
           "type": "NumberSpinner",
           "name": "DW_PV_LERN_MIN_TAGE",
-          "caption": "Lernfunktion startet nach Tagen (0 = interner Standard)",
+          "caption": "Lernfunktion startet nach Tagen (0 = interner Standard: 5 Tage)",
           "minimum": 0
         },
         {
           "type": "NumberSpinner",
           "name": "DW_PV_HISTORIE_TAGE",
-          "caption": "Historie behalten (0 = interner Standard)",
+          "caption": "Historie behalten (0 = interner Standard: 120 Tage)",
           "minimum": 0,
           "suffix": "Tage"
         },
         {
           "type": "NumberSpinner",
           "name": "DW_PV_MESSINTERVALL_MIN",
-          "caption": "PV-Abtastung (0 = interner Standard)",
+          "caption": "PV-Abtastung (0 = interner Standard: 5 Minuten)",
           "minimum": 0,
           "suffix": "Minuten"
         }
@@ -317,12 +321,12 @@
       "items": [
         {
           "type": "Label",
-          "caption": "PV-Livewerte: eventgesteuert ueber VM_UPDATE, ohne neue Abfragen am Wechselrichter. Hauptkachel sofort per HTML-SDK, Einzelkacheln gedrosselt ca. alle 30 bis 60 Sekunden. 0 = interner Standard."
+          "caption": "Ereignisgesteuerte Livewerte ohne zusaetzliche Wechselrichterabfragen. Ein Wert von 0 verwendet den jeweils am Eingabefeld angezeigten internen Standard."
         },
         {
           "type": "NumberSpinner",
           "name": "DW_PV_LIVE_MIN_S",
-          "caption": "Leistung: Mindestabstand (0 = 5 Sekunden)",
+          "caption": "Leistung: Mindestabstand (0 = interner Standard: 5 Sekunden)",
           "minimum": 0,
           "maximum": 120,
           "suffix": "s"
@@ -330,7 +334,7 @@
         {
           "type": "NumberSpinner",
           "name": "DW_PV_LIVE_DELTA_W",
-          "caption": "Leistung: Mindestveraenderung (0 = 50 Watt)",
+          "caption": "Leistung: Mindestveraenderung (0 = interner Standard: 50 W)",
           "minimum": 0,
           "maximum": 2000,
           "suffix": "W"
@@ -338,7 +342,7 @@
         {
           "type": "NumberSpinner",
           "name": "DW_PV_LIVE_FORCE_S",
-          "caption": "Leistung: spaetestens nach Aenderung (0 = 30 Sekunden)",
+          "caption": "Leistung: spaetestens nach Aenderung (0 = interner Standard: 30 Sekunden)",
           "minimum": 0,
           "maximum": 600,
           "suffix": "s"
@@ -346,7 +350,7 @@
         {
           "type": "NumberSpinner",
           "name": "DW_PV_LIVE_DAY_S",
-          "caption": "Tagesertrag: Mindestabstand (0 = 30 Sekunden)",
+          "caption": "Tagesertrag: Mindestabstand (0 = interner Standard: 30 Sekunden)",
           "minimum": 0,
           "maximum": 600,
           "suffix": "s"
@@ -354,7 +358,7 @@
         {
           "type": "NumberSpinner",
           "name": "DW_PV_LIVE_TOTAL_S",
-          "caption": "Gesamtertrag: Mindestabstand (0 = 60 Sekunden)",
+          "caption": "Gesamtertrag: Mindestabstand (0 = interner Standard: 60 Sekunden)",
           "minimum": 0,
           "maximum": 600,
           "suffix": "s"
@@ -391,16 +395,20 @@
       "caption": "Erweitert / Migration",
       "items": [
         {
+          "type": "Label",
+          "caption": "Interne Standardwerte werden in der Bezeichnung jedes Feldes angezeigt. 0 verwendet den angegebenen Standard. Bereits gespeicherte Einstellungen bleiben unveraendert."
+        },
+        {
           "type": "NumberSpinner",
           "name": "DW_MANUELL_MIN_ABSTAND_S",
-          "caption": "Mindestabstand manueller Abrufe (0 = interner Standard)",
+          "caption": "Mindestabstand manueller Abrufe (0 = interner Standard: 90 Sekunden)",
           "minimum": 0,
           "suffix": "s"
         },
         {
           "type": "NumberSpinner",
           "name": "DW_HTTP_TIMEOUT_S",
-          "caption": "HTTP-Timeout (0 = interner Standard)",
+          "caption": "HTTP-Timeout (0 = interner Standard: 20 Sekunden)",
           "minimum": 0,
           "maximum": 60,
           "suffix": "s"
@@ -408,7 +416,7 @@
         {
           "type": "NumberSpinner",
           "name": "DW_HTTP_RETRY_PAUSE_MS",
-          "caption": "Wartezeit vor Wiederholung (0 = interner Standard)",
+          "caption": "Wartezeit vor Wiederholung (0 = interner Standard: 1.500 ms)",
           "minimum": 0,
           "maximum": 10000,
           "suffix": "ms"
@@ -416,14 +424,14 @@
         {
           "type": "NumberSpinner",
           "name": "DW_TAGE",
-          "caption": "10-Tage-Vorhersage: Tage (0/alter Wert 7 = 10)",
+          "caption": "10-Tage-Vorhersage: Tage (0 = interner Standard: 10 Tage; gespeicherter Altwert 7 ergibt ebenfalls 10)",
           "minimum": 0,
           "maximum": 10
         },
         {
           "type": "NumberSpinner",
           "name": "DW_STUNDEN",
-          "caption": "Stunden im Wetterdiagramm (0 = interner Standard)",
+          "caption": "Stunden im Wetterdiagramm (0 = interner Standard: 24 Stunden)",
           "minimum": 0,
           "maximum": 48
         },
@@ -520,7 +528,7 @@
     },
     {
       "type": "Label",
-      "caption": "Die Instanz stellt die interaktive Hauptkachel bereit. Die bisherigen sieben HTML-Variablen unter der Instanz bleiben einzeln verwendbar."
+      "caption": "Die Instanz stellt die interaktive Hauptkachel bereit. Die bisherigen sechs aktive HTML-Variablen unter der Instanz bleiben einzeln verwendbar."
     }
   ],
   "status": [

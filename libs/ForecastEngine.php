@@ -1120,6 +1120,183 @@ private function dwCSS(): string
  .dwx-pvr-heading p{font-size:10px}
 }
 
+
+/* PV-UI-HARMONY-V136: PV-Prognose und PV-Ist im gleichen Today-Weather-Raster
+   wie 10 Tage, 24 h und Wettermodelle. Wetter-, Warnfarben und SVGs unveraendert. */
+.dwx.dwx-pvf,.dwx.dwx-pvrv2{
+ --dwx-pv-surface:#1c2024;--dwx-pv-secondary:#202428;
+ --dwx-pv-border:#353b43;--dwx-pv-ink:#e9edf1;--dwx-pv-muted:#9aabb8;
+ --dwx-pv-chart:#171b1f;
+ background:linear-gradient(160deg,#191c20,#14171a);
+ border:1px solid #363a42;border-radius:10px;
+ padding:18px 20px 14px;color:var(--dwx-pv-ink);
+}
+/* identische Titel, Symbolkaesten und Oberzeilen */
+.dwx.dwx-pvf .dwx-pvf-head,.dwx.dwx-pvrv2 .dwx-pvr-header{
+ display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+ flex-wrap:wrap;margin-bottom:0;
+}
+.dwx.dwx-pvf .dwx-pvf-brand,.dwx.dwx-pvrv2 .dwx-pvr-heading{gap:10px;align-items:center;min-width:0}
+.dwx.dwx-pvf .dwx-pvf-icon,.dwx.dwx-pvrv2 .dwx-pvr-emblem{
+ width:33px;height:33px;flex:0 0 33px;border-radius:7px;
+ border:1px solid var(--dwd-accent-border,#554832);
+ color:var(--dwd-accent-ink,#edc16e);background:var(--dwd-accent-tint,#29251d);
+}
+.dwx.dwx-pvf .dwx-pvf-head h2,.dwx.dwx-pvrv2 .dwx-pvr-heading h2{
+ font-size:16px;line-height:1.25;font-weight:720;letter-spacing:-.035em;color:var(--dwx-pv-ink);
+}
+.dwx.dwx-pvf .dwx-pvf-sub,.dwx.dwx-pvrv2 .dwx-pvr-heading p{
+ margin-top:4px;font-size:11px;line-height:1.45;color:var(--dwx-pv-muted);
+}
+.dwx.dwx-pvf .dwx-pvf-headside{gap:5px}
+.dwx.dwx-pvf .dwx-pvf-badge,.dwx.dwx-pvrv2 .dwx-pvr-status{border-radius:5px;padding:5px 8px;font-size:10px}
+/* statt einzelner unterschiedlicher Rahmen ein einheitliches kompaktes Raster */
+.dwx.dwx-pvf .dwx-pvf-metrics{
+ margin-top:12px;border:1px solid var(--dwx-pv-border);border-radius:7px;
+ background:var(--dwx-pv-surface);overflow:hidden;
+}
+.dwx.dwx-pvf .dwx-pvf-hero{
+ background:var(--dwx-pv-secondary);border-right:1px solid var(--dwx-pv-border);
+ border-left:3px solid var(--dwd-accent-ink,#e8c176);
+ padding:12px 14px 11px;
+}
+.dwx.dwx-pvf .dwx-pvf-caption{color:var(--dwx-pv-muted);font-size:11px}
+.dwx.dwx-pvf .dwx-pvf-hero strong{font-size:29px;line-height:1.16;margin-top:5px;color:var(--dwd-accent-ink,#edc16e)}
+.dwx.dwx-pvf .dwx-pvf-hero strong small{color:var(--dwx-pv-muted)}
+.dwx.dwx-pvf .dwx-pvf-hint{margin-top:5px;color:var(--dwx-pv-muted)}
+.dwx.dwx-pvf .dwx-pvf-mini{padding:10px 11px;gap:6px}
+.dwx.dwx-pvf .dwx-pvf-mini+.dwx-pvf-mini{border-color:var(--dwx-pv-border)}
+.dwx.dwx-pvf .dwx-pvf-mini>span{color:var(--dwx-pv-muted)}
+.dwx.dwx-pvf .dwx-pvf-mini strong{font-size:21px;color:var(--dwx-pv-ink)}
+.dwx.dwx-pvf .dwx-pvf-mini strong small{color:var(--dwx-pv-muted)}
+.dwx.dwx-pvf .dwx-pvf-facts{gap:7px;margin-top:7px}
+.dwx.dwx-pvf .dwx-pvf-facts>div{
+ background:var(--dwx-pv-surface);border:1px solid var(--dwx-pv-border);
+ border-radius:7px;padding:8px 11px;
+}
+.dwx.dwx-pvf .dwx-pvf-facts span{color:var(--dwx-pv-muted)}
+.dwx.dwx-pvf .dwx-pvf-facts strong{color:var(--dwx-pv-ink)}
+.dwx.dwx-pvf .dwx-pvf-facts strong small{color:var(--dwx-pv-muted)}
+.dwx.dwx-pvf .dwx-pvf-days{margin-top:13px}
+.dwx.dwx-pvf .dwx-pvf-sectionhead,
+.dwx.dwx-pvrv2 .dwx-pvr-sectionheading{
+ display:flex;align-items:baseline;justify-content:space-between;gap:9px;
+ flex-wrap:wrap;margin:13px 0 8px;border-bottom:1px solid var(--dwx-pv-border);padding-bottom:7px;
+}
+.dwx.dwx-pvf .dwx-pvf-sectionhead h3,
+.dwx.dwx-pvrv2 .dwx-pvr-sectionheading h3{font-size:13px;font-weight:720;color:var(--dwx-pv-ink)}
+.dwx.dwx-pvf .dwx-pvf-sectionhead span,
+.dwx.dwx-pvrv2 .dwx-pvr-sectionheading span{font-size:10px;color:var(--dwx-pv-muted)}
+.dwx.dwx-pvf .dwx-pvf-dayvalue,
+.dwx.dwx-pvf .dwx-pvf-dayname{color:var(--dwx-pv-ink)}
+.dwx.dwx-pvf .dwx-pvf-dayvalue small,
+.dwx.dwx-pvf .dwx-pvf-date,
+.dwx.dwx-pvf .dwx-pvf-daynote{color:var(--dwx-pv-muted)}
+.dwx.dwx-pvf .dwx-pvf-day{border-color:var(--dwx-pv-border)}
+.dwx.dwx-pvf .dwx-pvcp-metrics{gap:7px}
+.dwx.dwx-pvf .dwx-pvcp-metric{
+ background:var(--dwx-pv-surface);border:1px solid var(--dwx-pv-border);
+ border-radius:7px;padding:9px 10px;
+}
+.dwx.dwx-pvf .dwx-pvcp-metric span,
+.dwx.dwx-pvf .dwx-pvcp-metric strong small{color:var(--dwx-pv-muted)}
+.dwx.dwx-pvf .dwx-pvcp-metric strong{color:var(--dwx-pv-ink);font-size:19px}
+.dwx.dwx-pvf .dwx-pvcp-chart{margin:8px 0 11px}
+.dwx.dwx-pvf .dwx-pvcp-chart .dwx-chart-scroll,
+.dwx.dwx-pvrv2 .dwx-pvr-chart .dwx-chart-scroll{
+ background:var(--dwx-pv-chart);border:1px solid var(--dwx-pv-border);
+ border-radius:7px;padding:8px 7px 4px;
+}
+/* PV-Ist: flache Karten statt grauer Blöcke mit abweichenden Farbverlaeufen */
+.dwx.dwx-pvrv2 .dwx-pvr-keymetrics{gap:7px}
+.dwx.dwx-pvrv2 .dwx-pvr-primary{
+ min-width:0;min-height:0;padding:10px 11px 9px;
+ background:var(--dwx-pv-surface);border:1px solid var(--dwx-pv-border);
+ border-radius:7px;gap:4px;
+}
+.dwx.dwx-pvrv2 .dwx-pvr-primary.is-main{
+ background:var(--dwx-pv-secondary);
+ border-left:3px solid var(--dwd-accent-ink,#e8c176);
+}
+.dwx.dwx-pvrv2 .dwx-pvr-primary.is-expected{background:var(--dwx-pv-surface)}
+.dwx.dwx-pvrv2 .dwx-pvr-primary.is-ahead{
+ background:var(--dwx-pv-surface);border-left:3px solid #56b79b;
+}
+.dwx.dwx-pvrv2 .dwx-pvr-primary.is-behind{
+ background:var(--dwx-pv-surface);border-left:3px solid #d5a261;
+}
+.dwx.dwx-pvrv2 .dwx-pvr-primary>span,
+.dwx.dwx-pvrv2 .dwx-pvr-primary p{color:var(--dwx-pv-muted)}
+.dwx.dwx-pvrv2 .dwx-pvr-primary strong{font-size:21px;color:var(--dwx-pv-ink)}
+.dwx.dwx-pvrv2 .dwx-pvr-primary.is-main strong{color:var(--dwd-accent-ink,#e8c176)}
+.dwx.dwx-pvrv2 .dwx-pvr-primary.is-ahead strong{color:#8fdbb7}
+.dwx.dwx-pvrv2 .dwx-pvr-primary.is-behind strong{color:#efc198}
+.dwx.dwx-pvrv2 .dwx-pvr-primary strong small{color:var(--dwx-pv-muted)}
+.dwx.dwx-pvrv2 .dwx-pvr-quickmetrics{
+ margin-top:7px;border:0;background:transparent;border-radius:0;
+ overflow:visible;gap:7px;
+}
+.dwx.dwx-pvrv2 .dwx-pvr-quick{
+ background:var(--dwx-pv-surface);border:1px solid var(--dwx-pv-border);
+ border-radius:7px;padding:9px 10px;
+}
+.dwx.dwx-pvrv2 .dwx-pvr-quick>span,
+.dwx.dwx-pvrv2 .dwx-pvr-quick small{color:var(--dwx-pv-muted)}
+.dwx.dwx-pvrv2 .dwx-pvr-quick strong{color:var(--dwx-pv-ink);font-size:17px}
+.dwx.dwx-pvrv2 .dwx-pvr-meterstate{color:var(--dwx-pv-muted)}
+.dwx.dwx-pvrv2 .dwx-pvr-meterstate b{color:var(--dwx-pv-ink)}
+.dwx.dwx-pvrv2 .dwx-pvr-chart{margin-top:13px}
+.dwx.dwx-pvrv2 .dwx-pvr-chart .dwx-chart-head h3{color:var(--dwx-pv-ink)}
+.dwx.dwx-pvrv2 .dwx-pvr-key{color:var(--dwx-pv-muted)}
+.dwx.dwx-pvf .dwx-pvf-details,
+.dwx.dwx-pvrv2 .dwx-pvr-details{
+ margin-top:9px;border:1px solid var(--dwx-pv-border);
+ background:var(--dwx-pv-surface);border-radius:7px;overflow:hidden;
+}
+.dwx.dwx-pvf .dwx-pvf-details summary,
+.dwx.dwx-pvrv2 .dwx-pvr-details summary{
+ padding:10px 12px;min-height:38px;color:var(--dwx-pv-ink);
+ font-size:11px;font-weight:650;
+}
+.dwx.dwx-pvf .dwx-pvf-details[open] summary,
+.dwx.dwx-pvrv2 .dwx-pvr-detailbody{border-color:var(--dwx-pv-border)}
+.dwx.dwx-pvrv2 .dwx-pvr-diagnostic{
+ background:var(--dwx-pv-surface);border:1px solid var(--dwx-pv-border);
+}
+.dwx.dwx-pvrv2 .dwx-pvr-diagnostic span,
+.dwx.dwx-pvrv2 .dwx-pvr-diagnostic small,
+.dwx.dwx-pvrv2 .dwx-pvr-detailnote,
+.dwx.dwx-pvrv2 .dwx-pvr-explain{color:var(--dwx-pv-muted)}
+.dwx.dwx-pvrv2 .dwx-pvr-diagnostic strong{color:var(--dwx-pv-ink)}
+.dwx.dwx-pvf .dwx-footer,
+.dwx.dwx-pvrv2 .dwx-pvr-footer{
+ color:var(--dwx-pv-muted);font-size:10px;line-height:1.5;
+ margin-top:13px;padding-top:10px;border-top:1px solid var(--dwx-pv-border);
+}
+@media(max-width:760px){
+ .dwx.dwx-pvf,.dwx.dwx-pvrv2{padding:14px 12px 12px}
+ .dwx.dwx-pvf .dwx-pvf-head h2,.dwx.dwx-pvrv2 .dwx-pvr-heading h2{font-size:15px}
+ .dwx.dwx-pvf .dwx-pvf-hero strong{font-size:27px}
+ .dwx.dwx-pvf .dwx-pvf-mini strong{font-size:18px}
+ .dwx.dwx-pvrv2 .dwx-pvr-primary strong{font-size:19px}
+ .dwx.dwx-pvf .dwx-pvcp-metric strong{font-size:18px}
+}
+@media(max-width:580px){
+ .dwx.dwx-pvf .dwx-pvf-hero{
+  border-right:0;border-bottom:1px solid var(--dwx-pv-border);
+  border-left:3px solid var(--dwd-accent-ink,#e8c176);padding:10px 11px;
+ }
+ .dwx.dwx-pvf .dwx-pvf-hero strong{font-size:26px;margin:0}
+ .dwx.dwx-pvf .dwx-pvf-mini{padding:9px 8px;gap:4px}
+ .dwx.dwx-pvrv2 .dwx-pvr-primary{padding:9px 9px 8px}
+ .dwx.dwx-pvrv2 .dwx-pvr-quick{padding:8px 9px}
+}
+@media(max-width:370px){
+ .dwx.dwx-pvf .dwx-pvf-mini strong{font-size:16px}
+ .dwx.dwx-pvrv2 .dwx-pvr-primary strong{font-size:18px}
+ .dwx.dwx-pvrv2 .dwx-pvr-quick strong{font-size:16px}
+}
+
 /* V1.1.35: Nur noch 6px Freiraum statt 36px – Inhalt direkt am
    oberen Kachelrand, ohne Symcon-Bedienelemente zu ueberdecken. */
 .dwx::before{

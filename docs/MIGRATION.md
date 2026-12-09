@@ -1,3 +1,7 @@
+## Update von 1.1.35 auf 1.1.36
+
+Nur CSS/HTML-Layout der PV-Prognose- und PV-Ist-Kachel sowie rein informative Beschriftungen im Symcon-Konfigurationsformular. Die Standardwerte aus `DWDWeather::INTERNAL_DEFAULTS` bleiben vollständig unverändert, ebenso die hinterlegten 0-Werte, IDs und Daten. Beim Update das vorhandene Repository aktualisieren und die bestehende Instanz beibehalten; gespeicherte Historien, Wetter-Archive, SEM-Stunden-JSON und PV-Lernwerte bleiben erhalten.
+
 ## Update 1.1.34 → 1.1.35
 
 Das Repository aktualisieren und die bestehende SymconPVWetter-Instanz beibehalten. Die Tagesübersicht heißt nun **10-Tage-Vorhersage** und zeigt zehn Kalendertage ab heute. Intern gilt für `DW_TAGE=0` und eine vor Version 1.1.35 gespeicherte `7` automatisch der neue Umfang von zehn Tagen. Die Ident `DWD_KACHEL_7T` bleibt aus Kompatibilitätsgründen **unverändert**, ebenso EnergyManager- und PV-Schnittstellen. Keine neuen Variablen und kein Zurücksetzen gespeicherter Archivdaten. Die obere Freifläche wird auf sechs Pixel reduziert.

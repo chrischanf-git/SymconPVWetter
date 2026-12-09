@@ -18,4 +18,4 @@ $mod->SetTestProperty('DW_AUSSENTEMP_SENSOREN', json_encode([
 $mod->ApplyChanges();
 $mod->MeasureTick();
 file_put_contents(__DIR__ . '/../dashboard_preview_demo.html', $mod->GetVisualizationTile());
-echo "Dashboard preview 1.1.35 with a 6px inset and ten-day weather forecast created\n";
+echo "Dashboard preview 1.1.36 with a 6px inset and ten-day weather forecast created\n";

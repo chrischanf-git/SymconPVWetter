@@ -1,3 +1,10 @@
+## 1.1.36 – PV-Design angeglichen und interne Standardwerte erläutert
+
+- PV-Prognose und PV-Ist bekommen dieselben Oberflächen, kompakten Kennzahlen, Rahmen, Header und Abstände wie die übrigen Kacheln.
+- Einheitliche Dark-/Light-Mode-Farben mit unverändert einstellbarer Akzentfarbe. Keine Eingriffe in Modellfarben, Warnfarben, Diagramme, Prognose- oder PV-Lernlogik.
+- Bei allen 13 numerischen 0-Standard-Konfigurationsfeldern werden die tatsächlichen internen Werte in der Instanzkonfiguration benannt. Formulareingaben bleiben unverändert und werden nicht vorbelegt.
+- Version 1.1.35 (10 Tage, kompakter Oberrand), SEM-Wetterbrücke, Wetterarchiv und PV-Live-Updates bleiben enthalten.
+
 ## 1.1.35 (08.12.2026) – Kachelinhalte weiter nach oben, Wetterübersicht auf 10 Tage
 
 - Oberes Abstandsband der Hauptkachel und aller sechs Einzelkacheln von 36 px auf 6 px verkleinert; die „Details“-Schaltfläche entsprechend nach oben gesetzt.

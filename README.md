@@ -1,3 +1,9 @@
+## Neu in 1.1.36 – Einheitliches PV-Design und sichtbare interne Standardwerte
+
+Die PV-Prognose und die PV-Ist-Kachel nutzen jetzt dieselben neutralen Hintergründe, Schriftgrößen, Kopfbereiche, Symbolrahmen und Kennzahlen-Raster wie die übrigen Wetterkacheln. Ihre Daten, Prognose-/Messdiagramme, Live-Werte, Modellvergleiche und Diagnosebereiche bleiben erhalten. Die Darstellung gilt für Dark und Light Mode sowie die frei konfigurierbare Akzentfarbe; amtliche Warnfarben und die Bedeutung der PV-Messfarben bleiben unabhängig davon.
+
+Die Instanzkonfiguration zeigt bei **allen 13 erweiterten Zahlenfeldern mit internem 0-Standard** den konkreten Wert direkt in der Feldbeschriftung. Beispiele: Lernstart 5 Tage, Historie 120 Tage, PV-Abtastung 5 Minuten, manuelle Abrufe 90 Sekunden, HTTP-Timeout 20 Sekunden, Wiederholpause 1.500 ms, Vorhersage 10 Tage / 24 Stunden, Live-Leistung 5 s / 50 W / 30 s, Tagesertrag 30 s, Gesamtzähler 60 s. **Die gespeicherten Werte und deren 0-Logik ändern sich nicht.**
+
 ## Neu in Version 1.1.35 – kompakterer Kachelkopf und 10-Tage-MOSMIX-Vorschau
 
 - Der vorherige 36-px-Freiraum am oberen Rand aller sechs Einzelkacheln und der Hauptkachel ist auf **6 px** reduziert. Die „Details“-Schaltfläche der Tagesübersicht wurde passend nach oben verschoben; der normale Rahmenabstand bleibt erhalten.
